@@ -1,0 +1,260 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a2980, #26d0ce);
+    padding: 20px;
+}
+
+.register-container {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 40, 120, 0.3);
+    width: 100%;
+    max-width: 450px;
+    padding: 40px 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+.register-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #1a75ff, #0066cc);
+}
+
+.register-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.register-header h2 {
+    color: #0066cc;
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.register-header p {
+    color: #666;
+    font-size: 16px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #0066cc;
+    font-size: 18px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    border: 2px solid #e1e5ee;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: #0066cc;
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+    outline: none;
+}
+
+.input-group input::placeholder {
+    color: #aaa;
+}
+
+.name-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.name-container .input-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    margin: 25px 0;
+    font-size: 14px;
+}
+
+.terms input {
+    margin-top: 4px;
+    margin-right: 10px;
+    accent-color: #0066cc;
+}
+
+.terms label {
+    color: #555;
+    line-height: 1.5;
+}
+
+.terms a {
+    color: #0066cc;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.terms a:hover {
+    text-decoration: underline;
+}
+
+.register-button {
+    background: linear-gradient(90deg, #1a75ff, #0066cc);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+}
+
+.register-button:hover {
+    background: linear-gradient(90deg, #0066cc, #0052a3);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
+}
+
+.register-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #666;
+    font-size: 15px;
+}
+
+.register-footer a {
+    color: #0066cc;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+.register-footer a:hover {
+    text-decoration: underline;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e1e5ee;
+}
+
+.divider span {
+    padding: 0 10px;
+    color: #777;
+    font-size: 14px;
+}
+
+.social-register {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #f0f5ff;
+    color: #0066cc;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    border: 1px solid #e1e5ee;
+}
+
+.social-btn:hover {
+    background: #e1ecff;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 102, 204, 0.2);
+}
+
+.password-strength {
+    height: 5px;
+    background: #eee;
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.password-strength::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0%;
+    background: #ff4757;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.password-strength[data-strength="medium"]::before {
+    width: 50%;
+    background: #ffa502;
+}
+
+.password-strength[data-strength="strong"]::before {
+    width: 100%;
+    background: #2ed573;
+}
+
+@media (max-width: 480px) {
+    .register-container {
+        padding: 30px 20px;
+    }
+
+    .register-header h2 {
+        font-size: 26px;
+    }
+
+    .input-group input {
+        padding: 12px 12px 12px 40px;
+    }
+
+    .name-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
