@@ -1,0 +1,66 @@
+<div id="form-user-modal" class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog"
+    aria-labelledby="myLargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form class="elegant-form" action="{{ route('create.user') }}" method="POST">
+
+                @csrf
+
+                <div class="form-header">
+                    <h2 id="title-modal">Agregar nuevo usuario</h2>
+                    <p>Complete todos los campos requeridos</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name-modal">Nombre *</label>
+                        <input type="text" inputmode="text" id="name-modal" name="name" required placeholder="Ingrese nombre">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email-modal">Correo Electrónico *</label>
+                        <input type="email" inputmode="email" id="email-modal" name="email" required placeholder="ejemplo@dominio.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="role-modal">Prefijo telefonico *</label>
+
+                        <select name="prefix" id="prefix-modal">
+                            <option value="none">Escoger prefijo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone-modal">Teléfono</label>
+                        <input type="tel" inputmode="numeric" id="phone-modal" name="phone" placeholder="Ingrese teléfono">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="role-modal">Rol de usuario *</label>
+
+                        <select name="role" id="role-modal">
+                            <option value="none">Escoger rol</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status-modal">Estatus del usuario *</label>
+
+                        <select name="status" id="status-modal">
+                            <option value="none">Escoger rol</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="btn btn-sm btn-secondary">Limpiar Formulario</button>
+                    <button type="submit" id="btn-submit-user-modal" class="btn btn-sm btn-primary">Agregar Usuario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

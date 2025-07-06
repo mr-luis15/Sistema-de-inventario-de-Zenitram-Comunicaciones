@@ -24,8 +24,9 @@ function sendPassword() {
         .then(async response => {
             if (!response.ok) {
                 const errorsData = await response.json();
-                console.log(errorsData);
-                return;
+                //console.log(errorsData);
+                
+                throw new Error(errorsData);
             }
             return response.json();
         })

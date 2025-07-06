@@ -26,4 +26,13 @@ class LoginRequest extends FormRequest
             'password' => 'required'
         ];
     }
+
+    public function messages() : array
+    {
+        return [
+            'email.required' => 'El campo correo es obligatorio',
+            'email.email' => 'El correo no esta en un formato adecuado',
+            'password.required' => 'La contraseña es obligatoria'
+        ];
+    }
 }

@@ -22,8 +22,10 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'phone' => 'digits:10|integer',
-            'email' => 'email'
+            'name' => 'required',
+            'password' => 'required',
+            'phone' => 'digits:10|integer|unique:users,phone',
+            'email' => 'email|unique:users,email'
         ];
     }
 
@@ -31,11 +33,16 @@ class RegisterRequest extends FormRequest
      * Mensajes de respuesta
      */
 
-     public function messages()
+     public function messages() : array
      {
         return [
+            'name.required' => 'El nombre es obligatorio',
+            'password.required' => 'La contraseña es obligatoria',
             'phone.integer' => 'El telefono no cuenta con numeros',
-            'email.email' => 'El correo no tiene el formato de un correo electronico'
+            'phone.unique' => 'Este telefono ya esta registrado',
+            'phone.digits' => 'El telefono debe tener 10 digitos',
+            'email.email' => 'El correo no tiene el formato de un correo electronico',
+            'email.unique' => 'Este correo ya esta registrado'
         ];
      }
 }

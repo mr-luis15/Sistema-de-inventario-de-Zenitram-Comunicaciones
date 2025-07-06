@@ -6,12 +6,12 @@
 
 @section('content')
 
-@include('layouts.menu')
+    @include('layouts.menu')
 
-@include('layouts.topbar')
+    @include('layouts.topbar')
 
     <div id="main-content">
-        
+
         <div class="inventory-profile">
             <div class="profile-header">
                 <div class="profile-avatar">
@@ -129,7 +129,7 @@
 @section('script')
 
     <script src="{{ asset('js/api/profile.js') }}"></script>
-    <script src="{{ asset('js/pages/pages.js') }}"></script>
+    <script src="{{ asset('js/pages/profile.page.js') }}"></script>
 
 @endsection
 

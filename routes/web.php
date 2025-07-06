@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmailController;
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\LoginController;
@@ -13,17 +14,17 @@ use App\Http\Middleware\EnsureUserIsAdmin;
 /**
  * Public routes
  */
-Route::view('/', function () {
-    return view('public.home');
-})->name('home');
 
-Route::view('/contact', function () {
-    return view('public.contact');
-})->name('home');
+//Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::view('/about', function () {
-    return view('public.about');
-})->name('home');
+
+Route::view('/', 'public.home')->name('home');
+
+Route::view('/conact', 'public.contact')->name('contact');
+
+Route::view('/about', 'public.about')->name('about');
+
+
 
 
 /**

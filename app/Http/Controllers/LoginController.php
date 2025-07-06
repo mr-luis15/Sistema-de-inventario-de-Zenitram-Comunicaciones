@@ -14,10 +14,20 @@ class LoginController extends Controller
 {
 
 
+
+    /**
+     * RECORDATORIO:
+     * No usar las validaciones de request separadas e intentar hacer 
+     * las mias propias en el controlador
+     */
+
     public function login(LoginRequest $request)
     {
 
         $credentials = $request->validated();
+
+
+        //$credentials = $request->validated();
         $credentials['status'] = 1;
 
         /**
@@ -27,7 +37,12 @@ class LoginController extends Controller
 
         if (Auth::attempt($credentials)) {
 
-            $request->session()->regenerate();
+            /**
+             * Esto lo hace en automatico el metodo attemp, pero es 
+             * mejor tenerlo para mantener nosotros el control de la sesion 
+             * */
+
+            // $request->session()->regenerate(); 
             return redirect()->route('dashboard');
         }
 
@@ -42,7 +57,7 @@ class LoginController extends Controller
     }
 
 
-    public function index() : View
+    public function index(): View
     {
         return view('auth.login');
     }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CreateUserRequest;
 use App\Models\User;
 use Exception;
 use Illuminate\Contracts\View\View;
@@ -36,9 +37,28 @@ class UserController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(Request $request)
     {
-        //
+        //$user = new User();
+
+        // Validaciones de los datos
+
+        $validateData = $request->validate([
+            'name' => 'required',
+            'email' => 'required',
+            'phone' => 'required',
+            'prefix' => 'required',
+            //'password' => 'required',
+            'role' => 'required',
+            'status' => 'required'
+        ]);
+
+        //dd($validateData);
+
+        return response()->json([
+            $validateData
+        ]);
+
     }
 
     /**

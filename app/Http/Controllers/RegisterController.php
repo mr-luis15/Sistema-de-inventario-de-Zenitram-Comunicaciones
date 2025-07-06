@@ -7,38 +7,46 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use Exception;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Hash;
 
 class RegisterController extends Controller
 {
 
-    
-    public function index() : View 
+
+    public function index(): View
     {
         return view('auth.register');
     }
 
 
-    public function create(RegisterRequest $request) : String
+    public function create(RegisterRequest $request): String
     {
-        $user = new User();
 
-        $user->name = $request->name;
-        $user->email = $request->email;
-        $user->password = bcrypt($request->password);
-        $user->phone = $request->phone;
+        $validate_data = $request->validated();
+
+        $user = new User();
+        $user->name = $validate_data['name'];
+        $user->email = $validate_data['email'];
+        $user->password = Hash::make($validate_data['password']);
+        $user->phone = $validate_data['phone'];
 
         try {
 
             if ($user->save()) {
-                return "Guardado con exito";
-            }
-            return "Huno un error";
 
+                return response()->json([
+                    'message' => 'Usuario registrado con exito'
+                ], 201);
+            }
+
+            return response()->json([
+                'message' => 'No se pudo crear el usuario'
+            ], 500);
         } catch (Exception $e) {
 
-            return $e->getMessage();
+            return response()->json([
+                'message' => $e->getMessage()
+            ], 500);
         }
-
     }
-
 }
