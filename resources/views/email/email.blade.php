@@ -1,6 +1,8 @@
 @extends('layouts.main')
 
-@section('css', asset('css/app.css'))
+@section('css')
+    @vite(['resources/css/custom/app.css', 'resources/js/css/app.js'])
+@endsection
 
 @section('title', 'Enviar email')
 
@@ -29,7 +31,7 @@
                         <div class="checkbox-group">
                             <div class="checkbox-item">
                                 <input type="checkbox" id="allEmployees" name="recipients" value="all">
-                                <label for="allEmployees">Todos los empleados</label>
+                                <label for="allEmployees">Todos los colaboradores</label>
                             </div>
                             <div class="checkbox-item">
                                 <input type="checkbox" id="department1" name="recipients" value="marketing">
@@ -94,7 +96,7 @@
                     <div class="form-group">
                         <label class="form-label" for="message">Mensaje</label>
                         <textarea id="message" name="message" class="form-textarea"
-                            placeholder="Escribe aquí tu mensaje para los empleados..." required></textarea>
+                            placeholder="Escribe tu correo electronico" required></textarea>
                     </div>
 
                     <div class="form-group">

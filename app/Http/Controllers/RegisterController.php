@@ -19,7 +19,7 @@ class RegisterController extends Controller
     }
 
 
-    public function create(RegisterRequest $request): String
+    public function create(RegisterRequest $request)
     {
 
         $validate_data = $request->validated();
@@ -29,6 +29,8 @@ class RegisterController extends Controller
         $user->email = $validate_data['email'];
         $user->password = Hash::make($validate_data['password']);
         $user->phone = $validate_data['phone'];
+        $user->prefix = $validate_data['prefix'];
+        $user->role = 'Cliente';
 
         try {
 
@@ -42,6 +44,7 @@ class RegisterController extends Controller
             return response()->json([
                 'message' => 'No se pudo crear el usuario'
             ], 500);
+
         } catch (Exception $e) {
 
             return response()->json([

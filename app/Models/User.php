@@ -11,7 +11,7 @@ class User extends Authenticatable
 {
 
     use HasFactory;
-    use SoftDeletes;
+    //use SoftDeletes;
 
     /**
      * Indica el nombre de la tabla en la base de datos

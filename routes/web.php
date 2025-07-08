@@ -15,8 +15,6 @@ use App\Http\Middleware\EnsureUserIsAdmin;
  * Public routes
  */
 
-//Route::get('/', [HomeController::class, 'index'])->name('home');
-
 
 Route::view('/', 'public.home')->name('home');
 
@@ -32,6 +30,7 @@ Route::view('/about', 'public.about')->name('about');
  */
 Route::get('/login', [LoginController::class, 'index'])->name('login');
 Route::post('/login', [LoginController::class, 'login']);
+
 
 
 /**
@@ -64,17 +63,17 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
     Route::get('/users', [UserController::class, 'index'])->name('users');
     Route::get('/users/{user}', [UserController::class, 'show']);
     Route::post('/users', [UserController::class, 'create'])->name('create.user');
+    Route::patch('/users/{user}', [UserController::class, 'update']);
     Route::delete('/users/{user}', [UserController::class, 'delete']);
 
 
 
-    
+
     /**
      * Rutas para correos electronicos
      */
     Route::get('email', [EmailController::class, 'email'])->name('email');
     Route::get('email/{user}', [EmailController::class, 'userEmail'])->name('user.email');
-
 });
 
 

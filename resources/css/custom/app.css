@@ -211,6 +211,35 @@ body {
     transform: scale(1.05);
 }
 
+
+.user-info .i-container {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #3498db;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 50px;
+    border: 4px solid #f8f9fa;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.icon-user {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--primary-color);
+    transition: all 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+}
+
+
 .user-dropdown {
     position: absolute;
     top: 55px;
@@ -473,11 +502,18 @@ body {
 .table td {
     vertical-align: middle;
     padding: 12px 15px;
+    max-height: 10px;
 }
+
+.button-group {
+  display: flex;
+  gap: 6px;
+  align-items: center; /* para alinear verticalmente */
+}
+
 
 .table tbody tr {
     transition: all 0.2s;
-    
 }
 
 .table tbody tr:hover {
@@ -1200,136 +1236,169 @@ body {
 
 
 
-
-
-/* Form create user */
-
-/* Estilos para el formulario únicamente */
-.elegant-form {
-    background-color: #ffffff;
-    border: 1px solid #e1e1e1;
-    border-radius: 0;
-    /* Rectangular como solicitado */
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-    padding: 25px;
-    margin: 0;
-    width: 100%;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+/* Base del modal - Más grande y con mejor espaciado */
+#form-user-modal .modal-dialog {
+    max-width: 800px;
+    /* Ancho aumentado */
 }
 
+.modal-content {
+    border: none;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    /*padding: 10px;*/
+}
+
+/* Formulario - Espaciado aumentado */
+.elegant-form {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    padding: 30px 40px;
+    /* Más padding lateral */
+}
+
+/* Encabezado - Texto más grande */
 .form-header {
+    margin-bottom: 30px;
     text-align: center;
-    margin-bottom: 25px;
-    border-bottom: 1px solid #f0f0f0;
-    padding-bottom: 15px;
 }
 
 .form-header h2 {
-    color: #2c3e50;
-    margin: 0;
+    font-size: 28px;
+    /* Tamaño aumentado */
     font-weight: 600;
-    letter-spacing: 0.5px;
+    color: #1a3e72;
+    margin-bottom: 8px;
 }
 
 .form-header p {
-    color: #7f8c8d;
-    margin: 8px 0 0;
-    font-size: 0.95em;
+    font-size: 16px;
+    /* Tamaño aumentado */
+    color: #64748B;
+    margin: 0;
 }
 
+/* Campos de formulario - Más grandes */
 .form-row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin-bottom: 20px;
+    gap: 25px;
+    /* Espacio entre columnas aumentado */
+    margin-bottom: 25px;
 }
 
 .form-group {
     flex: 1;
-    min-width: 200px;
 }
 
 .form-group label {
     display: block;
-    margin-bottom: 8px;
-    color: #2c3e50;
+    margin-bottom: 10px;
+    /* Espacio aumentado */
+    font-size: 16px;
+    /* Tamaño aumentado */
+    color: #475569;
     font-weight: 500;
-    font-size: 0.9em;
 }
 
 .form-group input,
 .form-group select {
     width: 100%;
-    padding: 12px 15px;
-    border: 1px solid #e1e1e1;
-    border-radius: 0;
-    /* Rectangular */
-    background-color: #f9f9f9;
-    font-size: 0.95em;
-    transition: all 0.3s ease;
-    box-sizing: border-box;
+    padding: 14px 16px;
+    /* Inputs más altos */
+    border: 2px solid #E2E8F0;
+    border-radius: 10px;
+    /* Bordes más redondeados */
+    font-size: 16px;
+    /* Texto más grande */
+    transition: all 0.3s;
 }
 
 .form-group input:focus,
 .form-group select:focus {
-    outline: none;
-    border-color: #3498db;
-    background-color: #ffffff;
-    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
 }
 
+/* Botones - Más grandes y visibles */
 .form-actions {
     display: flex;
     justify-content: flex-end;
     gap: 15px;
-    margin-top: 10px;
-    padding-top: 20px;
-    border-top: 1px solid #f0f0f0;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #F1F5F9;
 }
 
-.btn-modal {
-    padding: 12px 25px;
-    border: none;
-    border-radius: 0;
-    /* Rectangular */
-    cursor: pointer;
-    font-size: 0.95em;
+/*
+.btn {
+    padding: 12px 28px; 
+    border-radius: 10px;
+    font-size: 16px; 
     font-weight: 500;
-    transition: all 0.3s ease;
-    letter-spacing: 0.5px;
 }
 
-.btn-submit {
-    background-color: #3498db;
+.btn-primary {
+    background: #2563EB;
     color: white;
 }
+    */
 
-.btn-submit:hover {
-    background-color: #2980b9;
+/* Select personalizado - Ícono más grande */
+select {
+    background-size: 18px;
+    /* Ícono más grande */
+    background-position: right 16px center;
 }
 
-.btn-reset {
-    background-color: #f5f5f5;
-    color: #7f8c8d;
-    border: 1px solid #e1e1e1;
+
+
+/* Div de errores */
+.floating-error {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    background-color: #e0313f;
+    border: 1px solid #e0313f;
+    color: hsl(0, 0%, 100%);
+    border-radius: 2px;
+    padding: 16px 20px 16px 16px;
+    display: none;
+    max-width: 25%;
+    min-width: 20%;
+    width: auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    font-family: Arial, sans-serif;
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
-.btn-reset:hover {
-    background-color: #e9e9e9;
+.floating-error strong {
+    display: block;
+    margin-bottom: 8px;
 }
 
-/* Estilos responsivos */
-@media (max-width: 768px) {
-    .form-row {
-        flex-direction: column;
-        gap: 15px;
-    }
+.floating-error ul {
+    margin: 0;
+    padding-left: 20px;
+}
 
-    .form-actions {
-        flex-direction: column;
-    }
+.floating-error li {
+    margin-bottom: 5px;
+}
 
-    .btn-modal {
-        width: 100%;
-    }
+.close-button {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #842029;
+}
+
+.floating-error.show {
+    display: block; /* o inline-block */
+    opacity: 1;
 }

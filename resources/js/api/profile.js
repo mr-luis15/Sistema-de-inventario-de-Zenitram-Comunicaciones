@@ -1,13 +1,10 @@
-function sendPassword() {
+export async function sendPassword() {
 
     const currentPassword = document.getElementById('current_password').value;
     const newPassword = document.getElementById('new_password').value;
     const newPasswordConfirmation = document.getElementById('new_password_confirmation').value;
 
-    const logoutForm = document.getElementById('logout-form');
-
-
-    fetch('http://zenitram.test/profile', {
+    return fetch('http://zenitram.test/profile', {
         method: 'POST',
         headers: {
             'X-CSRF-TOKEN': csrfToken,
@@ -21,17 +18,11 @@ function sendPassword() {
 
         })
     })
-        .then(async response => {
-            if (!response.ok) {
-                const errorsData = await response.json();
-                //console.log(errorsData);
-                
-                throw new Error(errorsData);
-            }
-            return response.json();
-        })
-        .then(data => {
-            console.log(data);
-            logoutForm.submit();
-        })
+    .then(response => {
+        return response.json();
+    })
+    .then(data => {
+        return data;
+    })
 }
+

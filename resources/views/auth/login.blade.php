@@ -1,6 +1,8 @@
 @extends('layouts.main')
 
-@section('css', asset('css/login.css'))
+@section('css')
+    @vite(['resources/css/custom/login.css', 'resources/js/app.js'])
+@endsection
 
 @section('title', 'Iniciar sesion')
 

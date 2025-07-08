@@ -22,9 +22,9 @@ class EmailRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'to' => 'required',
-            'subject' => 'required',
-            'body' => 'required'
+            'to' => ['required'],
+            'subject' => ['required'],
+            'body' => ['required']
         ];
     }
 }

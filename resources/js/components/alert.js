@@ -1,20 +1,9 @@
-
-/**
- * Alerta de mensaje
- */
-function customAlert({title, text, icon}) {
-    Swal.fire({
-        title: title,
-        text: text,
-        icon: icon
-    });
+export function customAlert({ title, text, icon }) {
+    Swal.fire({ title, text, icon });
 }
 
 
-/**
- * alerta de pregunta 
- */
-async function deleteAction({ title, text, icon }) {
+export async function deleteAction({ title, text, icon }) {
     return Swal.fire({
         title: title,
         text: text,

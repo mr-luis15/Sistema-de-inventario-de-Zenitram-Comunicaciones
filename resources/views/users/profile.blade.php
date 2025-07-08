@@ -1,8 +1,10 @@
 @extends('layouts.main')
 
-@section('css', asset('css/app.css'))
+@section('css')
+    @vite(['resources/css/custom/app.css', 'resources/js/css/app.js'])
+@endsection
 
-@section('title', 'Panel de Usuarios')
+@section('title', 'Perfil')
 
 @section('content')
 
@@ -37,10 +39,11 @@
                                 <div class="info-label">Rol:</div>
                                 <div class="info-value"> {{ $user->role }} </div>
                             </div>
+{{--                             
                             <div class="info-row">
                                 <div class="info-label">Departamento:</div>
                                 <div class="info-value">Logística</div>
-                            </div>
+                            </div> --}}
                             <div class="info-row">
                                 <div class="info-label">Fecha de registro:</div>
                                 <div class="info-value"> {{ $user->created_at->format('d - m - Y') }} </div>
@@ -59,16 +62,18 @@
                             </div>
                             <div class="info-row">
                                 <div class="info-label">Teléfono:</div>
-                                <div class="info-value phone-td">{{ $user->phone }}</div>
+                                <div id="phone-info" class="info-value phone-td">{{ $user->phone }}</div>
                             </div>
                             <div class="info-row">
                                 <div class="info-label">Correo electronico:</div>
                                 <div class="info-value"> {{ $user->email }} </div>
                             </div>
-                            <div class="info-row">
+
+                            {{-- <div class="info-row">
                                 <div class="info-label">Horario:</div>
                                 <div class="info-value">Lunes-Viernes, 9:00-18:00</div>
-                            </div>
+                            </div> --}}
+
                         </div>
                     </div>
                 </div>
@@ -113,7 +118,7 @@
                             </div>
                         </div>
 
-                        <button type="button" onclick="sendPassword()" class="btn btn-save mt-4">
+                        <button type="button" id="send-password" class="btn btn-save mt-4">
                             <i class="fas fa-save me-2"></i>Guardar Cambios
                         </button>
                     </form>
@@ -126,13 +131,13 @@
         </div>
     </div>
 
+
+    @include('layouts._partials.error-div')
+
+
+
 @section('script')
-
-    <script src="{{ asset('js/api/profile.js') }}"></script>
-    <script src="{{ asset('js/pages/profile.page.js') }}"></script>
-
+    @vite('resources/js/pages/profile/profile.js')
 @endsection
-
-
 
 @endsection

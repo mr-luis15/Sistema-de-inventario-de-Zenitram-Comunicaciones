@@ -18,6 +18,12 @@
             </a>
         </li>
         <li class="nav-item">
+            <a class="nav-link" href=" {{ route('email') }} ">
+                <i class="fas fa-envelope"></i> <span>Enviar mensaje</span>
+                <!--<span class="badge bg-danger">12</span>-->
+            </a>
+        </li>
+        <li class="nav-item">
             <a class="nav-link" href="#">
                 <i class="fas fa-shopping-cart"></i> <span>Pedidos</span>
                 <!--<span class="badge bg-success">24</span>-->

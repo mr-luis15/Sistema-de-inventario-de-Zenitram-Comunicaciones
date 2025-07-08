@@ -1,17 +1,19 @@
 @extends('layouts.main')
 
-@section('css', asset('css/app.css'))
+@section('css')
+    @vite(['resources/css/custom/app.css', 'resources/js/css/app.js'])
+@endsection
 
 @section('title', 'Dashboard | Panel principal')
 
 @section('content')
 
-@include('layouts.menu')
+    @include('layouts.menu')
 
-@include('layouts.topbar')
+    @include('layouts.topbar')
 
     <div id="main-content">
-        
+
         <div class="page-title">
             <h1>Panel de Administración</h1>
             <p>Resumen de estadísticas y actividad reciente</p>
@@ -108,12 +110,14 @@
                                         <td> {{ $user->phone }} </td>
                                         <td> {{ $user->role }} </td>
                                         <td>
-                                            <button class="action-btn btn btn-sm btn-outline-primary"><i
-                                                    class="fas fa-eye"></i></button>
-                                            <button class="action-btn btn btn-sm btn-outline-success"><i
-                                                    class="fas fa-edit"></i></button>
-                                            <button class="action-btn btn btn-sm btn-outline-danger"><i
-                                                    class="fas fa-trash"></i></button>
+                                            <div class="button-group">
+                                                <button class="action-btn btn btn-sm btn-outline-primary"><i
+                                                        class="fas fa-eye"></i></button>
+                                                <button class="action-btn btn btn-sm btn-outline-success"><i
+                                                        class="fas fa-edit"></i></button>
+                                                <button class="action-btn btn btn-sm btn-outline-danger"><i
+                                                        class="fas fa-trash"></i></button>
+                                            </div>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -191,10 +195,6 @@
         </div>
     </div>
 
-@section('script')
 
-    <script src="{{ asset('js/main.js') }}"></script>
-
-@endsection
 
 @endsection

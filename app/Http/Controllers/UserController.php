@@ -3,29 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateUserRequest;
+use App\Http\Requests\UpdateUserRequest;
 use App\Models\User;
 use Exception;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
 
-    /**
-     * Display a listing of the resource.
-     */
     public function index(): View
     {
-        $users = User::select(
-            'id',
-            'name',
-            'email',
-            'prefix',
-            'phone',
-            'role',
-            'status'
-        )
+        $users = User::select('id', 'name', 'email', 'prefix', 'phone', 'role', 'status')
             ->orderBy('id', 'desc')
             ->get();
 
@@ -34,44 +26,53 @@ class UserController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create(Request $request)
+
+    public function create(CreateUserRequest $request)
     {
-        //$user = new User();
+        $user = new User();
 
-        // Validaciones de los datos
+        $validateData = $request->validated();
 
-        $validateData = $request->validate([
-            'name' => 'required',
-            'email' => 'required',
-            'phone' => 'required',
-            'prefix' => 'required',
-            //'password' => 'required',
-            'role' => 'required',
-            'status' => 'required'
-        ]);
+        $user->name = $validateData['name'];
+        $user->email = strtolower($validateData['email']);
+        $user->phone = $validateData['phone'];
+        $user->prefix = $validateData['prefix'];
+        $user->role = $validateData['role'];
+        $user->status = $validateData['status'];
+        $user->password = Hash::make('12345');
 
-        //dd($validateData);
+        $result = $user->save();
 
-        return response()->json([
-            $validateData
-        ]);
+        try {
 
+            if ($result) {
+                return response()->json([
+                    'message' => 'Usuario agregado con exito',
+                    'error' => false,
+                    'user' => $user
+                ], 201);
+            }
+
+            return response()->json([
+                'message' => 'Usuario no creado',
+                'error' => true
+            ], 400);
+        } catch (Exception $e) {
+
+            return response()->json([
+                'message' => 'Error inesparado: ' . $e->getMessage(),
+                'error' => true
+            ], 500);
+        }
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+
     public function store(Request $request)
     {
         //
     }
 
-    /**
-     * Display the specified resource.
-     */
+
     public function show(User $user): JsonResponse
     {
         return response()->json([
@@ -80,28 +81,65 @@ class UserController extends Controller
             'email' => $user->email,
             'status' => $user->status,
             'phone' => $user->phone,
-            'prefix' => $user->prefix
+            'prefix' => $user->prefix,
+            'id' => $user->id
         ], 200);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+
     public function edit(User $user)
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, User $user)
+
+    public function update(UpdateUserRequest $request, User $user)
     {
-        //
+        $validate = $request->validated();
+
+
+        $user->name = $validate['name'];
+        $user->email = $validate['email'];
+        $user->prefix = $validate['prefix'];
+        $user->phone = $validate['phone'];
+        $user->status = $validate['status'];
+        $user->role = $validate['role'];
+
+        try {
+
+            $result = $user->update();
+
+            if ($result) {
+                return response()->json([
+                    'error' => false,
+                    'message' => 'Usuario actualizado con exito',
+                    'user' => $user
+                ], 200);
+            }
+
+            return response()->json([
+                    'error' => true,
+                    'message' => 'Hubo un error inesperado y no se actualizó el usuario',
+                ], 400);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'error' => true,
+                'message' => 'Error inesperado: ' . $e->getMessage(),
+                'errors' => $e->getMessage()
+            ], 500);
+        }
+
+
+        return response()->json([
+            'user' => $user,
+            'validate-data' => $validate
+        ]);
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Usar este metodo unicamente despues de hacer ciertas validaciones 
+     * que confirmen que no tiene datos relacionados en otras trablas
      */
     public function destroy(User $user)
     {
@@ -120,20 +158,32 @@ class UserController extends Controller
 
     public function delete(User $user): JsonResponse
     {
+
+        if ($user->id === Auth::id()) {
+            return response()->json([
+                'message' => 'No puedes eliminar  tu propio usuario.',
+                'error' => true
+            ], 401);
+        }
+
         try {
+            
             if ($user->delete()) {
                 return response()->json([
-                    'message' => 'Usuario eliminado exitosamente.'
+                    'message' => 'Usuario eliminado exitosamente.',
+                    'error' => false
                 ], 200);
             }
 
             return response()->json([
-                'message' => 'No se pudo eliminar al usuario'
+                'message' => 'No se pudo eliminar al usuario',
+                'error' => true
             ], 400);
 
         } catch (Exception $e) {
             return response()->json([
-                'message' => 'Hubo un error: ' . $e->getMessage()
+                'message' => 'Hubo un error: ' . $e->getMessage(),
+                'error' => true
             ], 500);
         }
     }

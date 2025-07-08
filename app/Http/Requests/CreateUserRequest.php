@@ -11,7 +11,7 @@ class CreateUserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,13 +22,43 @@ class CreateUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|max:255',
-            'email' => 'required|email|max:255|unique:users,email',
-            'phone' => 'required|digits:10|Integer',
-            'prefix' => 'required|digits:3',
-            'password' => 'required',
-            'role' => 'required',
-            'status' => 'required'
+            'name' => ['required', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'phone' => ['required', 'digits:10', 'numeric', 'unique:users,phone'],
+            'prefix' => ['required', 'max:4'],
+            'status' => 'required',
+                function ($attribute, $value, $fail) {
+                    if (!in_array($value, ['Activo', 'No activo'])) {
+                        $fail('El estatus solo puede ser "Activo" o "No activo"');
+                    }
+                },
+            'role' => [
+                'required',
+                function ($attribute, $value, $fail) {
+                    if (!in_array($value, ['Administrador', 'Colaborador'])) {
+                        $fail('El rol ' . strtolower($value) . ' no es valido');
+                    }
+                },
+            ]
+
+        ];
+    }
+
+
+    public function messages()
+    {
+        return [
+            'name.required' => 'El nombre es obligarotio',
+            'email.required' => 'El correo es obligarotio',
+            'phone.required' => 'El telefono es obligarotio',
+            'prefix.required' => 'El prefijo telefonico es obligarotio',
+            'role.required' => 'El rol es obligarotio',
+            'status.required' => 'El estatus es obligarotio',
+            'email.email' => 'El correo no esta en el formato de correo electronico',
+            'email.unique' => 'Este correo electronico ya está registrado',
+            'phone.unique' => 'Este telefono ya está registrado',
+            'phone.digits' => 'El telefono debe de tener 10 digitos',
+            'phone.numeric' => 'El telefono debe contener solo números'
         ];
     }
 }
