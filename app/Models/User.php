@@ -2,16 +2,17 @@
 
 namespace App\Models;
 
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
 
     use HasFactory;
-    //use SoftDeletes;
+    // use SoftDeletes;
 
     /**
      * Indica el nombre de la tabla en la base de datos
@@ -61,19 +62,27 @@ class User extends Authenticatable
 
 
 
-    public function showPhoneFormated()
+    // Pedidos donde es cliente
+    public function pedidosCliente()
     {
-        $array = str_split($this->phone);
-        $phone = "";
+        return $this->hasMany(Order::class, 'client_id');
+    }
 
-        for ($i = 0; $i <= count($array) - 1; $i++) {
+    // Pedidos donde es empleado asignado
+    public function pedidosEmpleado()
+    {
+        return $this->hasMany(Order::class, 'collaborator_id');
+    }
 
-            if ($i != 3 && $i != 6) {
-                $phone .= $array[$i];
-            } else {
-                $phone .= "-" . $array[$i];
-            }
-        }
-        return $phone;
+    // Servicios donde es cliente
+    public function serviciosComoCliente()
+    {
+        return $this->hasMany(Service::class, 'client_id');
+    }
+
+    // Servicios donde es empleado (quien presta el servicio)
+    public function serviciosComoEmpleado()
+    {
+        return $this->hasMany(Service::class, 'collaborator_id');
     }
 }

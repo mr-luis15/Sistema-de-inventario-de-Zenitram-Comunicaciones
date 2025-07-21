@@ -1,7 +1,7 @@
 @extends('layouts.main')
 
 @section('css')
-    @vite(['resources/css/custom/app.css', 'resources/js/css/app.js'])
+    @vite(['resources/css/custom/app.css', 'resources/js/style/app.js'])
 @endsection
 
 @section('title', 'Enviar email')

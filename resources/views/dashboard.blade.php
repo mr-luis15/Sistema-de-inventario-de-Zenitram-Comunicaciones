@@ -1,16 +1,16 @@
 @extends('layouts.main')
 
 @section('css')
-    @vite(['resources/css/custom/app.css', 'resources/js/css/app.js'])
+    @vite(['resources/css/custom/app.css', 'resources/js/style/app.js'])
 @endsection
 
 @section('title', 'Dashboard | Panel principal')
 
 @section('content')
 
-    @include('layouts.menu')
+@include('layouts.menu')
 
-    @include('layouts.topbar')
+@include('layouts.topbar')
 
     <div id="main-content">
 
@@ -47,8 +47,8 @@
                         <i class="fas fa-shopping-cart"></i>
                     </div>
                     <div class="stats-info">
-                        <h2>$24,560</h2>
-                        <p>Ingresos Totales</p>
+                        <h2> {{ $suppliers }} </h2>
+                        <p>Numero de provedores</p>
                     </div>
 
                 </div>
@@ -104,10 +104,11 @@
                             <tbody>
 
                                 @foreach ($users as $user)
+
                                     <tr>
                                         <td> {{ $user->name }} </td>
                                         <td> {{ $user->email }} </td>
-                                        <td> {{ $user->phone }} </td>
+                                        <td class="phone-td"> {{ $user->phone }} </td>
                                         <td> {{ $user->role }} </td>
                                         <td>
                                             <div class="button-group">
@@ -120,6 +121,7 @@
                                             </div>
                                         </td>
                                     </tr>
+                                    
                                 @endforeach
 
                             </tbody>
@@ -195,6 +197,9 @@
         </div>
     </div>
 
+@section('script')
+    @vite('resources/js/pages/dashboard/dashboard.js');
+@endsection
 
 
 @endsection

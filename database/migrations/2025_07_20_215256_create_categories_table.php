@@ -9,18 +9,14 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-
-
-    /**
-     * Una table intermedia para que los usuarios
-     * puedan tener uno o mas roles asignados (uno a muchos)
-     */
     public function up(): void
     {
-        Schema::create('roles', function (Blueprint $table) {
+        Schema::create('categories', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
             $table->string('name')->unique();
+            $table->string('description')->nullable();
+            $table->boolean('is_active')->default(true);
         });
     }
 
@@ -29,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('roles');
+        Schema::dropIfExists('categories');
     }
 };

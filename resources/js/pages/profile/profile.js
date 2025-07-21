@@ -2,6 +2,7 @@ import { sendPassword } from "../../api/profile";
 import { customAlert } from "../../components/alert";
 import { phoneFormated } from "../../utils/phoneFormated"
 import { showValidationErrors, closeErrorBox } from "../../utils/showValidationErrors";
+import { confirmAction } from "../../components/alert";
 
 
 
@@ -17,6 +18,18 @@ addEventListener('click', function (e) {
 
 
 async function changePassword() {
+
+
+    const userResponse = await confirmAction({
+        title: '¿Quieres cambiar tu contraseña?',
+        text: 'Si se cambia con exito se cerrará sesión automáticamente y tendrás que volver a iniciar con tu nueva contraseña',
+        icon: 'warning',
+        action: 'Cambiar contraseña'
+    });
+
+    if (!userResponse.isConfirmed) {
+        return;
+    }
 
     const logoutForm = document.getElementById('logout-form');
     const response = await sendPassword();

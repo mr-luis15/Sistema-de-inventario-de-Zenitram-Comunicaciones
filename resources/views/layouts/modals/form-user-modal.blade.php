@@ -60,7 +60,7 @@
 
                 <div class="form-actions">
                     <button type="reset" class="btn btn-sm btn-secondary">Limpiar Formulario</button>
-                    <button type="button" id="btn-submit-user-modal" class="btn btn-sm btn-primary">Agregar Usuario</button>
+                    <button type="button" id="btn-submit-modal" class="btn btn-sm btn-primary">Agregar Usuario</button>
                 </div>
             </form>
         </div>

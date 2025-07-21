@@ -1,15 +1,18 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmailController;
-use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\RoleController;
 use App\Http\Middleware\EnsureUserIsAdmin;
-
+use App\Http\Controllers\ProviderController;
+use App\Http\Controllers\SupplierController;
 
 /**
  * Public routes
@@ -40,7 +43,6 @@ Route::get('/register', [RegisterController::class, 'index'])->name('register');
 Route::post('/register', [RegisterController::class, 'create'])->name('register-data');
 
 
-
 /**
  * Admin routes
  */
@@ -62,13 +64,43 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
      */
     Route::get('/users', [UserController::class, 'index'])->name('users');
     Route::get('/users/{user}', [UserController::class, 'show']);
-    Route::post('/users', [UserController::class, 'create'])->name('create.user');
+    Route::post('/users', [UserController::class, 'create']);
     Route::patch('/users/{user}', [UserController::class, 'update']);
     Route::delete('/users/{user}', [UserController::class, 'delete']);
 
 
+    /**
+     * Ruta de provedores
+     */
+    Route::get('/suppliers', [SupplierController::class, 'index'])->name('providers');
+    Route::get('/suppliers/{supplier}', [SupplierController::class, 'show']);
+    Route::post('/suppliers', [SupplierController::class, 'create']);
+    Route::patch('/suppliers/{supplier}', [SupplierController::class, 'update']);
+    Route::delete('/suppliers/{supplier}', [SupplierController::class, 'delete']);
 
 
+    /**
+     * Rutas de categorias
+     */
+    Route::get('/categories', [CategoryController::class, 'index'])->name('categories');
+    Route::get('/categories/{category}', [CategoryController::class, 'show']);
+    Route::post('/categories', [CategoryController::class, 'create']);
+    Route::patch('/categories/{category}', [CategoryController::class, 'update']);
+    Route::delete('/categories/{category}', [CategoryController::class, 'delete']);
+
+
+    /**
+     * Rutas de productos
+     */
+    Route::get('/products', [ProductController::class, 'index'])->name('products');
+
+
+
+
+
+
+
+    
     /**
      * Rutas para correos electronicos
      */

@@ -44,6 +44,7 @@ class UpdateUserRequest extends FormRequest
             'phone' => [
                 'required', 
                 'digits:10',
+                'integer',
                 Rule::unique('users')->ignore($userId)
             ],
             'status' => [
@@ -67,6 +68,7 @@ class UpdateUserRequest extends FormRequest
             'email.email' => 'El correo debe tener el formato de un correo electronico ejemplo@dominio.com',
             'email.unique' => 'Este correo electronico ya está registrado con otro usuario',
             'phone.required' => 'El telefono es obligatorio',
+            'phone.integer' => 'El telefono solo puede contener numeros',
             'phone.digits' => 'El telefono debe contener 10 digitos obligatoriamente',
             'phone.unique' => 'Este telefono ya esta registrado con otro usuario',
             'status' => 'El estatus del usuario es obligatorio'

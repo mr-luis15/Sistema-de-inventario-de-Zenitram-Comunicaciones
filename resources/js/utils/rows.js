@@ -3,39 +3,73 @@ import { showSpanStatus } from "./showStatusSpan";
 
 
 
-
-
-export function updateRow(userData, id) {
-    const idRow = 'row-user-' + id;
+export function updateRow(data, idRow, columns, specialOptions = {}) {
     const row = document.getElementById(idRow);
+    if (!row) {
+        console.error(`Row with id ${idRow} not found.`);
+        return;
+    }
+
     const celdas = row.getElementsByTagName('td');
 
-    const nombreCeldas = ['name', 'email', 'status', 'phone', 'role'];
-
-    nombreCeldas.forEach((key, index) => {
+    columns.forEach((key, index) => {
         const celda = celdas[index];
-        const valor = userData[key];
+        const valor = data[key];
 
-        switch (key) {
-            case 'status':
-                celda.innerHTML = ''; // Limpia el contenido anterior
-                const span = document.createElement('span');
-                span.classList.add('status-badge');
-                span.textContent = valor;
-                celda.appendChild(span);
-                showSpanStatus(valor, span); // Tu función existente
-                break;
-
-            case 'phone':
-                celda.textContent = phoneFormated(celda);
-                break;
-
-            default:
-                celda.textContent = valor;
+        if (specialOptions[key] === 'status') {
+            celda.innerHTML = '';
+            const span = document.createElement('span');
+            span.classList.add('status-badge');
+            span.textContent = valor;
+            celda.appendChild(span);
+            showSpanStatus(valor, span);
+        } else if (specialOptions[key] === 'phone') {
+            celda.textContent = valor;
+            celda.textContent = phoneFormated(celda);
+        } else {
+            celda.textContent = valor ?? '';
         }
     });
 }
 
+// 
+// 
+// export function updateRow(userData, id) {
+    // const idRow = 'row-user-' + id;
+    // const row = document.getElementById(idRow);
+    // const celdas = row.getElementsByTagName('td');
+// 
+    // const nombreCeldas = ['name', 'email', 'status', 'phone', 'role'];
+// 
+    // nombreCeldas.forEach((key, index) => {
+        // const celda = celdas[index];
+        // const valor = userData[key];
+// 
+        // switch (key) {
+            // case 'status':
+                // celda.innerHTML = '';
+                // const span = document.createElement('span');
+                // span.classList.add('status-badge');
+                // span.textContent = valor;
+                // celda.appendChild(span);
+                // showSpanStatus(valor, span);
+                // break;
+// 
+            // case 'phone':
+               // Reemplazamos el textContent de 'phone' para que
+               // la funcion phoneFormated() mpdifique el texto del telefono
+                //recien actualizado                
+                // celda.textContent = userData[key];
+                // celda.textContent = phoneFormated(celda);
+                // break;
+// 
+            // default:
+                // celda.textContent = valor;
+        // }
+    // });
+// }
+// 
+// 
 
 
 
@@ -44,70 +78,60 @@ export function updateRow(userData, id) {
 
 
 
-
-export function deleteRow(id) {
-    const idRow = 'row-user-' + id;
+export function deleteRow(idRow) {
+    //const idRow = 'row-user-' + id;
     const row = document.getElementById(idRow);
     row.remove();
 }
 
-export function addRow(userData, idTable) {
 
+
+
+
+export function addRow(data, idTable, columns, specialOptions = {}) {
     const table = document.getElementById(idTable);
-    const userId = userData['id'];
-    const idRow = `row-user-${userId}`;
+    const dataId = data['id'];
+    const idRow = `row-${idTable}-${dataId}`;
 
     const row = table.insertRow(1);
     row.id = idRow;
 
-    const camposPermitidos = ['name', 'email', 'status', 'phone', 'role'];
-    const camposTextoPlano = ['name', 'email', 'role'];
-
-    camposPermitidos.forEach(campo => {
-
+    columns.forEach((key) => {
         const cel = row.insertCell();
+        const value = data[key];
 
-        if (camposTextoPlano.includes(campo)) {
-            cel.textContent = userData[campo];
-        }
-
-        switch (campo) {
-
-            case 'phone':
-                cel.textContent = userData[campo];
-                cel.classList.add('phone-td');
-                cel.textContent = phoneFormated(cel);
-                break;
-
-            case 'status':
-                const span = document.createElement('span');
-                span.textContent = userData[campo];
-                span.classList.add('status-badge');
-                cel.appendChild(span);
-                showSpanStatus(span.textContent, span);
-                break;
+        if (specialOptions[key] === 'status') {
+            const span = document.createElement('span');
+            span.textContent = value;
+            span.classList.add('status-badge');
+            cel.appendChild(span);
+            showSpanStatus(value, span);
+        } else if (specialOptions[key] === 'phone') {
+            cel.textContent = value;
+            cel.textContent = phoneFormated(cel);
+        } else {
+            cel.textContent = value ?? '';
         }
     });
 
+    // Si deseas agregar acciones (ver, editar, eliminar):
+    if (specialOptions.actions !== false) {
+        const celActions = row.insertCell();
+        const viewBtn = makeActionBtn('action-btn btn btn-sm btn-outline-primary view-button', 'fa-eye', dataId);
+        const editBtn = makeActionBtn('action-btn btn btn-sm btn-outline-success edit-button', 'fa-edit', dataId);
+        const deleteBtn = makeActionBtn('action-btn btn btn-sm btn-outline-danger delete-button', 'fa-trash', dataId);
 
-    // Agregar los botones
-    let celActions = row.insertCell();
-
-    const viewBtn = makeActionBtn('action-btn btn btn-sm btn-outline-primary view-user-button', 'fa-eye', userId);
-    const editBtn = makeActionBtn('action-btn btn btn-sm btn-outline-success edit-user-button', 'fa-edit', userId);
-    const deleteBtn = makeActionBtn('action-btn btn btn-sm btn-outline-danger delete-user-button', 'fa-trash', userId);
-
-    const buttonGroup = document.createElement('div');
-    buttonGroup.classList.add('button-group');
-    buttonGroup.append(viewBtn, editBtn, deleteBtn);
-    celActions.appendChild(buttonGroup);
+        const buttonGroup = document.createElement('div');
+        buttonGroup.classList.add('button-group');
+        buttonGroup.append(viewBtn, editBtn, deleteBtn);
+        celActions.appendChild(buttonGroup);
+    }
 }
-
 
 function makeActionBtn(cssClasses, faIconClass, dataId) {
     const button = document.createElement('button');
-    button.className = `${cssClasses}`;
-    button.setAttribute('data-user-id', dataId);
+    button.className = cssClasses;
+    button.setAttribute('data-id', dataId);
 
     const icon = document.createElement('i');
     icon.className = `fas ${faIconClass}`;
@@ -115,4 +139,3 @@ function makeActionBtn(cssClasses, faIconClass, dataId) {
 
     return button;
 }
-

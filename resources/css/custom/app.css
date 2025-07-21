@@ -1301,6 +1301,7 @@ body {
 }
 
 .form-group input,
+.form-group textarea,
 .form-group select {
     width: 100%;
     padding: 14px 16px;

@@ -45,7 +45,7 @@
                      <a href="{{ route('profile') }}" class="dropdown-item">
                          <i class="fas fa-user"></i> Mi Perfil
                      </a>
-                     <a href="#" class="dropdown-item">
+                     {{-- <a href="#" class="dropdown-item">
                          <i class="fas fa-cog"></i> Configuración
                      </a>
                      <a href="#" class="dropdown-item">
@@ -53,7 +53,7 @@
                      </a>
                      <a href="#" class="dropdown-item">
                          <i class="fas fa-lock"></i> Seguridad
-                     </a>
+                     </a> --}}
                      <div class="dropdown-divider"></div>
 
                      <form action="{{ route('logout') }}" method="POST" id="logout-form">

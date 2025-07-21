@@ -3,7 +3,7 @@ export function customAlert({ title, text, icon }) {
 }
 
 
-export async function deleteAction({ title, text, icon }) {
+export async function confirmAction({ title, text, icon, action }) {
     return Swal.fire({
         title: title,
         text: text,
@@ -11,7 +11,7 @@ export async function deleteAction({ title, text, icon }) {
         showCancelButton: true,
         confirmButtonColor: "#3085d6",
         cancelButtonColor: "#d33",
-        confirmButtonText: "Eliminar",
+        confirmButtonText: action,
         cancelButtonText: "Cancelar"
     });
 }

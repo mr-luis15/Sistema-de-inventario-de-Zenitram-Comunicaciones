@@ -14,45 +14,50 @@
         <li class="nav-item">
             <a class="nav-link" href=" {{ route('users') }} ">
                 <i class="fas fa-users"></i> <span>Usuarios</span>
-                <!--<span class="badge bg-danger">12</span>-->
+                {{-- <span class="badge bg-danger">12</span> --}}
             </a>
         </li>
+{{--         
         <li class="nav-item">
+            <a class="nav-link" href=" {{ route('roles') }} ">
+                <i class="fas fa-user-tag"></i> <span>Gestionar roles</span>
+                <!--<span class="badge bg-success">24</span>-->
+            </a>
+        </li> --}}
+        {{-- <li class="nav-item">
             <a class="nav-link" href=" {{ route('email') }} ">
                 <i class="fas fa-envelope"></i> <span>Enviar mensaje</span>
                 <!--<span class="badge bg-danger">12</span>-->
             </a>
-        </li>
+        </li> --}}
         <li class="nav-item">
-            <a class="nav-link" href="#">
-                <i class="fas fa-shopping-cart"></i> <span>Pedidos</span>
-                <!--<span class="badge bg-success">24</span>-->
+            <a class="nav-link" href=" {{ route('providers') }} ">
+                <i class="fas fa-car-side"></i> <span>Provedores</span>
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href=" {{ route('categories') }} ">
+                <i class="fas fa-boxes"></i> <span>Categorias</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href=" {{ route('products') }} ">
                 <i class="fas fa-box"></i> <span>Productos</span>
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="#">
-                <i class="fas fa-chart-pie"></i> <span>Análisis</span>
+            <a class="nav-link" href=" {{ route('products') }} ">
+                <i class="fas fa-box"></i> <span>Pedidos</span>
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="#">
-                <i class="fas fa-cog"></i> <span>Configuración</span>
+            <a class="nav-link" href=" {{ route('products') }} ">
+                <i class="fas fa-box"></i> <span>Ventas</span>
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="#">
-                <i class="fas fa-calendar-alt"></i> <span>Calendario</span>
-            </a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="#">
-                <i class="fas fa-comments"></i> <span>Mensajes</span>
-                <!--<span class="badge bg-primary">5</span>-->
+            <a class="nav-link" href=" {{ route('products') }} ">
+                <i class="fas fa-box"></i> <span>Servicios</span>
             </a>
         </li>
         <li class="nav-item mt-auto">

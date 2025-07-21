@@ -1,7 +1,7 @@
 @extends('layouts.main')
 
 @section('css')
-    @vite(['resources/css/custom/register.css', 'resources/js/css/register.js'])
+    @vite(['resources/css/custom/register.css', 'resources/js/style/register.js'])
 @endsection
 
 @section('title', 'Registrarse')

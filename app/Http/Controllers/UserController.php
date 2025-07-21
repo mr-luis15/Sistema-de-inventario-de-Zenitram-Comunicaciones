@@ -67,12 +67,6 @@ class UserController extends Controller
     }
 
 
-    public function store(Request $request)
-    {
-        //
-    }
-
-
     public function show(User $user): JsonResponse
     {
         return response()->json([
@@ -87,16 +81,14 @@ class UserController extends Controller
     }
 
 
-    public function edit(User $user)
-    {
-        //
-    }
-
-
     public function update(UpdateUserRequest $request, User $user)
     {
-        $validate = $request->validated();
+        /**
+         * Buscar la forma de devolver un json UNICAMENTE 
+         * con los datos que fueron actualizados
+         */
 
+        $validate = $request->validated();
 
         $user->name = $validate['name'];
         $user->email = $validate['email'];

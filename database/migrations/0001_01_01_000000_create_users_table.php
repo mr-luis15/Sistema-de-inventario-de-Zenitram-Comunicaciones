@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('phone', 10)->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->enum('role', ['Administrador', 'Colaborador'])->default('Administrador');
+            $table->enum('role', ['Administrador', 'Colaborador', 'Cliente'])->default('Administrador');
             $table->enum('status', ['Activo', 'No activo'])->default('Activo');
             $table->string('prefix', 3)->default('52');
             $table->softDeletes();
