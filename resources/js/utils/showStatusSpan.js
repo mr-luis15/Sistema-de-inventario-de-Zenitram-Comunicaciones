@@ -9,6 +9,9 @@ export function showSpanStatus(status, span) {
         case 'No activo':
             span.classList.add('badge-danger');
             break;
+        case 'Sin categoría':
+        case 'Sin proveedor':
+            span.classList.add('badge-gray');
         default:
             span.classList.add('badge-warning');
     }

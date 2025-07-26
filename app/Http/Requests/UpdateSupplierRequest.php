@@ -30,7 +30,7 @@ class UpdateSupplierRequest extends FormRequest
             'email' => [
                 'required',
                 'email',
-                Rule::unique('suppliers')->ignore($supplierId)
+                //Rule::unique('suppliers')->ignore($supplierId)
             ],
             'phone' => [
                 'required',

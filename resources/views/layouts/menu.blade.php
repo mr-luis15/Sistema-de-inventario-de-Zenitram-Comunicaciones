@@ -31,7 +31,7 @@
             </a>
         </li> --}}
         <li class="nav-item">
-            <a class="nav-link" href=" {{ route('providers') }} ">
+            <a class="nav-link" href=" {{ route('suppliers') }} ">
                 <i class="fas fa-car-side"></i> <span>Provedores</span>
             </a>
         </li>
@@ -46,18 +46,18 @@
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href=" {{ route('products') }} ">
-                <i class="fas fa-box"></i> <span>Pedidos</span>
+            <a class="nav-link" href=" {{ route('plans') }} ">
+                <i class="fas fa-copy"></i> <span>Planes</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href=" {{ route('services') }} ">
+                <i class="fas fa-network-wired"></i> <span>Servicios</span>
             </a>
         </li>
         <li class="nav-item">
             <a class="nav-link" href=" {{ route('products') }} ">
-                <i class="fas fa-box"></i> <span>Ventas</span>
-            </a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href=" {{ route('products') }} ">
-                <i class="fas fa-box"></i> <span>Servicios</span>
+                <i class="fas fa-user-clock"></i> <span>Citas</span>
             </a>
         </li>
         <li class="nav-item mt-auto">

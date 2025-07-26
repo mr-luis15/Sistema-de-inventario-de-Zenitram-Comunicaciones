@@ -1,5 +1,4 @@
 export async function getCategory(id) {
-
     return fetch(`http://zenitram.test/categories/${id}`, {
         method: 'GET',
         headers: {
@@ -17,11 +16,31 @@ export async function getCategory(id) {
 }
 
 
-/**
-* Podemos validar en el navegador el codigo 
-* de la respuesta http y mostrar un mensaje 
-* personalizado
-* */
+
+
+
+
+export async function getCategoryList() {
+
+    return fetch(`http://zenitram.test/categories`, {
+        method: 'GET',
+        headers: {
+            'X-CSRF-TOKEN': csrfToken,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        }
+    })
+        .then(response => {
+            return (!response.ok) ? null : response.json();
+        })
+        .then(data => {
+            return data;
+        })
+}
+
+
+
+
 
 export async function deleteCategory(id) {
 
@@ -39,9 +58,6 @@ export async function deleteCategory(id) {
 
 
 
-/**
- * Funcion para crear usuario
- */
 
 
 

@@ -6,51 +6,42 @@ use App\Http\Controllers\EmailController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PlanController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterController;
-use App\Http\Controllers\RoleController;
+use App\Http\Controllers\ServiceController;
 use App\Http\Middleware\EnsureUserIsAdmin;
-use App\Http\Controllers\ProviderController;
 use App\Http\Controllers\SupplierController;
 
-/**
- * Public routes
- */
 
-
+// Public routes
 Route::view('/', 'public.home')->name('home');
-
 Route::view('/conact', 'public.contact')->name('contact');
-
 Route::view('/about', 'public.about')->name('about');
 
 
 
 
-/**
- * Login routes
- */
+// Login routes
 Route::get('/login', [LoginController::class, 'index'])->name('login');
 Route::post('/login', [LoginController::class, 'login']);
 
 
 
-/**
- * Register routes
- */
+
+// User register routes
 Route::get('/register', [RegisterController::class, 'index'])->name('register');
 Route::post('/register', [RegisterController::class, 'create'])->name('register-data');
 
 
-/**
- * Admin routes
- */
+
+
+// Admin routes
 Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
 
-    /**
-     * Rutas de navegacion
-     */
+
+    // Navigation routes
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
     Route::get('/profile', [ProfileController::class, 'profile'])->withoutMiddleware(EnsureUserIsAdmin::class)->name('profile');
@@ -58,54 +49,72 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
 
 
 
-
-    /**
-     * Rutas de usuarios
-     */
-    Route::get('/users', [UserController::class, 'index'])->name('users');
+    
+    // Users routes
+    Route::get('/users/view', [UserController::class, 'index'])->name('users');
     Route::get('/users/{user}', [UserController::class, 'show']);
     Route::post('/users', [UserController::class, 'create']);
     Route::patch('/users/{user}', [UserController::class, 'update']);
     Route::delete('/users/{user}', [UserController::class, 'delete']);
 
 
-    /**
-     * Ruta de provedores
-     */
-    Route::get('/suppliers', [SupplierController::class, 'index'])->name('providers');
+    
+
+    // Suppliers routes
+    Route::get('/suppliers/view', [SupplierController::class, 'index'])->name('suppliers');
+    Route::get('/suppliers', [SupplierController::class, 'list']);
     Route::get('/suppliers/{supplier}', [SupplierController::class, 'show']);
     Route::post('/suppliers', [SupplierController::class, 'create']);
     Route::patch('/suppliers/{supplier}', [SupplierController::class, 'update']);
     Route::delete('/suppliers/{supplier}', [SupplierController::class, 'delete']);
 
 
-    /**
-     * Rutas de categorias
-     */
-    Route::get('/categories', [CategoryController::class, 'index'])->name('categories');
+
+
+    // Categories routes
+    Route::get('/categories/view', [CategoryController::class, 'index'])->name('categories');
+    Route::get('/categories', [CategoryController::class, 'list']);
     Route::get('/categories/{category}', [CategoryController::class, 'show']);
     Route::post('/categories', [CategoryController::class, 'create']);
     Route::patch('/categories/{category}', [CategoryController::class, 'update']);
     Route::delete('/categories/{category}', [CategoryController::class, 'delete']);
 
 
-    /**
-     * Rutas de productos
-     */
-    Route::get('/products', [ProductController::class, 'index'])->name('products');
+
+
+    // Products routes
+    Route::get('/products/view', [ProductController::class, 'index'])->name('products');
+    Route::get('/products', [CategoryController::class, 'list']);
+    Route::get('/products/{product}', [ProductController::class, 'show']);
+    Route::post('/products', [ProductController::class, 'create']);
+    Route::patch('/products/{product}', [ProductController::class, 'update']);
+    Route::delete('/products/{product}', [ProductController::class, 'delete']);
 
 
 
 
+    // Plans routes
+    Route::get('/plans/view', [PlanController::class, 'index'])->name('plans');
+    Route::get('/plans/{plan}', [PlanController::class, 'show']);
+    Route::post('/plans', [PlanController::class, 'create']);
+    Route::delete('/plans/{plan}', [PlanController::class, 'delete']);
+    Route::patch('/plans/{plan}', [PlanController::class, 'update']);
 
 
 
-    
-    /**
-     * Rutas para correos electronicos
-     */
-    Route::get('email', [EmailController::class, 'email'])->name('email');
-    Route::get('email/{user}', [EmailController::class, 'userEmail'])->name('user.email');
+
+    // Services routes
+    Route::get('/services/view', [ServiceController::class, 'index'])->name('services');
+    Route::get('/services/{service}', [ServiceController::class, 'show']);
+    Route::get('/services', [ServiceController::class, 'list']);
+
+
+
+
+    // Mail routes
+    Route::get('email/users', [EmailController::class, 'usersEmail'])->name('users.email');
+    Route::get('email/suppliers', [EmailController::class, 'suppliersEmail'])->name('suppliers.email');
+
 });
 
 

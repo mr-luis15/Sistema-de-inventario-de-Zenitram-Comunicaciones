@@ -13,6 +13,6 @@ class SupplierSeeder extends Seeder
      */
     public function run(): void
     {
-        Supplier::factory()->count(34)->create();
+        Supplier::factory()->count(3)->create();
     }
 }

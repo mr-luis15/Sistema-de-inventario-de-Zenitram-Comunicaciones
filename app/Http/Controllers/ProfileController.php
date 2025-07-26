@@ -13,7 +13,7 @@ class ProfileController extends Controller
     public function profile()
     {
         $user = Auth::user();
-        return view('users.profile', compact('user'));
+        return view('modules.users.profile', compact('user'));
     }
 
 
@@ -44,6 +44,7 @@ class ProfileController extends Controller
                 'message' => 'Ha habido un error al cambiar la contraseña',
                 'error' => true
             ], 422);
+            
         } catch (Exception $e) {
 
             return response()->json([

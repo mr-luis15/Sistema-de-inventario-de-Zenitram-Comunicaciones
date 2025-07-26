@@ -36,7 +36,7 @@ class UpdateUserRequest extends FormRequest
             'role' => [
                 'required',
                 function ($attribute, $value, $fail) {
-                    if (!in_array($value, ['Administrador', 'Colaborador'])) {
+                    if (!in_array($value, ['Administrador', 'Colaborador', 'Cliente'])) {
                         $fail('El rol ' . strtolower($value) . ' no es valido');
                     }
                 }

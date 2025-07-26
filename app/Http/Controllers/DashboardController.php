@@ -2,28 +2,26 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Service;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Supplier;
+use App\Models\Product;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        $users = User::select('name','email','phone','role',)
-        ->where('status', 'Activo')
-        ->limit(3)
-        ->orderBy('id', 'desc')
-        ->get();
-
-        $user_count = User::count();
-
+        $users = User::orderBy('id', 'desc')->get();
         $suppliers = Supplier::count();
+        $products = Product::count();
+        $services = Service::count();
 
-        return view('dashboard')->with([
+        return view('modules.dashboard')->with([
             'users' => $users,
-            'user_count' => $user_count,
-            'suppliers' => $suppliers
+            'suppliers' => $suppliers,
+            'products' => $products,
+            'services' => $services
         ]);
     }
 }

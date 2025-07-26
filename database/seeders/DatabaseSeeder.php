@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Product;
 use App\Models\Supplier;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -17,9 +18,10 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         $this->call([
-            //UserSeeder::class,
+            UserSeeder::class,
             //SupplierSeeder::class,
-            CategorySeeder::class
+            //CategorySeeder::class,
+            //ProductSeeder::class
         ]);
     }
 }

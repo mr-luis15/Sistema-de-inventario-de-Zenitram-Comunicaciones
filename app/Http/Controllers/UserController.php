@@ -11,41 +11,29 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Throwable;
 
 class UserController extends Controller
 {
 
+
     public function index(): View
     {
-        $users = User::select('id', 'name', 'email', 'prefix', 'phone', 'role', 'status')
-            ->orderBy('id', 'desc')
-            ->get();
-
-        return view('users.index')->with([
-            'users' => $users
-        ]);
+        $users = User::orderBy('id', 'desc')->get();
+        return view('modules.users.users', compact('users'));
     }
 
 
     public function create(CreateUserRequest $request)
     {
-        $user = new User();
-
-        $validateData = $request->validated();
-
-        $user->name = $validateData['name'];
-        $user->email = strtolower($validateData['email']);
-        $user->phone = $validateData['phone'];
-        $user->prefix = $validateData['prefix'];
-        $user->role = $validateData['role'];
-        $user->status = $validateData['status'];
-        $user->password = Hash::make('12345');
-
-        $result = $user->save();
+        $validate = $request->validated();
+        $validate['password'] = Hash::make('12345');
+        $validate['email'] = strtolower($validate['email']);
+        $user = User::create($validate);
 
         try {
 
-            if ($result) {
+            if ($user) {
                 return response()->json([
                     'message' => 'Usuario agregado con exito',
                     'error' => false,
@@ -84,22 +72,15 @@ class UserController extends Controller
     public function update(UpdateUserRequest $request, User $user)
     {
         /**
-         * Buscar la forma de devolver un json UNICAMENTE 
+         * Buscar la forma de devolver un json UNICAMENTE
          * con los datos que fueron actualizados
          */
 
         $validate = $request->validated();
-
-        $user->name = $validate['name'];
-        $user->email = $validate['email'];
-        $user->prefix = $validate['prefix'];
-        $user->phone = $validate['phone'];
-        $user->status = $validate['status'];
-        $user->role = $validate['role'];
+        $validate['email'] = strtolower($validate['email']);
+        $result = $user->update($validate);
 
         try {
-
-            $result = $user->update();
 
             if ($result) {
                 return response()->json([
@@ -110,27 +91,23 @@ class UserController extends Controller
             }
 
             return response()->json([
-                    'error' => true,
-                    'message' => 'Hubo un error inesperado y no se actualizó el usuario',
-                ], 400);
+                'error' => true,
+                'message' => 'Hubo un error inesperado y no se actualizó el usuario',
+            ], 400);
 
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
+
             return response()->json([
                 'error' => true,
                 'message' => 'Error inesperado: ' . $e->getMessage(),
                 'errors' => $e->getMessage()
             ], 500);
+
         }
-
-
-        return response()->json([
-            'user' => $user,
-            'validate-data' => $validate
-        ]);
     }
 
     /**
-     * Usar este metodo unicamente despues de hacer ciertas validaciones 
+     * Usar este metodo unicamente despues de hacer ciertas validaciones
      * que confirmen que no tiene datos relacionados en otras trablas
      */
     public function destroy(User $user)
@@ -143,40 +120,33 @@ class UserController extends Controller
     /**
      * findOrFail(): regresa una respuesta 404
      * si el usuario no existe o el objeto no se crea
-     * 
+     *
      * find(): regresa un objeto nulo, no una respuesta
      * y se puede validar de forma personalizada
      */
 
     public function delete(User $user): JsonResponse
     {
-
         if ($user->id === Auth::id()) {
             return response()->json([
-                'message' => 'No puedes eliminar  tu propio usuario.',
-                'error' => true
-            ], 401);
+                'error' => true,
+                'message' => 'No se puede eliminar el usuario'
+            ]);
         }
 
-        try {
-            
-            if ($user->delete()) {
-                return response()->json([
-                    'message' => 'Usuario eliminado exitosamente.',
-                    'error' => false
-                ], 200);
-            }
+        $result = $user->delete();
 
-            return response()->json([
-                'message' => 'No se pudo eliminar al usuario',
-                'error' => true
-            ], 400);
-
-        } catch (Exception $e) {
-            return response()->json([
-                'message' => 'Hubo un error: ' . $e->getMessage(),
-                'error' => true
-            ], 500);
+        if ($result) {
+            $error = false;
+            $message = 'Usuario eliminado con exito';
+        } else {
+            $error = true;
+            $message = 'Error al eliminar el usuario';
         }
+
+        return response()->json([
+            'error' => $error,
+            'message' => $message,
+        ]);
     }
 }

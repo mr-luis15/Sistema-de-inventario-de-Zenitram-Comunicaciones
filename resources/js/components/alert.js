@@ -3,6 +3,15 @@ export function customAlert({ title, text, icon }) {
 }
 
 
+export function successAlert({title, text}) {
+    Swal.fire({ title, text, icon: 'success' });
+}
+
+export function errorAlert({title, text}) {
+    Swal.fire({ title, text, icon: 'error' });
+}
+
+
 export async function confirmAction({ title, text, icon, action }) {
     return Swal.fire({
         title: title,

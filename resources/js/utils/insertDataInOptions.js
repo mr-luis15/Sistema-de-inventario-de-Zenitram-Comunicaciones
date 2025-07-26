@@ -7,3 +7,25 @@ export function insertDataInOptions(select, data) {
         select.appendChild(option);
     }
 }
+
+
+
+
+export function insertDataInOptionsArray(select, data, option_value) {
+
+    select.innerHTML = ''; // Limpia todas las opciones
+
+    // Siempre crea la opción por defecto
+    const defaultOption = document.createElement('option');
+    defaultOption.className = 'option-default';
+    defaultOption.value = 'none';
+    defaultOption.innerText = 'Escoger ' + option_value;
+    select.appendChild(defaultOption);
+
+    for (let item of data) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.innerText = item.name;
+        select.appendChild(option);
+    }
+}

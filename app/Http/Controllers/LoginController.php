@@ -59,6 +59,6 @@ class LoginController extends Controller
 
     public function index(): View
     {
-        return view('auth.login');
+        return view('modules.auth.login');
     }
 }

@@ -23,3 +23,14 @@ export function statusListener() {
         showSpanStatus(textStatus, span);
     });
 }
+
+
+
+
+export function tagElement() {
+    const tagElement = document.getElementById('tag-element-none');
+    const table = document.querySelector('table thead tr');
+    if (tagElement) {
+        tagElement.colSpan = table.children.length;
+    }
+}

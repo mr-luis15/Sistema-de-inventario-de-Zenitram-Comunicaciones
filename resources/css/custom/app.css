@@ -489,12 +489,24 @@ body {
     font-size: 1.2rem;
 }
 
+tbody,
+td,
+tfoot,
+th,
+thead,
+tr {
+    border-color: inherit;
+    border-style: none;
+    border-width: 0;
+}
+
+
 .table thead th {
     background-color: #f8f9fa;
     color: #495057;
     font-weight: 600;
     border-top: none;
-    border-bottom: 2px solid #e9ecef;
+    /*border-bottom: 2px solid #e9ecef;*/
     padding: 15px;
 }
 
@@ -506,10 +518,25 @@ body {
 }
 
 .button-group {
-  display: flex;
-  gap: 6px;
-  align-items: center; /* para alinear verticalmente */
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    /* para alinear verticalmente */
 }
+
+/* Ejemplo: forzar tu color de fondo */
+.table {
+    background-color: white !important;
+    border: none !important;
+}
+
+/* Evitar los bordes de DataTables */
+.table td,
+.table th,
+.table tbody {
+    border: none !important;
+}
+
 
 
 .table tbody tr {
@@ -519,6 +546,72 @@ body {
 .table tbody tr:hover {
     background-color: #f8fafc;
 }
+
+
+
+/* Estilo para el input de búsqueda */
+.dataTables_filter input[type="search"] {
+    width: 250px;
+    padding: 6px 12px;
+    border: 1.5px solid #ced4da;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.dataTables_filter input[type="search"]:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Opcional: posicionar la caja de búsqueda a la derecha */
+.dataTables_filter {
+    float: right;
+    text-align: right;
+    margin-bottom: 1em;
+}
+
+/* Estilo tabla: bordes suaves, sombra ligera */
+table.dataTable {
+    border-collapse: separate !important;
+    border-spacing: 0 10px !important;
+    width: 100%;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Encabezados con fondo sutil */
+table.dataTable thead th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    padding: 12px 15px;
+    border-bottom: 2px solid #dee2e6;
+}
+
+/* Filas con fondo blanco y separación */
+table.dataTable tbody tr {
+    background-color: white;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.05);
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: table-row; /* Para que mantenga el comportamiento de fila */
+}
+
+/* Celdas con padding cómodo */
+table.dataTable tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+}
+
+/* Quitar bordes entre filas para efecto limpio */
+table.dataTable tbody tr + tr {
+    border-top: none;
+}
+
+
+
 
 .status-badge {
     padding: 6px 12px;
@@ -541,6 +634,11 @@ body {
 .badge-danger {
     background-color: rgba(220, 53, 69, 0.15);
     color: #dc3545;
+}
+
+.badge-gray {
+    background-color: rgba(126, 126, 126, 0.15);
+    color: #383838;
 }
 
 .badge-info {
@@ -1400,6 +1498,7 @@ select {
 }
 
 .floating-error.show {
-    display: block; /* o inline-block */
+    display: block;
+    /* o inline-block */
     opacity: 1;
 }

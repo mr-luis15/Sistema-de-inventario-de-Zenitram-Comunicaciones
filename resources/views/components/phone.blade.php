@@ -1,0 +1,1 @@
+<td class="phone-td">{{ $slot }}</td>

@@ -15,27 +15,28 @@ class SupplierController extends Controller
         $suppliers = Supplier::select('id', 'name', 'email', 'phone', 'address', 'city', 'state', 'country', 'prefix')
             ->orderBy('id', 'desc')->get();
 
-        return view('suppliers.index', compact('suppliers'));
+        return view('modules.suppliers.suppliers', compact('suppliers'));
     }
 
+
+    public function list()
+    {
+        $suppliers = Supplier::select('id', 'name')->get();
+
+        return response()->json([
+            'error' => false,
+            'suppliers' => $suppliers
+        ], 200);
+    }
 
 
     public function update(UpdateSupplierRequest $request, Supplier $supplier)
     {
-        $validatedData = $request->validated();
-
-        $supplier->name = $validatedData['name'];
-        $supplier->email = strtolower($validatedData['email']);
-        $supplier->phone = $validatedData['phone'];
-        $supplier->address = $validatedData['address'];
-        $supplier->city = $validatedData['city'];
-        $supplier->state = $validatedData['state'];
-        $supplier->prefix = $validatedData['prefix'];
-        $supplier->country = $validatedData['country'];
+        $validate = $request->validated();
+        $validate['email'] = strtolower($validate['email']);
+        $result = $supplier->update($validate);
 
         try {
-
-            $result = $supplier->update();
 
             if ($result) {
                 return response()->json([
@@ -49,8 +50,6 @@ class SupplierController extends Controller
                 'error' => true,
                 'message' => 'Error al actualizar el proveedor.'
             ], 400);
-
-
         } catch (\Exception $e) {
             return response()->json([
                 'error' => true,
@@ -75,27 +74,13 @@ class SupplierController extends Controller
 
     public function create(CreateSupplierRequest $request)
     {
-        // return response()->json([
-            // 'message' => 'Hola'
-        // ]);
-    
-        $validatedData = $request->validated();
-
-        $supplier = new Supplier();
-        $supplier->name = $validatedData['name'];
-        $supplier->email = $validatedData['email'];
-        $supplier->phone = $validatedData['phone'];
-        $supplier->address = $validatedData['address'];
-        $supplier->city = $validatedData['city'];
-        $supplier->state = $validatedData['state'];
-        $supplier->prefix = $validatedData['prefix'];
-        $supplier->country = $validatedData['country'];
-
-        $result = $supplier->save();
+        $validate = $request->validated();
+        $validate['email'] = strtolower($validate['email']);
+        $supplier = Supplier::create($validate);
 
         try {
 
-            if ($result) {
+            if ($supplier) {
                 return response()->json([
                     'error' => false,
                     'message' => 'Proveedor creado exitosamente.',
@@ -114,24 +99,24 @@ class SupplierController extends Controller
                 'message' => 'Error al crear el proveedor: ' . $e->getMessage(),
             ], 500);
         }
-        // return view('layouts.modals.form-supplier-modal');
     }
 
 
     public function delete(Supplier $supplier)
     {
-        try {
-            $supplier->delete();
+        $result = $supplier->delete();
 
-            return response()->json([
-                'error' => false,
-                'message' => 'Proveedor eliminado exitosamente.'
-            ], 200);
-        } catch (\Exception $e) {
-            return response()->json([
-                'error' => true,
-                'message' => 'Error al eliminar el proveedor: ' . $e->getMessage(),
-            ], 500);
+        if ($result) {
+            $error = false;
+            $message = 'Proveedor eliminado exitosamente.';
+        } else {
+            $error = true;
+            $message = 'Error al eliminar el proveedor.';
         }
+
+        return response()->json([
+            'error' => $error,
+            'message' => $message
+        ]);
     }
 }
