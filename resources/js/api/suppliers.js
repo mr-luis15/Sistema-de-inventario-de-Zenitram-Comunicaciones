@@ -18,7 +18,7 @@ export async function getSupplier(id) {
 
 export async function getSupplierList() {
 
-    return fetch(`http://zenitram.test/suppliers`, {
+    return fetch(`http://zenitram.test/suppliers/list`, {
         method: 'GET',
         headers: {
             'X-CSRF-TOKEN': csrfToken,
@@ -34,8 +34,8 @@ export async function getSupplierList() {
         })
 }
 /**
-* Podemos validar en el navegador el codigo 
-* de la respuesta http y mostrar un mensaje 
+* Podemos validar en el navegador el codigo
+* de la respuesta http y mostrar un mensaje
 * personalizado
 * */
 

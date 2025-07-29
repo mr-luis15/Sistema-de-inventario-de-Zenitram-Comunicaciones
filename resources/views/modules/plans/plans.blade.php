@@ -43,29 +43,34 @@
                                     <th>Nombre</th>
                                     <th>Descripcion</th>
                                     <th>Precio</th>
+                                    <th>Velocidad</th>
                                     <th>Folio</th>
+                                    {{-- <th>N. Servicios asignados</th> --}}
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
 
                                 @forelse ($plans as $plan)
+
                                     <tr id="row-planTable-{{ $plan->id }}">
 
                                         <td>{{ $plan->name }}</td>
                                         <td>{{ $plan->description }}</td>
                                         <td>${{ $plan->price }}</td>
+                                        <td>{{ $plan->speed  }} MB</td>
                                         <td>{{ $plan->folio }}</td>
+                                        {{--<td>{{ $plan->services_count }}</td>--}}
                                         <td>
 
                                             <div class="button-group">
 
-                                                <button class="action-btn btn btn-sm btn-outline-success edit-button"
+                                                <button class="action-btn btn btn-sm btn-outline-success edit-button" data-action="edit"
                                                     data-id="{{ $plan->id }}">
                                                     <i class="fas fa-edit"></i>
                                                 </button>
 
-                                                <button class="action-btn btn btn-sm btn-outline-danger delete-button"
+                                                <button class="action-btn btn btn-sm btn-outline-danger delete-button" data-action="delete"
                                                     data-id="{{ $plan->id }}">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
@@ -87,6 +92,9 @@
                             </tbody>
 
                         </table>
+
+                        {{ $plans->links() }}
+
                     </div>
                 </div>
             </div>

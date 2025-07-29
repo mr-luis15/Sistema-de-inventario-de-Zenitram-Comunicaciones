@@ -73,12 +73,12 @@
                                         <td>
                                             <div class="button-group">
 
-                                                <button class="action-btn btn btn-sm btn-outline-success edit-button"
+                                                <button class="action-btn btn btn-sm btn-outline-success edit-button" data-action="edit"
                                                     data-id="{{ $supplier->id }}">
                                                     <i class="fas fa-edit"></i>
                                                 </button>
 
-                                                <button class="action-btn btn btn-sm btn-outline-danger delete-button"
+                                                <button class="action-btn btn btn-sm btn-outline-danger delete-button" data-action="delete"
                                                     data-id="{{ $supplier->id }}">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
@@ -89,6 +89,9 @@
 
                             </tbody>
                         </table>
+
+                        {{  $suppliers->links() }}
+
                     </div>
                 </div>
             </div>

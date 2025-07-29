@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Update;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
-class CreateCategoryRequest extends FormRequest
+class UpdateCategoryRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -21,8 +22,15 @@ class CreateCategoryRequest extends FormRequest
      */
     public function rules(): array
     {
+
+        $categoryId = $this->route('category')->id;
+
         return [
-            'name' => 'required|max:255|unique:categories,name',
+            'name' => [
+                'required',
+                'max:255',
+                Rule::unique('categories')->ignore($categoryId)
+            ],
             'description' => 'nullable|string|max:1000',
         ];
     }

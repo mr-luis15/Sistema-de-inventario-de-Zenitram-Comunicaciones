@@ -13,7 +13,6 @@
 @include('layouts.topbar')
 
     <div id="main-content">
-
         <div class="page-title">
             <h1>Panel de Administración</h1>
             <p>Resumen de estadísticas y actividad reciente</p>
@@ -27,7 +26,7 @@
                     </div>
                     <div class="stats-info">
 
-                        <h2>{{ $users->count() }}</h2>
+                        <h2>{{ $usersCount }}</h2>
 
                         <p>Número de usuarios</p>
 
@@ -47,7 +46,6 @@
                         <p>Número de productos</p>
 
                     </div>
-
                 </div>
             </div>
 
@@ -63,7 +61,6 @@
                         <p>Número de proveedores</p>
 
                     </div>
-
                 </div>
             </div>
 
@@ -79,11 +76,9 @@
                         <p>Número de servicios</p>
 
                     </div>
-
                 </div>
             </div>
         </div>
-
 
         <div class="row">
             <div class="col-lg-12">
@@ -94,12 +89,13 @@
                     </div>
 
                     <div class="table-responsive">
-                        <table class="table table-hover">
+                        <table id="usersTable" class="table table-hover">
                             <thead>
                                 <tr>
                                     <th>Nombre</th>
                                     <th>Correo</th>
                                     <th>Telefono</th>
+                                    <th>Estatus</th>
                                     <th>Rol</th>
                                 </tr>
                             </thead>
@@ -111,6 +107,7 @@
                                         <td>{{ $user->name }}</td>
                                         <td>{{ $user->email }}</td>
                                         <x-phone>{{ $user->phone }}</x-phone>
+                                        <x-status>{{ $user->status  }}</x-status>
                                         <td>{{ $user->role }}</td>
                                     </tr>
 
@@ -118,6 +115,9 @@
 
                             </tbody>
                         </table>
+
+                        {{ $users->links() }}
+
                     </div>
                 </div>
             </div>
@@ -192,6 +192,5 @@
 @section('script')
     @vite('resources/js/modules/dashboard.js');
 @endsection
-
 
 @endsection

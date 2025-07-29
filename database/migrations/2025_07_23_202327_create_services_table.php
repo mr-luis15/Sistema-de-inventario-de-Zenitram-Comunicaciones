@@ -15,10 +15,12 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->integer('service_number')->unique();
-            $table->foreignId('plan_id')->constrained('plans')->onDelete('cascade')->onUpdate('cascade');
-            $table->foreignId('client_id')->unique()->constrained('users')->onDelete('cascade')->onUpdate('cascade');
-            $table->enum('status', ['Activo', 'No activo', 'Suspendido'])->default('Activo');
-        }); 
+            $table->foreignId('plan_id')->constrained('plans')->onDelete('restrict')->onUpdate('cascade');
+            $table->foreignId('client_id')->constrained('users')->onDelete('restrict')->onUpdate('cascade');
+            $table->enum('status', ['Activo', 'Suspendido', 'Terminado'])->default('Activo');
+            $table->date('start_date')->default(now());
+            $table->date('end_date')->nullable()->default(null);
+        });
     }
 
     /**

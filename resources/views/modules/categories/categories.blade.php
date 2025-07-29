@@ -42,6 +42,7 @@
                                 <tr>
                                     <th>Nombre</th>
                                     <th>Descripcion</th>
+                                    <th>Productos</th>
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
@@ -53,25 +54,18 @@
 
                                         <td>{{ $category->name }}</td>
                                         <td>{{ $category->description }}</td>
+                                        <td>{{ $category->products_count }}</td>
 
                                         <td>
-                                            
                                             <div class="button-group">
-                                                {{-- <button class="action-btn btn btn-sm btn-outline-primary view-button"
-                                                    data-id="{{ $category->id }}">
-                                                    <i class="fas fa-eye"></i>
-                                                </button> --}}
-
-                                                <button class="action-btn btn btn-sm btn-outline-success edit-button"
+                                                <button class="action-btn btn btn-sm btn-outline-success edit-button" data-action="edit"
                                                     data-id="{{ $category->id }}">
                                                     <i class="fas fa-edit"></i>
                                                 </button>
-
-                                                <button class="action-btn btn btn-sm btn-outline-danger delete-button"
+                                                <button class="action-btn btn btn-sm btn-outline-danger delete-button" data-action="delete"
                                                     data-id="{{ $category->id }}">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
-
                                             </div>
                                         </td>
                                     </tr>
@@ -89,6 +83,9 @@
                             </tbody>
 
                         </table>
+
+                        {{ $categories->links() }}
+
                     </div>
                 </div>
             </div>

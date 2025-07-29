@@ -52,37 +52,24 @@
                             <tbody>
 
                                 @forelse ($products as $product)
-                                    <tr id="row-productTable-{{ $product->id }}">
 
+                                    <tr id="row-productTable-{{ $product->id }}">
                                         <td>{{ $product->name }}</td>
                                         <td>{{ $product->description }}</td>
                                         <td>${{ $product->price }}</td>
                                         <td>{{ $product->stock }}</td>
-
-                                        @php
-                                            $categoria = $product->category?->name ?? '<span class="status-badge">Sin categoría</span>';
-                                            $proveedor = $product->supplier?->name ?? '<span class="status-badge">Sin proveedor</span>';
-                                        @endphp
-
-
-                                        <td>{!! $categoria !!}</td>
-                                        <td>{!! $proveedor !!}</td>
-
-
+                                        <td>{{ $product->category->name ?? 'No Asignado' }}</td>
+                                        <td>{{ $product->supplier->name ?? 'No Asignado' }}</td>
                                         <td>
-
                                             <div class="button-group">
-
-                                                <button class="action-btn btn btn-sm btn-outline-success edit-button"
+                                                <button class="action-btn btn btn-sm btn-outline-success" data-action="edit"
                                                     data-id="{{ $product->id }}">
                                                     <i class="fas fa-edit"></i>
                                                 </button>
-
-                                                <button class="action-btn btn btn-sm btn-outline-danger delete-button"
+                                                <button class="action-btn btn btn-sm btn-outline-danger" data-action="delete"
                                                     data-id="{{ $product->id }}">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
-
                                             </div>
                                         </td>
                                     </tr>
@@ -94,12 +81,14 @@
                                             <i class="fas fa-info-circle me-2"></i> No hay productos registrados aún.
                                         </td>
                                     </tr>
-                                    
+
                                 @endforelse
 
                             </tbody>
-
                         </table>
+
+                        {{ $products->links() }}
+
                     </div>
                 </div>
             </div>

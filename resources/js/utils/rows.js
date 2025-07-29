@@ -31,7 +31,7 @@ export function deleteRow(idRow) {
 
 
 
-export function addRow(data, idTable, columns, specialOptions = {}) {
+export function addRow(data, idTable, columns, specialOptions) {
     const table = document.getElementById(idTable);
     const dataId = data['id'];
     const idRow = `row-${idTable}-${dataId}`;
@@ -42,29 +42,26 @@ export function addRow(data, idTable, columns, specialOptions = {}) {
     columns.forEach((key) => {
         const cel = row.insertCell();
         const value = data[key];
-
         specialOptionsAction(specialOptions[key], cel, value);
-
     });
 
 
-    if (specialOptions.actions !== false) {
-        const celActions = row.insertCell();
-        const editBtn = makeActionBtn('action-btn btn btn-sm btn-outline-success edit-button', 'fa-edit', dataId);
-        const deleteBtn = makeActionBtn('action-btn btn btn-sm btn-outline-danger delete-button', 'fa-trash', dataId);
+    const celActions = row.insertCell();
+    const editBtn = makeActionBtn('action-btn btn btn-sm btn-outline-success', 'fa-edit', dataId, 'edit');
+    const deleteBtn = makeActionBtn('action-btn btn btn-sm btn-outline-danger', 'fa-trash', dataId, 'delete');
 
-        const buttonGroup = document.createElement('div');
-        buttonGroup.classList.add('button-group');
-        buttonGroup.append(editBtn, deleteBtn);
-        celActions.appendChild(buttonGroup);
-    }
+    const buttonGroup = document.createElement('div');
+    buttonGroup.classList.add('button-group');
+    buttonGroup.append(editBtn, deleteBtn);
+    celActions.appendChild(buttonGroup);
 }
 
 
-function makeActionBtn(cssClasses, faIconClass, dataId) {
+function makeActionBtn(cssClasses, faIconClass, dataId, action) {
     const button = document.createElement('button');
     button.className = cssClasses;
     button.setAttribute('data-id', dataId);
+    button.setAttribute('data-action', action);
 
     const icon = document.createElement('i');
     icon.className = `fas ${faIconClass}`;
@@ -93,6 +90,9 @@ function specialOptionsAction(option, cel, value) {
             break;
         case 'price':
             cel.textContent = '$' + value ?? '';
+            break;
+        case 'speed':
+            cel.textContent = value + ' MB';
             break;
         default:
             cel.textContent = value ?? '';

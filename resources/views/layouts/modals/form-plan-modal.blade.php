@@ -8,7 +8,6 @@
 
                 <div class="form-header">
                     <h2 id="title-modal">Agregar nuevo plan</h2>
-                    <!--<p>Complete todos los campos requeridos</p>-->
                 </div>
 
                 <div class="form-row">
@@ -20,8 +19,14 @@
 
                     <div class="form-group">
                         <label for="price-modal">Precio *</label>
-                        <input type="number" inputmode="text" id="price-modal" name="price" required
+                        <input type="number" inputmode="numeric" id="price-modal" name="price" required
                             placeholder="Ingrese el precio mensual">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="speed-modal">Veocidad *</label>
+                        <input type="number" inputmode="numeric" id="speed-modal" name="speed" required
+                               placeholder="Velocidad en MB">
                     </div>
                 </div>
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Update;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -42,7 +42,7 @@ class UpdateUserRequest extends FormRequest
                 }
             ],
             'phone' => [
-                'required', 
+                'required',
                 'digits:10',
                 'integer',
                 Rule::unique('users')->ignore($userId)

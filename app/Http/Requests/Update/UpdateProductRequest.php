@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Update;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -34,15 +34,14 @@ class UpdateProductRequest extends FormRequest
             'description' => ['required'],
             'stock' => ['required', 'integer', 'min:0'],
             'price' => ['required', 'numeric', 'min:0'],
-            'category' => ['required', 'integer', 'exists:categories,id'],
-            'supplier' => ['required', 'integer', 'exists:suppliers,id']
+            'category_id' => ['required', 'integer', 'exists:categories,id'],
+            'supplier_id' => ['required', 'integer', 'exists:suppliers,id']
         ];
     }
 
 
     public function messages()
     {
-
         return [
             'name.required' => 'El nombre es obligatorio.',
             'name.unique' => 'Ya existe un producto con ese nombre.',
@@ -51,12 +50,12 @@ class UpdateProductRequest extends FormRequest
             'stock.integer' => 'El stock debe ser un número entero.',
             'price.required' => 'El precio es obligatorio.',
             'price.numeric' => 'El precio debe ser un número.',
-            'category.required' => 'La categoría es obligatoria.',
-            'category.integer' => 'La categoría no es valida.',
-            'category.exists' => 'La categoría seleccionada no existe.',
-            'supplier.required' => 'El proveedor es obligatorio.',
-            'supplier.integer' => 'El proveedor no es valido.',
-            'supplier.exists' => 'El proveedor seleccionado no existe.'
+            'category_id.required' => 'La categoría es obligatoria.',
+            'category_id.integer' => 'La categoría no es valida.',
+            'category_id.exists' => 'La categoría seleccionada no existe.',
+            'supplier_id.required' => 'El proveedor es obligatorio.',
+            'supplier_id.integer' => 'El proveedor no es valido.',
+            'supplier_id.exists' => 'El proveedor seleccionado no existe.'
         ];
     }
 }

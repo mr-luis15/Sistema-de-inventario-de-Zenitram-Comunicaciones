@@ -8,13 +8,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Service extends Model
 {
     use HasFactory;
-
     protected $fillable = [
         'service_number',
         'client_id',
         'plan_id',
         'folio',
-        'status'
+        'status',
+        'start_date',
+        'end_date'
     ];
 
     public function plan() {

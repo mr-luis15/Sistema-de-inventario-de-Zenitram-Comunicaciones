@@ -2,30 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\Create\CreateCategoryRequest;
+use App\Http\Requests\Update\UpdateCategoryRequest;
 use App\Models\Category;
-use GuzzleHttp\Promise\Create;
-use App\Http\Requests\CreateCategoryRequest;
-use App\Http\Requests\UpdateCategoryRequest;
 
 class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = Category::orderBy('id', 'desc')->get();
+        $categories = Category::withCount('products')->paginate(10);
         return view('modules.categories.categories', compact('categories'));
     }
-
 
 
     public function list()
     {
         $categories = Category::select('id', 'name')->get();
-
-        return response()->json([
-            'error' => false,
-            'categories' => $categories
-        ], 200);
+        return response()->json($categories, 200);
     }
 
 

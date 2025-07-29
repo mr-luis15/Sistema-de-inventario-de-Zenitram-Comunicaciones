@@ -13,7 +13,8 @@ export function insertDataInOptions(select, data) {
 
 export function insertDataInOptionsArray(select, data, option_value) {
 
-    select.innerHTML = ''; // Limpia todas las opciones
+    // Limpia todas las opciones
+    select.innerHTML = '';
 
     // Siempre crea la opción por defecto
     const defaultOption = document.createElement('option');

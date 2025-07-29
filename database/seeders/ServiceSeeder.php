@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\Service;
+use Database\Factories\ServiceFactory;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -12,6 +14,6 @@ class ServiceSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        Service::factory()->count(3)->create();
     }
 }

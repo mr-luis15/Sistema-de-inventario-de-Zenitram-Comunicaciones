@@ -24,7 +24,7 @@ class User extends Authenticatable implements MustVerifyEmail
      * Indica que campos de la tabla pueden ser manipulados a traves del modelo
      */
 
-    protected $fillabel = [
+    protected $fillable = [
         'name',
         'password',
         'email',
@@ -74,11 +74,24 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Order::class, 'collaborator_id');
     }
 
+
+
+
     // Servicios donde es cliente
-    public function serviciosComoCliente()
+    public function service()
+    {
+        return $this->hasOne(Service::class, 'client_id');
+    }
+
+
+    public function clientServices()
     {
         return $this->hasMany(Service::class, 'client_id');
     }
+
+
+
+
 
     // Servicios donde es empleado (quien presta el servicio)
     public function serviciosComoEmpleado()

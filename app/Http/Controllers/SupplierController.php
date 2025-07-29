@@ -2,19 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\CreateSupplierRequest;
-use App\Http\Requests\UpdateSupplierRequest;
-use App\Http\Requests\UpdateUserRequest;
-use Illuminate\Http\Request;
+use App\Http\Requests\Create\CreateSupplierRequest;
+use App\Http\Requests\Update\UpdateSupplierRequest;
 use App\Models\Supplier;
 
 class SupplierController extends Controller
 {
     public function index()
     {
-        $suppliers = Supplier::select('id', 'name', 'email', 'phone', 'address', 'city', 'state', 'country', 'prefix')
-            ->orderBy('id', 'desc')->get();
-
+        $suppliers = Supplier::paginate(10);
         return view('modules.suppliers.suppliers', compact('suppliers'));
     }
 
@@ -22,11 +18,7 @@ class SupplierController extends Controller
     public function list()
     {
         $suppliers = Supplier::select('id', 'name')->get();
-
-        return response()->json([
-            'error' => false,
-            'suppliers' => $suppliers
-        ], 200);
+        return response()->json($suppliers, 200);
     }
 
 

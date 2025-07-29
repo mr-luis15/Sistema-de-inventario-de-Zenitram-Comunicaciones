@@ -44,7 +44,7 @@
         </form>
 
         <div class="login-footer">
-            <p>¿No tienes una cuenta? <a href="{{ route('register') }}">Regístrate</a></p>
+            <p>¿No tienes una cuenta? <a href="{{--{{ route('register') }}--}}">Regístrate</a></p>
         </div>
     </div>
 

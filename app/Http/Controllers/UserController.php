@@ -2,26 +2,67 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\CreateUserRequest;
-use App\Http\Requests\UpdateUserRequest;
+use App\Http\Requests\Create\CreateUserRequest;
+use App\Http\Requests\Update\UpdateUserRequest;
 use App\Models\User;
 use Exception;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Throwable;
 
 class UserController extends Controller
 {
 
-
     public function index(): View
     {
-        $users = User::orderBy('id', 'desc')->get();
+        $users = User::orderBy('id', 'desc')->paginate(10);
         return view('modules.users.users', compact('users'));
     }
+
+
+    public function serarch(Request $request) : JsonResponse
+    {
+        $search = $request->input('search');
+        $users = User::where('name', 'like', "%{$search}%")
+            ->orWhere('email', 'like', "%{$search}%")
+            ->orWhere('phone', 'like', "%{$search}%")
+            ->orWhere('status', 'like', "%{$search}%")
+            ->orWhere('role', 'like', "%{$search}%")
+            ->get();
+
+        return response()->json($users);
+    }
+
+
+
+
+
+
+    // Este metodo será utilizado para intentar obtener los clientes que no tienen un servicio asignado
+    public function clientsWithoutServices(): JsonResponse
+    {
+        $clients = User::where('role', 'cliente')
+            ->whereDoesntHave('service', function ($query) {
+                $query->whereIn('status', ['activo', 'suspendido']);
+            })
+            ->get();
+        return response()->json($clients);
+    }
+
+
+
+
+
+
+    public function clients(): JsonResponse
+    {
+        $clients = User::select('id', 'name')->where(['role' => 'cliente'])->get();
+        return response()->json($clients);
+    }
+
 
 
     public function create(CreateUserRequest $request)
@@ -77,6 +118,14 @@ class UserController extends Controller
          */
 
         $validate = $request->validated();
+
+        if (Auth::id() === $user->id && $validate['status'] != Auth::user()->status) {
+            return response()->json([
+                'error' => true,
+                'message' => 'No puedes cambiar el estado de tu propio usuario'
+            ]);
+        }
+
         $validate['email'] = strtolower($validate['email']);
         $result = $user->update($validate);
 
@@ -130,7 +179,14 @@ class UserController extends Controller
         if ($user->id === Auth::id()) {
             return response()->json([
                 'error' => true,
-                'message' => 'No se puede eliminar el usuario'
+                'message' => 'No puedes eliminar tu propio usuario'
+            ]);
+        }
+
+        if ($user->service->count() > 0) {
+            return response()->json([
+                'error' => true,
+                'message' => 'No puedes eliminar un usuario que tiene un servicio asignado'
             ]);
         }
 

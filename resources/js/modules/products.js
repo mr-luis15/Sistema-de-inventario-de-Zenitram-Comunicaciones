@@ -7,36 +7,21 @@ import { getSupplierList } from "../api/suppliers";
 import { customAlert, confirmAction, successAlert, errorAlert } from "../components/alert";
 import { addRow, deleteRow, updateRow } from "../utils/rows";
 import { insertDataInOptionsArray } from "../utils/insertDataInOptions";
-import { hideModal, showModal, clearModal } from "../components/modals";
+import {hideModal, showModal, clearModal, getValuesModal} from "../components/modals";
 import { productFieldsModal } from "../data/productsData";
 import { showValidationErrors } from "../utils/showValidationErrors";
-
-
-$(document).ready(function () {
-    $('#productTable').DataTable({
-        lengthChange: false,
-        pageLength: 10,
-        info: false,
-        language: {
-            search: "",
-            searchPlaceholder: "Buscar",
-            url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-MX.json'
-        }
-    });
-});
-
-
 
 document.addEventListener('DOMContentLoaded', async function () {
     statusListener();
     tagElement();
 
-
     const categoryData = await getCategoryList();
     const supplierData = await getSupplierList();
 
-    insertDataInOptionsArray(productFieldsModal['category'], categoryData.categories, 'categoria');
-    insertDataInOptionsArray(productFieldsModal['supplier'], supplierData.suppliers, 'proveedor');
+    console.log(categoryData);
+
+    insertDataInOptionsArray(productFieldsModal.category_id, categoryData, 'categoria');
+    insertDataInOptionsArray(productFieldsModal.supplier_id, supplierData, 'proveedor');
 
 });
 
@@ -48,20 +33,24 @@ document.getElementById('productTable').addEventListener('click', function (e) {
     if (!btn) return;
 
     const id = btn.getAttribute('data-id');
-    if (!id) return;
+    const action = btn.getAttribute('data-action');
 
-    if (btn.classList.contains('delete-button')) {
-        deleteProductAction(id);
-
-    } else if (btn.classList.contains('edit-button')) {
-        showEditProductModal(id);
+    switch (action)
+    {
+        case 'edit':
+            showEditProductModal(id);
+            break;
+        case 'delete':
+            deleteProductAction(id);
+            break;
     }
+
 });
 
 
 
 async function showCreateProductModal() {
-    
+
     clearModal(productFieldsModal);
 
     const button = document.getElementById('btn-submit-modal');
@@ -70,10 +59,8 @@ async function showCreateProductModal() {
     button.textContent = 'Registrar nuevo producto';
     title.textContent = 'Registrar Producto';
 
-
-
-    productFieldsModal.category.value = 'none';
-    productFieldsModal.supplier.value = 'none';
+    productFieldsModal.category_id.value = 'none';
+    productFieldsModal.supplier_id.value = 'none';
 
     button.onclick = addProduct;
     showModal('form-product-modal');
@@ -98,7 +85,6 @@ async function showEditProductModal(id) {
 
     for (let key in productFieldsModal) {
         productFieldsModal[key].value = response[key] ?? 'none';
-        console.log(key + " " + response[key]);
     }
 
     button.onclick = editProduct;
@@ -114,19 +100,11 @@ async function showEditProductModal(id) {
 
 
 
-// Funciones que manekan las respuestas de los productos
+// Funciones fetch
 
 async function addProduct() {
 
-    const productData = {
-        name: productFieldsModal.name.value,
-        description: productFieldsModal.description.value,
-        price: productFieldsModal.price.value,
-        stock: productFieldsModal.stock.value,
-        supplier_id: productFieldsModal.supplier.value,
-        category_id: productFieldsModal.category.value
-    };
-
+    const productData = getValuesModal(productFieldsModal);
     const response = await createProduct(productData, csrfToken);
 
     if (response.errors) {
@@ -177,16 +155,7 @@ async function deleteProductAction(id) {
 
 async function editProduct() {
 
-    const productData = {
-        id: productFieldsModal.id.value,
-        name: productFieldsModal.name.value,
-        description: productFieldsModal.description.value,
-        price: productFieldsModal.price.value,
-        stock: productFieldsModal.stock.value,
-        supplier: productFieldsModal.supplier.value,
-        category: productFieldsModal.category.value
-    };
-
+    const productData = getValuesModal(productFieldsModal);
     const response = await updateProduct(productData, productData.id);
 
     if (response.errors) {

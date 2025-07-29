@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Create;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -24,12 +24,12 @@ class CreateSupplierRequest extends FormRequest
         return [
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:suppliers,email',
-            'phone' => 'nullable|string|max:20',
-            'address' => 'nullable|string|max:255',
+            'phone' => 'integer|digits:10',
+            'address' => 'required|string|max:255',
             'country' => 'required|string|max:100',
             'state' => 'required|string|max:100',
-            'city' => 'nullable|string|max:100',
-            'prefix' => 'nullable|string|max:20',
+            'city' => 'required|string|max:100',
+            'prefix' => 'required|string|max:20',
         ];
     }
 
@@ -40,8 +40,13 @@ class CreateSupplierRequest extends FormRequest
             'email.required' => 'El correo electrónico es obligatorio.',
             'email.email' => 'El correo electrónico debe ser una dirección válida.',
             'email.unique' => 'El correo electrónico ya está en uso.',
+            'phone.integer' => 'El telefono debe ser un número entero.',
+            'phone.digits' => 'El telefono debe contener 10 digitos',
             'country.required' => 'El país es obligatorio.',
             'state.required' => 'El estado es obligatorio.',
+            'city.required' => 'La ciudad es obligatoria.',
+            'prefix.required' => 'El prefijo es obligatorio.',
+            'address.required' => 'El direccion es obligatoria.'
         ];
     }
 }

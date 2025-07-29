@@ -1,3 +1,25 @@
+
+export async function getPlans() {
+    return fetch(`http://zenitram.test/plans/list`, {
+        method: 'GET',
+        headers: {
+            'X-CSRF-TOKEN': csrfToken,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        }
+    })
+        .then(response => {
+            return (!response.ok) ? null : response.json();
+        })
+        .then(data => {
+            return data;
+        })
+}
+
+
+
+
+
 export async function getPlan(id) {
 
     return fetch(`http://zenitram.test/plans/${id}`, {
@@ -18,8 +40,8 @@ export async function getPlan(id) {
 
 
 /**
-* Podemos validar en el navegador el codigo 
-* de la respuesta http y mostrar un mensaje 
+* Podemos validar en el navegador el codigo
+* de la respuesta http y mostrar un mensaje
 * personalizado
 * */
 

@@ -2,19 +2,25 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\CreateProductRequest;
-use App\Http\Requests\UpdateProductRequest;
-use Illuminate\Http\Request;
+use App\Http\Requests\Create\CreateProductRequest;
+use App\Http\Requests\Update\UpdateProductRequest;
 use App\Models\Product;
-use GuzzleHttp\Handler\Proxy;
-use GuzzleHttp\Promise\Create;
+use Illuminate\Http\JsonResponse;
+use Illuminate\View\View;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index() : View
     {
-        $products = Product::orderBy('id', 'desc')->get();
+        $products = Product::paginate(10);
         return view('modules.products.products', compact('products'));
+    }
+
+
+    public function list() : JsonResponse
+    {
+        $products = Product::select('id', 'name')->get();
+        return response()->json($products);
     }
 
 
@@ -47,8 +53,8 @@ class ProductController extends Controller
             'description' => $product->description,
             'price' => $product->price,
             'stock' => $product->stock,
-            'supplier' => $product->supplier?->id,
-            'category' => $product->category?->id
+            'supplier_id' => $product->supplier?->id,
+            'category_id' => $product->category?->id
         ]);
     }
 

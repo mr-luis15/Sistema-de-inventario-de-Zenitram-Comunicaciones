@@ -1,13 +1,9 @@
-import { phoneFormated } from "../utils/phoneFormated";
-
+import { statusListener, phoneListener } from "../utils/Listeners.js";
 
 document.addEventListener('DOMContentLoaded', function (e) {
 
-    const tdObject = document.getElementsByClassName('phone-td');
-
-    for (let i = 0; i < tdObject.length; i++) {
-        tdObject[i].textContent = phoneFormated(tdObject[i]);
-    }
+    statusListener();
+    phoneListener();
 })
 
 
@@ -16,7 +12,7 @@ document.getElementById('modules-group').addEventListener('click', function (e) 
     if (!module) return;
 
     const data = module.getAttribute('data-module');
-    const route = `/${data}/view`;
+    const route = `/${data}`;
 
     window.location.href = route;
 

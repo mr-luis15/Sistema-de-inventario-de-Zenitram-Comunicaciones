@@ -13,11 +13,9 @@ use Psy\TabCompletion\AutoCompleter;
 class LoginController extends Controller
 {
 
-
-
     /**
      * RECORDATORIO:
-     * No usar las validaciones de request separadas e intentar hacer 
+     * No usar las validaciones de request separadas e intentar hacer
      * las mias propias en el controlador
      */
 
@@ -26,23 +24,21 @@ class LoginController extends Controller
 
         $credentials = $request->validated();
 
-
-        //$credentials = $request->validated();
-        $credentials['status'] = 1;
+        // $credentials['status'] = 1;
 
         /**
-         * Attemp verifica en la tabla usuarios 
-         * si estan las credenciales que le pasamos 
+         * Attemp verifica en la tabla usuarios
+         * si estan las credenciales que le pasamos
          */
 
         if (Auth::attempt($credentials)) {
 
             /**
-             * Esto lo hace en automatico el metodo attemp, pero es 
-             * mejor tenerlo para mantener nosotros el control de la sesion 
+             * Esto lo hace en automatico el metodo attemp, pero es
+             * mejor tenerlo para mantener nosotros el control de la sesion
              * */
 
-            // $request->session()->regenerate(); 
+            // $request->session()->regenerate();
             return redirect()->route('dashboard');
         }
 
@@ -50,7 +46,7 @@ class LoginController extends Controller
     }
 
 
-    public function logout(Request $request)
+    public function logout()
     {
         Auth::logout();
         return redirect()->route('login');

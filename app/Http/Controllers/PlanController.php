@@ -2,20 +2,29 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\CreatePlanRequest;
-use App\Http\Requests\UpdatePlanRequest;
+use App\Http\Requests\Create\CreatePlanRequest;
+use App\Http\Requests\Update\UpdatePlanRequest;
+use App\Http\Services\PlanService;
 use App\Models\Plan;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PlanController extends Controller
 {
     public function index() : View
     {
-        $plans = Plan::orderBy('id', 'desc')->get();
+        $plans = Plan::withCount('services')->paginate(10);
         return view('modules.plans.plans', compact('plans'));
     }
+
+
+    public function list() : JsonResponse
+    {
+        $plans = Plan::select('id', 'name')->get();
+        return response()->json($plans);
+    }
+
+
 
 
     public function update(UpdatePlanRequest $request, Plan $plan) : JsonResponse
@@ -25,13 +34,13 @@ class PlanController extends Controller
         $result = $plan->update([
             'name' => $validate['name'],
             'description' => $validate['description'],
-            'price' => $validate['price']
+            'price' => $validate['price'],
+            'speed' => $validate['speed']
         ]);
 
         try {
 
             if ($result) {
-
                 return response()->json([
                     'error' => false,
                     'message' => 'Usuario actualizado exitosamente',
@@ -63,7 +72,8 @@ class PlanController extends Controller
             'name' => $plan->name,
             'description' => $plan->description,
             'folio' => $plan->folio,
-            'price' => $plan->price
+            'price' => $plan->price,
+            'speed' => $plan->speed
         ]);
     }
 
@@ -72,9 +82,7 @@ class PlanController extends Controller
     public function create(CreatePlanRequest $request) : JsonResponse
     {
         $validate = $request->validated();
-
-        $last_folio = Plan::max('folio');
-        $folio = $last_folio ? $last_folio + 1 : 1000;
+        $folio = PlanService::generateFolio();
 
         try {
 
@@ -82,6 +90,7 @@ class PlanController extends Controller
                 'name' => $validate['name'],
                 'description' => $validate['description'],
                 'price' => $validate['price'],
+                'speed' => $validate['speed'],
                 'folio' => $folio
             ]);
 
@@ -102,28 +111,24 @@ class PlanController extends Controller
 
     public function delete(Plan $plan) : JsonResponse
     {
-        try {
-
-            if ($plan->delete()) {
-
-                $error = false;
-                $message = 'Plan eliminado exitosamente';
-            } else {
-
-                $error = true;
-                $message = 'Hubo un error al eliminar el plan';
-            }
-
-            return response()->json([
-                'error' => $error,
-                'message' => $message
-            ]);
-        } catch (\Exception $e) {
-
+        if ($plan->services->count() > 0) {
             return response()->json([
                 'error' => true,
-                'message' => 'Error: ' . $e->getMessage()
+                'message' => 'No se puede eliminar este plan porque ya tiene servicios relacionados'
             ]);
         }
+
+        if ($plan->delete()) {
+            $error = false;
+            $message = 'Plan eliminado exitosamente';
+        } else {
+            $error = true;
+            $message = 'Hubo un error al eliminar el plan';
+        }
+
+        return response()->json([
+            'error' => $error,
+            'message' => $message
+        ]);
     }
 }

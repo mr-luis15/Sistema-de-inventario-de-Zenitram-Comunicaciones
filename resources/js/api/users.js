@@ -1,12 +1,39 @@
 
-/**
- * Token csrf
- */
+
+export function getClientsWithOutService() {
+    return fetch(`http://zenitram.test/clients/noService`, {
+        method: 'GET',
+        headers: {
+            'X-CSRF-TOKEN': csrfToken,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        }
+    })
+        .then(response => {
+            return (!response.ok) ? null : response.json();
+        })
+        .then(data => {
+            return data;
+        })
+}
 
 
-/**
- * FUNCION PARA OBTENER USUARIO Y REUTILIZARLA EN EL MODAL DE ACTALIZAR USUARIO
- */
+export function getClients() {
+    return fetch(`http://zenitram.test/clients`, {
+        method: 'GET',
+        headers: {
+            'X-CSRF-TOKEN': csrfToken,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        }
+    })
+        .then(response => {
+            return (!response.ok) ? null : response.json();
+        })
+        .then(data => {
+            return data;
+        })
+}
 
 
 export async function getUser(id) {
@@ -29,8 +56,8 @@ export async function getUser(id) {
 
 
 /**
-* Podemos validar en el navegador el codigo 
-* de la respuesta http y mostrar un mensaje 
+* Podemos validar en el navegador el codigo
+* de la respuesta http y mostrar un mensaje
 * personalizado
 * */
 

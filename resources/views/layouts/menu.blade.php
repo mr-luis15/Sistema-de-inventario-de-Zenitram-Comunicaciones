@@ -17,7 +17,7 @@
                 {{-- <span class="badge bg-danger">12</span> --}}
             </a>
         </li>
-{{--         
+{{--
         <li class="nav-item">
             <a class="nav-link" href=" {{ route('roles') }} ">
                 <i class="fas fa-user-tag"></i> <span>Gestionar roles</span>
@@ -60,6 +60,13 @@
                 <i class="fas fa-user-clock"></i> <span>Citas</span>
             </a>
         </li>
+        <li class="nav-item">
+            <a class="nav-link" href=" {{ route('sales') }} ">
+                <i class="fas fa-calendar"></i> <span>Ventas</span>
+                {{-- <span class="badge bg-danger">12</span> --}}
+            </a>
+        </li>
+
         <li class="nav-item mt-auto">
             <a class="nav-link" href="#">
                 <i class="fas fa-question-circle"></i> <span>Ayuda</span>

@@ -1,10 +1,9 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Update;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use App\Models\Supplier;
 
 class UpdateSupplierRequest extends FormRequest
 {
@@ -26,17 +25,19 @@ class UpdateSupplierRequest extends FormRequest
         $supplierId = $this->route('supplier')?->id;
 
         return [
-            'name' => 'required',
-            'email' => [
+            'name' => ['required',
+                Rule::unique('suppliers', 'name')->ignore($supplierId)
+            ],
+        'email' => [
                 'required',
                 'email',
-                //Rule::unique('suppliers')->ignore($supplierId)
+                Rule::unique('suppliers', 'email')->ignore($supplierId)
             ],
             'phone' => [
                 'required',
                 'Integer',
                 'digits:10',
-                Rule::unique('suppliers')->ignore($supplierId)
+                Rule::unique('suppliers', 'phone')->ignore($supplierId)
             ],
             'address' => 'nullable|max:255',
             'city' => 'nullable|max:100',
@@ -50,9 +51,12 @@ class UpdateSupplierRequest extends FormRequest
     {
         return [
             'name.required' => 'El nombre es obligatorio.',
+            'name.unique' => 'El nombre ya esta registrado con otro proveedor.',
             'email.required' => 'El correo electrónico es obligatorio.',
             'email.email' => 'El formato del correo electrónico es inválido.',
+            'email.unique' => 'Este correo ya se encuentra registrado con otro proveedor.',
             'phone.digits' => 'El número de teléfono solo puede contener 10 caracteres.',
+            'phone.unique' => 'Este telefono ya esta registrado con otro proveedor.',
             'address.max' => 'La dirección no puede exceder los 255 caracteres.',
             'city.max' => 'La ciudad no puede exceder los 100 caracteres.',
             'state.max' => 'El estado no puede exceder los 100 caracteres.',

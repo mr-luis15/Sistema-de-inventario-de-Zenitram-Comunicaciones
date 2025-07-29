@@ -8,35 +8,23 @@ import { categoryFieldsModal } from '../data/categoriesData';
 
 
 
-$(document).ready(function () {
-    $('#categoryTable').DataTable({
-        lengthChange: false,
-        pageLength: 10,
-        info: false,
-        language: {
-            search: "",
-            searchPlaceholder: "Buscar",
-            url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-MX.json'
-        }
-    });
-});
-
-
-
 document.getElementById('categoryTable').addEventListener('click', function (e) {
     const btn = e.target.closest('.action-btn');
     if (!btn) return;
 
     const id = btn.getAttribute('data-id');
-    if (!id) return;
+    const action = btn.getAttribute('data-action');
 
-    if (btn.classList.contains('delete-button')) {
-        deleteCategoryAction(id);
-    } else if (btn.classList.contains('edit-button')) {
-        showEditCategoryModal(id);
+    switch (action)
+    {
+        case 'edit':
+            showEditCategoryModal(id);
+            break;
+        case 'delete':
+            deleteCategoryAction(id);
+            break;
     }
 });
-
 
 
 

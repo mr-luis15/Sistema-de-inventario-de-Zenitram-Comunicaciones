@@ -1,4 +1,4 @@
-import { showModal, hideModal } from '../components/modals.js';
+import { showModal, hideModal, getValuesModal } from '../components/modals.js';
 import { insertDataInOptions } from '../utils/insertDataInOptions.js';
 import { supplierFieldsModal } from '../data/suppliersData.js';
 import { phonePrefixes } from '../utils/phonePrefixes.js';
@@ -9,23 +9,7 @@ import { createSupplier, deleteSupplier, getSupplier, updateSupplier } from "../
 import { phoneListener } from "../utils/Listeners.js";
 
 
-$(document).ready(function () {
-    $('#supplierTable').DataTable({
-        lengthChange: false,
-        pageLength: 10,
-        info: false,
-        language: {
-            search: "",
-            searchPlaceholder: "Buscar",
-            url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-MX.json'
-        }
-    });
-});
-
-
-
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('Suppliers page loaded');
     phoneListener();
 });
 
@@ -36,12 +20,16 @@ document.getElementById('supplierTable').addEventListener('click', function (e) 
     if (!btn) return;
 
     const id = btn.getAttribute('data-id');
-    if (!id) return;
+    const action = btn.getAttribute('data-action');
 
-    if (btn.classList.contains('delete-button')) {
-        deleteSupplierAction(id);
-    } else if (btn.classList.contains('edit-button')) {
-        showEditSupplierModal(id);
+    switch (action)
+    {
+        case 'edit':
+            showEditSupplierModal(id);
+            break;
+        case 'delete':
+            deleteSupplierAction(id);
+            break;
     }
 });
 
@@ -175,19 +163,7 @@ export async function showEditSupplierModal(id) {
 
 async function updateSupplierAction() {
 
-    const supplierData = {
-        name: supplierFieldsModal.name.value,
-        email: supplierFieldsModal.email.value,
-        phone: supplierFieldsModal.phone.value,
-        address: supplierFieldsModal.address.value,
-        country: supplierFieldsModal.country.value,
-        state: supplierFieldsModal.state.value,
-        city: supplierFieldsModal.city.value,
-        prefix: supplierFieldsModal.prefix.value,
-        id: supplierFieldsModal.id.value,
-
-    };
-
+    const supplierData = getValuesModal(supplierFieldsModal);
     const response = await updateSupplier(supplierData, supplierData.id);
 
     if (response.errors) {

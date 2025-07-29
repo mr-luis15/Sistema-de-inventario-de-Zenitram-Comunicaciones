@@ -3,6 +3,7 @@
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmailController;
+use App\Http\Controllers\SaleController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\LoginController;
@@ -49,20 +50,28 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
 
 
 
-    
+
     // Users routes
-    Route::get('/users/view', [UserController::class, 'index'])->name('users');
+    Route::get('/users', [UserController::class, 'index'])->name('users');
     Route::get('/users/{user}', [UserController::class, 'show']);
     Route::post('/users', [UserController::class, 'create']);
     Route::patch('/users/{user}', [UserController::class, 'update']);
     Route::delete('/users/{user}', [UserController::class, 'delete']);
 
+    // Clients routes (from users)
+    Route::get('/clients', [UserController::class, 'clients']);
+    Route::get('/clients/noService', [UserController::class, 'clientsWithoutServices']);
+    Route::get('/clients/service', [UserController::class, 'clientsWithServices']);
 
-    
+    // Collaborators routes (from users)
+    Route::get('/collaborators', [UserController::class, 'collaborators']);
+
+
+
 
     // Suppliers routes
-    Route::get('/suppliers/view', [SupplierController::class, 'index'])->name('suppliers');
-    Route::get('/suppliers', [SupplierController::class, 'list']);
+    Route::get('/suppliers', [SupplierController::class, 'index'])->name('suppliers');
+    Route::get('/suppliers/list', [SupplierController::class, 'list']);
     Route::get('/suppliers/{supplier}', [SupplierController::class, 'show']);
     Route::post('/suppliers', [SupplierController::class, 'create']);
     Route::patch('/suppliers/{supplier}', [SupplierController::class, 'update']);
@@ -72,8 +81,8 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
 
 
     // Categories routes
-    Route::get('/categories/view', [CategoryController::class, 'index'])->name('categories');
-    Route::get('/categories', [CategoryController::class, 'list']);
+    Route::get('/categories', [CategoryController::class, 'index'])->name('categories');
+    Route::get('/categories/list', [CategoryController::class, 'list']);
     Route::get('/categories/{category}', [CategoryController::class, 'show']);
     Route::post('/categories', [CategoryController::class, 'create']);
     Route::patch('/categories/{category}', [CategoryController::class, 'update']);
@@ -83,8 +92,8 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
 
 
     // Products routes
-    Route::get('/products/view', [ProductController::class, 'index'])->name('products');
-    Route::get('/products', [CategoryController::class, 'list']);
+    Route::get('/products', [ProductController::class, 'index'])->name('products');
+    Route::get('/products/list', [ProductController::class, 'list']);
     Route::get('/products/{product}', [ProductController::class, 'show']);
     Route::post('/products', [ProductController::class, 'create']);
     Route::patch('/products/{product}', [ProductController::class, 'update']);
@@ -94,7 +103,8 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
 
 
     // Plans routes
-    Route::get('/plans/view', [PlanController::class, 'index'])->name('plans');
+    Route::get('/plans', [PlanController::class, 'index'])->name('plans');
+    Route::get('/plans/list', [PlanController::class, 'list']);
     Route::get('/plans/{plan}', [PlanController::class, 'show']);
     Route::post('/plans', [PlanController::class, 'create']);
     Route::delete('/plans/{plan}', [PlanController::class, 'delete']);
@@ -103,11 +113,25 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
 
 
 
-    // Services routes
-    Route::get('/services/view', [ServiceController::class, 'index'])->name('services');
-    Route::get('/services/{service}', [ServiceController::class, 'show']);
-    Route::get('/services', [ServiceController::class, 'list']);
 
+    // Services routes
+    Route::get('/services', [ServiceController::class, 'index'])->name('services');
+    Route::get('/services/{service}', [ServiceController::class, 'show']);
+    Route::get('/services/list', [ServiceController::class, 'list']);
+    Route::post('/services', [ServiceController::class, 'create']);
+    Route::delete('/services/{service}', [ServiceController::class, 'delete']);
+    Route::patch('/services/{service}', [ServiceController::class, 'update']);
+
+
+
+
+    // Sales routes
+    Route::get('/sales', [SaleController::class, 'index'])->name('sales');
+
+
+
+    // Orders routes
+    // Route::get('/orders/view', [OrderController::class, 'index'])->name('orders');
 
 
 

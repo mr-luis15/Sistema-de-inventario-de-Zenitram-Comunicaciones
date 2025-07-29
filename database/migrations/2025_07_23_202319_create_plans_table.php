@@ -16,6 +16,7 @@ return new class extends Migration
             $table->timestamps();
             $table->string('name')->unique();
             $table->string('description');
+            $table->integer('speed');
             $table->integer('folio')->unique();
             $table->decimal('price');
         });

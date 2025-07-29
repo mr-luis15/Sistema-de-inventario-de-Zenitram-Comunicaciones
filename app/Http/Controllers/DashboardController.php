@@ -12,7 +12,8 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $users = User::orderBy('id', 'desc')->get();
+        $users = User::orderBy('id', 'desc')->paginate(5);
+        $usersCount = User::count();
         $suppliers = Supplier::count();
         $products = Product::count();
         $services = Service::count();
@@ -21,7 +22,8 @@ class DashboardController extends Controller
             'users' => $users,
             'suppliers' => $suppliers,
             'products' => $products,
-            'services' => $services
+            'services' => $services,
+            'usersCount' => $usersCount
         ]);
     }
 }

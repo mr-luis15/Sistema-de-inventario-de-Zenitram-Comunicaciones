@@ -1418,6 +1418,14 @@ table.dataTable tbody tr + tr {
     box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
 }
 
+
+.form-group select:disabled, input:disabled {
+    border-color: #b2b7bb;
+    background-color: rgba(219, 219, 219, 0.66);
+}
+
+
+
 /* Botones - Más grandes y visibles */
 .form-actions {
     display: flex;
@@ -1430,9 +1438,9 @@ table.dataTable tbody tr + tr {
 
 /*
 .btn {
-    padding: 12px 28px; 
+    padding: 12px 28px;
     border-radius: 10px;
-    font-size: 16px; 
+    font-size: 16px;
     font-weight: 500;
 }
 
@@ -1457,9 +1465,9 @@ select {
     top: 20px;
     right: 20px;
     z-index: 10000;
-    background-color: #e0313f;
-    border: 1px solid #e0313f;
-    color: hsl(0, 0%, 100%);
+    background-color: #ffffff;
+    border: 1px solid #ffffff;
+    color: hsl(0, 82%, 42%);
     border-radius: 2px;
     padding: 16px 20px 16px 16px;
     display: none;
@@ -1470,6 +1478,7 @@ select {
     font-family: Arial, sans-serif;
     opacity: 0;
     transition: opacity 0.3s ease;
+    border-radius: 8px;
 }
 
 .floating-error strong {
@@ -1480,6 +1489,7 @@ select {
 .floating-error ul {
     margin: 0;
     padding-left: 20px;
+    list-style: none;
 }
 
 .floating-error li {

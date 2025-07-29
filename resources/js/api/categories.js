@@ -22,7 +22,7 @@ export async function getCategory(id) {
 
 export async function getCategoryList() {
 
-    return fetch(`http://zenitram.test/categories`, {
+    return fetch(`http://zenitram.test/categories/list`, {
         method: 'GET',
         headers: {
             'X-CSRF-TOKEN': csrfToken,

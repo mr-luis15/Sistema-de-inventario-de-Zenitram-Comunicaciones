@@ -20,21 +20,29 @@ document.getElementById('planTable').addEventListener('click', function (e) {
     if (!btn) return;
 
     const id = btn.getAttribute('data-id');
-    if (!id) return;
+    const action = btn.getAttribute('data-action');
 
-    if (btn.classList.contains('delete-button')) {
-        deletePlanAction(id);
-    } else if (btn.classList.contains('edit-button')) {
-        showEditPlanModal(id);
+    switch (action)
+    {
+        case 'edit':
+            showEditPlanModal(id);
+            break;
+        case 'delete':
+            deletePlanAction(id);
+            break;
     }
 });
 
 
 
 
-function showCreatePlanModal() 
+function showCreatePlanModal()
 {
     const button = document.getElementById('btn-submit-modal');
+    const title = document.getElementById('title-modal');
+
+    title.textContent = 'Agregar nuevo plan';
+    button.textContent = 'Agregar plan';
 
     clearModal(planFieldsModal);
     button.onclick = addPlan;
@@ -76,7 +84,7 @@ async function showEditPlanModal(id) {
 
     const response = await getPlan(id);
 
-    console.log(response);
+    // console.log(response);
 
     for (let key in planFieldsModal) {
         planFieldsModal[key].value = response[key];
@@ -95,7 +103,6 @@ async function showEditPlanModal(id) {
 async function addPlan() {
 
     let planData = getValuesModal(planFieldsModal)
-
     const response = await createPlan(planData, csrfToken);
 
     if (response.errors) {
@@ -109,7 +116,7 @@ async function addPlan() {
     }
 
     successAlert({title: 'Registrado', text: response.message});
-    addRow(response.plan, 'planTable', ['name', 'description', 'price', 'folio'], {price: 'price'});
+    addRow(response.plan, 'planTable', ['name', 'description', 'price', 'speed', 'folio'], {price: 'price', speed: 'speed'});
     hideModal('form-plan-modal');
 }
 
@@ -120,7 +127,7 @@ async function editPlan() {
     const planData = getValuesModal(planFieldsModal);
     const response = await updatePlan(planData, planData.id);
 
-    console.log(response);
+    // console.log(response);
 
     if (response.errors) {
         showValidationErrors(response.errors);
@@ -133,7 +140,7 @@ async function editPlan() {
     }
 
     successAlert({title: 'Actualizado', text: response.message});
-    updateRow(response.plan, 'row-planTable-' + planData.id, ['name', 'description', 'price'], {price: 'price'});
+    updateRow(response.plan, 'row-planTable-' + planData.id, ['name', 'description', 'price', 'speed'], {price: 'price', speed: 'speed'});
     hideModal('form-plan-modal');
 }
 
