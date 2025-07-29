@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Sale;
+use Illuminate\Http\Request;
+
+class SaleController extends Controller
+{
+
+    /**
+     * ndicar que la fecha de venta se marque como "en proceso" hasta que la vennta sea marcada
+     * como aceptada y una vez que sea aceptada marcar la fecha de venta como now()
+     */
+
+    public function index()
+    {
+        $sales = Sale::paginate(10);
+        return view('modules.sales.sales', compact('sales'));
+    }
+}
