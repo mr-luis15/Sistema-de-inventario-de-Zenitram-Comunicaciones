@@ -7,20 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Plan extends Model
 {
-
     use HasFactory;
-
     protected $fillable = [
-        'name',
-        'folio',
-        'speed',
-        'description',
-        'price'
+        'name', 'folio',
+        'speed', 'description', 'price'
     ];
-
-    public function services() {
-
-        return $this->hasMany(Service::class);
-
+    public function suscriptions() {
+        return $this->hasMany(Suscription::class);
     }
 }

@@ -64,16 +64,16 @@
                 </div>
             </div>
 
-            <div class="col-md-6 col-lg-3 module" data-module = "services">
+            <div class="col-md-6 col-lg-3 module" data-module = "suscriptions">
                 <div class="stats-card">
                     <div class="stats-icon bg-danger-light">
                         <i class="fas fa-eye"></i>
                     </div>
                     <div class="stats-info">
 
-                        <h2>{{ $services  }}</h2>
+                        <h2>{{ $suscriptions  }}</h2>
 
-                        <p>Número de servicios</p>
+                        <p>Número de suscripciones</p>
 
                     </div>
                 </div>

@@ -2,16 +2,23 @@
 
 namespace App\Http\Services;
 use App\Models\Service;
+use App\Models\Suscription;
 
-class ContractService
+class SuscriptionService
 {
     public static function generateServiceNumber()
     {
         do {
             $serviceNumber = rand(10000000, 99999999);
-        } while (Service::where('service_number', $serviceNumber)->exists());
+        } while (Suscription::where('suscription_number', $serviceNumber)->exists());
 
         return $serviceNumber;
+    }
+
+
+    public static function setServiceAsSuspended()
+    {
+
     }
 
     /*
@@ -23,19 +30,34 @@ class ContractService
 
     public static function create($validated)
     {
-        return Service::create([
+        return Suscription::create([
             'client_id' => $validated['client_id'],
             'plan_id' => $validated['plan_id'],
-            'service_number' => self::generateServiceNumber()
+            'suscription_number' => self::generateServiceNumber()
         ]);
     }
 
+
+    public static function setDateByStatus($validated)
+    {
+        if ($validated['status'] == 'Terminado') {
+            $validated['end_date'] = now()->toDateString();
+        }
+
+        if ($validated['status'] != 'Terminado') {
+            $validated['end_date'] = null;
+        }
+
+        return $validated;
+    }
+
+
     // Metodo para verificar si el status es terminado  o no y asignar una fecha de terminacion
     public static function update($client_id, $status) {
-
+        //
     }
 
     public function clientHasService($client_id) {
-        return Service::where(['client_id' => $client_id])->exists();
+        return Suscription::where(['client_id' => $client_id])->exists();
     }
 }

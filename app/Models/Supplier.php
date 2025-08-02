@@ -7,20 +7,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Supplier extends Model
 {
-
-    use HasFactory;
-
-
     protected $fillable = [
-        'name',
-        'email',
-        'phone',
-        'address',
-        'city',
-        'state',
-        'prefix',
-        'country',
-        'is_active',
+        'name', 'email', 'phone',
+        'address', 'city',
+        'state', 'prefix',
+        'country', 'is_active',
     ];
 
     public function products()

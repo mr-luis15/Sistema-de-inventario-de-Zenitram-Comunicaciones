@@ -76,7 +76,7 @@
 
                 </div>
 
-                <input type="hidden" id="id-modal">
+                <input type="hidden" id="id-modal" value="none">
 
                 <div class="form-actions">
                     <button type="reset" class="btn btn-sm btn-secondary">Limpiar Formulario</button>

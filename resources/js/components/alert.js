@@ -12,6 +12,12 @@ export function errorAlert({title, text}) {
 }
 
 
+export function warningAlert({title, text})
+{
+    Swal.fire({ title, text, icon: 'warning'});
+}
+
+
 export async function confirmAction({ title, text, icon, action }) {
     return Swal.fire({
         title: title,

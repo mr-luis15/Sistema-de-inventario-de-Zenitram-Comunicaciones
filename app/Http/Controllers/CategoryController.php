@@ -10,7 +10,7 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = Category::withCount('products')->paginate(10);
+        $categories = Category::orderBy('id', 'desc')->withCount('products')->paginate(10);
         return view('modules.categories.categories', compact('categories'));
     }
 
@@ -40,26 +40,18 @@ class CategoryController extends Controller
         $validate = $request->validated();
         $result = $category->update($validate);
 
-        try {
-
-            if ($result) {
-                return response()->json([
-                    'error' => false,
-                    'message' => 'Categoria actualizada exitosamente',
-                    'category' => $category
-                ], 200);
-            }
-
+        if ($result) {
             return response()->json([
-                'error' => true,
-                'message' => 'No se ha podido actualizar la categoria',
-            ], 400);
-        } catch (\Exception $e) {
-            return response()->json([
-                'error' => true,
-                'message' => 'Error al actualizar la categoria: ' . $e->getMessage(),
-            ], 500);
+                'error' => false,
+                'message' => 'Categoria actualizada exitosamente',
+                'category' => $category
+            ], 200);
         }
+
+        return response()->json([
+            'error' => true,
+            'message' => 'No se ha podido actualizar la categoria',
+        ], 400);
     }
 
 
@@ -70,27 +62,18 @@ class CategoryController extends Controller
         $validate = $request->validated();
         $category = Category::create($validate);
 
-        try {
-
-            if ($category) {
-                return response()->json([
-                    'error' => false,
-                    'message' => 'Categoria creada exitosamente',
-                    'category' => $category
-                ], 201);
-            }
-
+        if ($category) {
             return response()->json([
-                'error' => true,
-                'message' => 'No se ha podido crear la categoria',
-            ], 400);
-        } catch (\Exception $e) {
-
-            return response()->json([
-                'error' => true,
-                'message' => 'Error al crear la categoria: ' . $e->getMessage(),
-            ], 500);
+                'error' => false,
+                'message' => 'Categoria creada exitosamente',
+                'category' => $category
+            ], 201);
         }
+
+        return response()->json([
+            'error' => true,
+            'message' => 'No se ha podido crear la categoria',
+        ], 400);
     }
 
 

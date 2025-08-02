@@ -12,7 +12,7 @@ class ProductController extends Controller
 {
     public function index() : View
     {
-        $products = Product::paginate(10);
+        $products = Product::orderBy('id', 'desc')->paginate(10);
         return view('modules.products.products', compact('products'));
     }
 
@@ -63,9 +63,7 @@ class ProductController extends Controller
     {
         $validate = $request->validated();
         $product = Product::create($validate);
-
         if ($product) {
-
             return response()->json([
                 'error' => false,
                 'message' => 'Producto creado con exito',
@@ -80,7 +78,6 @@ class ProductController extends Controller
                 ]
             ]);
         }
-
         return response()->json([
             'error' => true,
             'message' => 'Error al crear el producto'

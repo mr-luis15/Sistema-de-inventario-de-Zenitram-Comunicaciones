@@ -1,60 +1,81 @@
-import { sendPassword } from "../api/profile";
-import { customAlert } from "../components/alert";
+import { errorAlert, successAlert, confirmAction } from "../components/alert";
 import { phoneListener } from "../utils/Listeners";
-import { showValidationErrors, closeErrorBox } from "../utils/showValidationErrors";
-import { confirmAction } from "../components/alert";
+import { showValidationErrors } from "../utils/showValidationErrors";
+import { createResource } from "../api/apiFetch.js";
+import { areAllFieldsFilled, getValuesModal } from "../components/modals.js";
 
+
+const passwordFields = {
+    current_password: document.getElementById('current_password'),
+    new_password: document.getElementById('new_password'),
+    new_password_confirmation: document.getElementById('new_password_confirmation')
+}
+
+
+const module = 'profile';
+const sendPasswordButton = document.getElementById('send-password');
+const logoutForm = document.getElementById('logout-form');
 
 
 document.addEventListener('DOMContentLoaded', function () {
-
     phoneListener();
-
 });
 
 
-
-addEventListener('click', function (e) {
-
-    const button = e.target.closest('#send-password');
-    if (!button) return;
+sendPasswordButton.addEventListener('click', function () {
     changePassword();
-
 });
-
 
 
 async function changePassword() {
 
+
+    const passwordsData = getValuesModal(passwordFields);
+
+
+    if (areAllFieldsFilled(userData)) {
+        return;
+    }
+
+
     const userResponse = await confirmAction({
         title: '¿Quieres cambiar tu contraseña?',
-        text: 'Si se cambia con exito se cerrará sesión automáticamente y tendrás que volver a iniciar con tu nueva contraseña',
+        text: 'Si se cambia con exito se cerrará sesión automáticamente.',
         icon: 'warning',
         action: 'Cambiar contraseña'
     });
+
 
     if (!userResponse.isConfirmed) {
         return;
     }
 
-    const logoutForm = document.getElementById('logout-form');
-    const response = await sendPassword();
+    /**
+     * Aqui utilizó createResource porque este
+     * envia los datos por método POST y lo necesito
+     * para enviar los datos de las contraseñas
+     */
+    const response = await createResource(passwordsData, module, csrfToken);
 
-    if (response.errors) {
 
+    if (response.errors)
+    {
         showValidationErrors(response.errors);
-        setTimeout(() => { closeErrorBox(); }, "3000");
-
         throw new Error('Errores de validacion');
     }
 
+
     if (response.error) {
-        customAlert({ title: 'Error', text: response.message, icon: 'error' });
-        throw new Error('Hubo un error');
+        errorAlert({title: 'Error', text: response.message})
+        return;
     }
 
-    customAlert({ title: 'Exito', text: response.message, icon: 'success' });
-    setTimeout(() => { logoutForm.submit(); }, "2000");
+
+    successAlert({title: 'Contraseña modificada con éxito', text: response.message});
+    setTimeout(() => {
+        logoutForm.submit();
+        }, "2000"
+    );
 }
 
 window.changePassword = changePassword;

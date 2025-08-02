@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Service;
+use App\Models\Suscription;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Supplier;
@@ -16,13 +16,13 @@ class DashboardController extends Controller
         $usersCount = User::count();
         $suppliers = Supplier::count();
         $products = Product::count();
-        $services = Service::count();
+        $suscriptions = Suscription::count();
 
         return view('modules.dashboard')->with([
             'users' => $users,
             'suppliers' => $suppliers,
             'products' => $products,
-            'services' => $services,
+            'suscriptions' => $suscriptions,
             'usersCount' => $usersCount
         ]);
     }

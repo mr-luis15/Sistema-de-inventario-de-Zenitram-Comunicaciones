@@ -3,11 +3,20 @@ import { showValidationErrors } from "../utils/showValidationErrors.js";
 import { addRow, deleteRow, updateRow } from "../utils/rows.js"
 import { insertDataInOptions } from "../utils/insertDataInOptions.js";
 import { phoneListener, statusListener } from "../utils/Listeners.js";
-import { customAlert, confirmAction } from "../components/alert.js";
-import { showModal, hideModal, getValuesModal } from "../components/modals.js";
-import { getUser, deleteUser, createUser, updateUser } from "../api/users.js";
+import {customAlert, confirmAction, warningAlert, errorAlert} from "../components/alert.js";
+import {showModal, hideModal, getValuesModal, clearModal, areAllFieldsFilled} from "../components/modals.js";
 import { roleUsers, statusUsers, userFieldsModal } from "../data/usersData.js";
 import {phonePrefixes} from "../utils/phonePrefixes.js";
+import {createResource, updateResource, deleteResource, getResource} from "../api/apiFetch.js";
+
+
+const module = 'users';
+const idTable = 'userTable';
+const columns = ['name', 'email', 'status', 'phone', 'role'];
+const specialOptions = { status: 'status', phone: 'phone' };
+const button = document.getElementById('btn-submit-modal')
+const title = document.getElementById('title-modal');
+const idModal = 'form-user-modal';
 
 
 
@@ -16,71 +25,48 @@ document.addEventListener('DOMContentLoaded', () => {
     phoneListener();
     statusListener();
 
-    insertDataInOptions(userFieldsModal.status, statusUsers);
-    insertDataInOptions(userFieldsModal.prefix, phonePrefixes);
-    insertDataInOptions(userFieldsModal.role, roleUsers);
+
+    insertDataInOptions(userFieldsModal.status, statusUsers, 'estatus');
+    insertDataInOptions(userFieldsModal.prefix, phonePrefixes, 'prefijo');
+    insertDataInOptions(userFieldsModal.role, roleUsers, 'rol');
 
 });
 
 
 
-
-document.getElementById('userTable').addEventListener('click', function (e) {
+document.getElementById(idTable).addEventListener('click', function (e) {
     const btn = e.target.closest('.action-btn');
     if (!btn) return;
 
     const id = btn.getAttribute('data-id');
-    if (!id) return;
+    const action = btn.getAttribute('data-action');
 
-    if (btn.classList.contains('delete-button')) {
-        deleteUserAction(id);
-    } else if (btn.classList.contains('edit-button')) {
-        showEditUserModal(id);
+    switch (action)
+    {
+        case 'edit':
+            showEditUserModal(id);
+            break;
+        case 'delete':
+            deleteUserAction(id);
+            break;
     }
 });
 
 
 
 
-export async function addUser() {
-
-    const userData = getValuesModal(userFieldsModal);
-    const response = await createUser(userData, csrfToken);
-
-    if (response.errors) {
-        showValidationErrors(response.errors);
-        throw new Error('Errores de validacion');
-    }
-
-    if (response.error) {
-        customAlert({ title: 'Error', text: response.message, icon: 'error' });
-    }
-
-    customAlert({ title: 'Éxito', text: response.message, icon: 'success' });
-
-    const data = response.user;
-    const idTable = 'userTable';
-    const columns = ['name', 'email', 'status', 'phone', 'role'];
-    const specialOptions = { status: 'status', phone: 'phone' };
-
-    addRow(data, idTable, columns, specialOptions);
-    hideModal('form-user-modal');
-}
-
-window.addUser = addUser;
 
 
 
+export function showCreateUserModal()
+{
+    clearModal(userFieldsModal);
 
-export function showCreateUserModal() {
-
-    const button = document.getElementById('btn-submit-modal');
-
-    document.getElementById('title-modal').innerText = "Agregar nuevo usuario";
-    document.getElementById('btn-submit-modal').innerText = "Crear";
+    title.innerText = 'Agregar nuevo usuario';
+    button.innerText = 'Registrar usuario';
     button.onclick = addUser;
 
-    showModal('form-user-modal');
+    showModal(idModal);
 }
 
 window.showCreateUserModal = showCreateUserModal;
@@ -89,26 +75,19 @@ window.showCreateUserModal = showCreateUserModal;
 
 
 
-export async function showEditUserModal(id) {
-
-    const button = document.getElementById('btn-submit-modal')
-    const data = await getUser(id);
+export async function showEditUserModal(id)
+{
+    const data = await getResource(id, module);
 
     for (let key in userFieldsModal) {
         userFieldsModal[key].value = data[key];
     }
 
-    document.getElementById('title-modal').innerText = "Actualizar datos";
-    document.getElementById('btn-submit-modal').innerText = "Actualizar datos";
-
-    // Si uso updateUserAction() con los parentesis,
-    // entonces la funcion se ejecutará inmetidamente
-    // en cambio si solo escribo el nombre se ejecutara
-    // cuando presione el boton
+    title.innerText = 'Actualizar datos';
+    button.innerText = 'Actualizar datos';
     button.onclick = updateUserAction;
 
-    showModal('form-user-modal');
-
+    showModal(idModal);
 }
 
 window.showEditUserModal = showEditUserModal;
@@ -120,7 +99,12 @@ window.showEditUserModal = showEditUserModal;
 async function updateUserAction() {
 
     const userData = getValuesModal(userFieldsModal);
-    const response = await updateUser(userData, userData['id']);
+
+    if (areAllFieldsFilled(userData)) {
+        return;
+    }
+
+    const response = await updateResource(userData, userData.id, module);
 
     if (response.errors) {
 
@@ -129,7 +113,7 @@ async function updateUserAction() {
         }
 
         showValidationErrors(response.errors);
-        throw new Error('Error de validacion al modificar datos de un usuario');
+        return;
     }
 
     if (response.error) {
@@ -139,15 +123,10 @@ async function updateUserAction() {
 
     customAlert({ title: 'Actualizado', text: response.message, icon: 'success' });
 
+    const idRow = `row-userTable-${userData.id}`;
 
-    const data = response.user;
-    const idRow = `row-userTable-${data.id}`;
-    const columns = ['name', 'email', 'status', 'phone', 'role'];
-    const specialOptions = { status: 'status', phone: 'phone' };
-
-
-    updateRow(data, idRow, columns, specialOptions);
-    hideModal('form-user-modal');
+    updateRow(response.user, idRow, columns, specialOptions);
+    hideModal(idModal);
 }
 
 
@@ -157,8 +136,7 @@ async function updateUserAction() {
 
 
 
-
-async function deleteUserAction(userId) {
+async function deleteUserAction(id) {
 
     const userResponse = await confirmAction({
         title: 'Eliminar usuario',
@@ -171,7 +149,27 @@ async function deleteUserAction(userId) {
         return;
     }
 
-    const response = await deleteUser(userId);
+    const response = await deleteResource(id, module);
+
+    if (response.errors)
+    {
+        if (Object.keys(response.errors).length === 1 && response.errors.user.length === 1)
+        {
+            errorAlert({title: 'Error', text: response.errors.user[0]});
+            return;
+        }
+
+        showValidationErrors(response.errors);
+        return;
+    }
+
+
+    if (response.status === 404)
+    {
+        errorAlert({title: 'No encontrado', text: 'El usuario no fue encontrado'});
+        return;
+    }
+
 
     if (response.error) {
         customAlert({title: 'Error', text: response.message, icon: 'error'});
@@ -180,10 +178,40 @@ async function deleteUserAction(userId) {
 
     customAlert({title: 'Eliminado', text: response.message, icon: 'success'});
 
-    const idRow = `row-userTable-${userId}`;
+    const idRow = `row-${idTable}-${id}`;
+
     deleteRow(idRow);
-    return;
 }
 
 
+
+
+
+
+
+export async function addUser()
+{
+    const userData = getValuesModal(userFieldsModal);
+
+    if (areAllFieldsFilled(userData)) {
+        return;
+    }
+
+    const response = await createResource(userData, module, csrfToken);
+
+    if (response.errors) {
+        showValidationErrors(response.errors);
+        return;
+    }
+
+    if (response.error) {
+        customAlert({ title: 'Error', text: response.message, icon: 'error' });
+        return;
+    }
+
+    customAlert({ title: 'Éxito', text: response.message, icon: 'success' });
+
+    addRow(response.user, idTable, columns, specialOptions);
+    hideModal(idModal);
+}
 

@@ -62,40 +62,28 @@ class User extends Authenticatable implements MustVerifyEmail
 
 
 
-    // Pedidos donde es cliente
-    public function pedidosCliente()
-    {
-        return $this->hasMany(Order::class, 'client_id');
-    }
-
-    // Pedidos donde es empleado asignado
-    public function pedidosEmpleado()
-    {
-        return $this->hasMany(Order::class, 'collaborator_id');
-    }
-
 
 
 
     // Servicios donde es cliente
-    public function service()
+    public function suscriptions()
     {
-        return $this->hasOne(Service::class, 'client_id');
+        return $this->hasMany(Suscription::class, 'client_id');
     }
+
+
+
 
 
     public function clientServices()
     {
-        return $this->hasMany(Service::class, 'client_id');
+        return $this->hasMany(Suscription::class, 'client_id');
     }
-
-
-
 
 
     // Servicios donde es empleado (quien presta el servicio)
     public function serviciosComoEmpleado()
     {
-        return $this->hasMany(Service::class, 'collaborator_id');
+        return $this->hasMany(Suscription::class, 'collaborator_id');
     }
 }

@@ -51,8 +51,8 @@
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href=" {{ route('services') }} ">
-                <i class="fas fa-network-wired"></i> <span>Servicios</span>
+            <a class="nav-link" href=" {{ route('suscriptions') }} ">
+                <i class="fas fa-network-wired"></i> <span>Suscripciones</span>
             </a>
         </li>
         <li class="nav-item">

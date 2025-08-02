@@ -30,21 +30,25 @@
 
             <div class="remember-forgot">
                 <div class="remember-me">
+                    {{--
                     <input type="checkbox" id="remember">
                     <label for="remember">Recordarme</label>
+                    --}}
                 </div>
-                <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                {{-- <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a> --}}
             </div>
+
+            <hr>
 
             <button type="submit" class="login-button">Iniciar Sesión</button>
 
             <div class="divider">
-                <span>o continuar con</span>
+                {{-- <span>o continuar con</span> --}}
             </div>
         </form>
 
         <div class="login-footer">
-            <p>¿No tienes una cuenta? <a href="{{--{{ route('register') }}--}}">Regístrate</a></p>
+            <!--<p>¿No tienes una cuenta? <a href="{{--{{ route('register') }}--}}">Regístrate</a></p> -->
         </div>
     </div>
 

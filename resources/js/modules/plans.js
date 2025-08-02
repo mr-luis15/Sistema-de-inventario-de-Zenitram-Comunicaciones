@@ -1,10 +1,12 @@
 import { statusListener, tagElement } from "../utils/Listeners";
-import { showModal, hideModal, clearModal, getValuesModal } from "../components/modals";
+import {showModal, hideModal, clearModal, getValuesModal, areAllFieldsFilled} from "../components/modals";
 import { confirmAction, successAlert, errorAlert } from "../components/alert";
 import { deleteRow, addRow, updateRow } from "../utils/rows";
 import { planFieldsModal } from "../data/planData";
 import { showValidationErrors } from "../utils/showValidationErrors";
-import { createPlan, deletePlan, getPlan, updatePlan } from "../api/plans";
+import {createResource, updateResource, deleteResource, getResource} from "../api/apiFetch.js";
+
+const module = 'plans';
 
 
 document.addEventListener('DOMContentLoaded', async function () {
@@ -54,13 +56,18 @@ window.showCreatePlanModal = showCreatePlanModal;
 
 async function deletePlanAction(id) {
 
-    const userResponse = await confirmAction({title: '¿Quieres eliminar este plan?', text: 'El plan será eliminado', icon: 'warning', action: 'Eliminar'});
+    const userResponse = await confirmAction({
+        title: '¿Quieres eliminar este plan?',
+        text: 'El plan será eliminado',
+        icon: 'warning',
+        action: 'Eliminar'
+    });
 
     if (!userResponse.isConfirmed) {
         return;
     }
 
-    const response = await deletePlan(id);
+    const response = await deleteResource(id, module);
 
     if (response.error) {
         errorAlert({title: 'Error', text: response.message});
@@ -82,9 +89,7 @@ async function showEditPlanModal(id) {
     button.textContent = 'Actualizar plan';
     button.onclick = editPlan;
 
-    const response = await getPlan(id);
-
-    // console.log(response);
+    const response = await getResource(id, module);
 
     for (let key in planFieldsModal) {
         planFieldsModal[key].value = response[key];
@@ -102,8 +107,15 @@ async function showEditPlanModal(id) {
 
 async function addPlan() {
 
-    let planData = getValuesModal(planFieldsModal)
-    const response = await createPlan(planData, csrfToken);
+    const planData = getValuesModal(planFieldsModal)
+
+
+    if (areAllFieldsFilled(planData)) {
+        return;
+    }
+
+
+    const response = await createResource(planData, module, csrfToken);
 
     if (response.errors) {
         showValidationErrors(response.errors);
@@ -125,9 +137,13 @@ async function addPlan() {
 async function editPlan() {
 
     const planData = getValuesModal(planFieldsModal);
-    const response = await updatePlan(planData, planData.id);
 
-    // console.log(response);
+    if (areAllFieldsFilled(planData)) {
+        return;
+    }
+
+    const response = await updateResource(planData, planData.id, module);
+
 
     if (response.errors) {
         showValidationErrors(response.errors);

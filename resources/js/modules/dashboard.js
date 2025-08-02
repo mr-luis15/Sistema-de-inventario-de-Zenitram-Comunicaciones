@@ -1,7 +1,6 @@
 import { statusListener, phoneListener } from "../utils/Listeners.js";
 
 document.addEventListener('DOMContentLoaded', function (e) {
-
     statusListener();
     phoneListener();
 })

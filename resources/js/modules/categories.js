@@ -1,11 +1,12 @@
-import { deleteCategory, createCategory, getCategory, updateCategory } from '../api/categories';
+import {createResource, deleteResource, updateResource, getResource} from "../api/apiFetch.js";
 import { showValidationErrors } from '../utils/showValidationErrors';
 import { customAlert, confirmAction } from "../components/alert";
 import { showModal, hideModal } from "../components/modals";
 import { deleteRow, addRow, updateRow } from "../utils/rows";
-
 import { categoryFieldsModal } from '../data/categoriesData';
 
+
+const module = 'categories';
 
 
 document.getElementById('categoryTable').addEventListener('click', function (e) {
@@ -53,15 +54,12 @@ async function addCategory() {
         description: categoryFieldsModal.description.value
     };
 
-    console.table(categoryData);
-    const response = await createCategory(categoryData, csrfToken);
+    const response = await createResource(categoryData, module, csrfToken);
 
     if (response.errors) {
         showValidationErrors(response.errors);
         return;
     }
-
-    console.log(response);
 
 
     if (response.error) {
@@ -94,7 +92,7 @@ async function showEditCategoryModal(id) {
     const button = document.getElementById('btn-submit-modal');
     const title = document.getElementById('title-modal');
 
-    const response = await getCategory(id);
+    const response = await getResource(id, module);
 
     for (const field in categoryFieldsModal) {
         if (categoryFieldsModal[field] instanceof HTMLElement) {
@@ -119,7 +117,7 @@ async function editCategory() {
         id: categoryFieldsModal.id.value
     };
 
-    const response = await updateCategory(categoryData, categoryData.id);
+    const response = await updateResource(categoryData, categoryData.id, module);
 
 
     if (response.errors) {
@@ -162,7 +160,7 @@ async function deleteCategoryAction(id) {
         return;
     }
 
-    const result = await deleteCategory(id);
+    const result = await deleteResource(id, module);
 
     if (result.error) {
 

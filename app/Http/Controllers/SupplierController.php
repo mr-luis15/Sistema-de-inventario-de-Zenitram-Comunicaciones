@@ -10,7 +10,7 @@ class SupplierController extends Controller
 {
     public function index()
     {
-        $suppliers = Supplier::paginate(10);
+        $suppliers = Supplier::orderBy('id', 'desc')->paginate(10);
         return view('modules.suppliers.suppliers', compact('suppliers'));
     }
 
@@ -28,26 +28,18 @@ class SupplierController extends Controller
         $validate['email'] = strtolower($validate['email']);
         $result = $supplier->update($validate);
 
-        try {
-
-            if ($result) {
-                return response()->json([
-                    'error' => false,
-                    'message' => 'Proveedor actualizado exitosamente.',
-                    'supplier' => $supplier
-                ], 200);
-            }
-
+        if ($result) {
             return response()->json([
-                'error' => true,
-                'message' => 'Error al actualizar el proveedor.'
-            ], 400);
-        } catch (\Exception $e) {
-            return response()->json([
-                'error' => true,
-                'message' => 'Error al actualizar el proveedor: ' . $e->getMessage(),
-            ], 500);
+                'error' => false,
+                'message' => 'Proveedor actualizado exitosamente.',
+                'supplier' => $supplier
+            ], 200);
         }
+
+        return response()->json([
+            'error' => true,
+            'message' => 'Error al actualizar el proveedor.'
+        ], 400);
     }
 
 
@@ -70,27 +62,19 @@ class SupplierController extends Controller
         $validate['email'] = strtolower($validate['email']);
         $supplier = Supplier::create($validate);
 
-        try {
-
-            if ($supplier) {
-                return response()->json([
-                    'error' => false,
-                    'message' => 'Proveedor creado exitosamente.',
-                    'supplier' => $supplier
-                ], 201);
-            }
-
+        if ($supplier) {
             return response()->json([
-                'error' => true,
-                'message' => 'Error al crear el proveedor.'
-            ], 400);
-
-        } catch (\Exception $e) {
-            return response()->json([
-                'error' => true,
-                'message' => 'Error al crear el proveedor: ' . $e->getMessage(),
-            ], 500);
+                'error' => false,
+                'message' => 'Proveedor creado exitosamente.',
+                'supplier' => $supplier
+            ], 201);
         }
+
+        return response()->json([
+            'error' => true,
+            'message' => 'Error al crear el proveedor.'
+        ], 400);
+
     }
 
 

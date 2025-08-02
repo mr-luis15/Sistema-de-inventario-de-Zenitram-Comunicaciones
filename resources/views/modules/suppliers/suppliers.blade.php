@@ -45,7 +45,7 @@
                             <thead>
                                 <tr>
                                     <th>Nombre</th>
-                                    <th>Correo</th>
+                                    <th>Correo electrónico</th>
                                     <th>Prefijo</th>
                                     <th>Teléfono</th>
                                     <th>Pais</th>

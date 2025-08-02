@@ -1,11 +1,20 @@
-export function insertDataInOptions(select, data) {
+export function insertDataInOptions(select, data, modulo) {
+
     select.innerHTML = '';
+
+    const selectedOption = document.createElement('option');
+    selectedOption.value = 'none';
+    selectedOption.textContent = 'Escoger ' + modulo;
+    select.appendChild(selectedOption);
+
     for (let key in data) {
         const option = document.createElement('option');
         option.value = data[key];
-        option.innerText = key;
+        option.textContent = key;
         select.appendChild(option);
     }
+
+    select.value = selectedOption.value;
 }
 
 

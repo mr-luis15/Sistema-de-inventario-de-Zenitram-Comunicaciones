@@ -1,9 +1,8 @@
 import {salesFieldsModal} from "../data/salesData.js";
 import {showModal} from "../components/modals.js";
 import {statusListener, tagElement} from "../utils/Listeners.js";
-import {getClients} from "../api/users.js";
 import {insertDataInOptionsArray} from "../utils/insertDataInOptions.js";
-import {getProducts} from "../api/products.js";
+import {getList} from "../api/apiFetch.js";
 
 
 const idTable = 'saleTable';
@@ -17,8 +16,8 @@ document.addEventListener('DOMContentLoaded', async function () {
     tagElement();
     statusListener();
 
-    const clientData = await getClients();
-    const productsData = await getProducts();
+    const clientData = await getList('users/clients');
+    const productsData = await getList('products');
 
     insertDataInOptionsArray(salesFieldsModal.client_id, clientData, 'cliente');
     insertDataInOptionsArray(salesFieldsModal.product_id, productsData, 'producto');

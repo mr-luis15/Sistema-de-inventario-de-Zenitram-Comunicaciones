@@ -31,7 +31,7 @@ class ChangePasswordRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'current_password.current_password' => 'La contraseña actual no coincide',
+            'current_password.current_password' => 'La contraseña actual no es correcta',
             'current_password.required' => 'No se recibió la contraseña actual',
             'new_password.confirmed' => 'La confirmación de la nueva contraseña no coincide.',
             'new_password.required' => 'No se recibió la nueva contraseña'

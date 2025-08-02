@@ -45,7 +45,7 @@
                             <thead>
                                 <tr>
                                     <th>Nombre</th>
-                                    <th>Correo</th>
+                                    <th>Correo electróncio</th>
                                     <th>Estado</th>
                                     <th>Teléfono</th>
                                     <th>Rol</th>
@@ -64,11 +64,11 @@
                                         <td> {{ $user->role }} </td>
                                         <td>
                                             <div class="button-group">
-                                                <button class="action-btn btn btn-sm btn-outline-success edit-button" data-id="{{ $user->id }}">
+                                                <button class="action-btn btn btn-sm btn-outline-success edit-button" data-action="edit" data-id="{{ $user->id }}">
                                                     <i class="fas fa-edit"></i>
                                                 </button>
 
-                                                <button class="action-btn btn btn-sm btn-outline-danger delete-button" data-id="{{ $user->id }}">
+                                                <button class="action-btn btn btn-sm btn-outline-danger delete-button" data-action="delete" data-id="{{ $user->id }}">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
                                             </div>

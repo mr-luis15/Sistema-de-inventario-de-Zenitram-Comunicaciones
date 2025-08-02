@@ -11,7 +11,7 @@ use App\Http\Controllers\PlanController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterController;
-use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SuscriptionController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Http\Controllers\SupplierController;
 
@@ -53,18 +53,19 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
 
     // Users routes
     Route::get('/users', [UserController::class, 'index'])->name('users');
+    Route::get('/users/list', [UserController::class, 'list']);
     Route::get('/users/{user}', [UserController::class, 'show']);
     Route::post('/users', [UserController::class, 'create']);
     Route::patch('/users/{user}', [UserController::class, 'update']);
     Route::delete('/users/{user}', [UserController::class, 'delete']);
 
     // Clients routes (from users)
-    Route::get('/clients', [UserController::class, 'clients']);
-    Route::get('/clients/noService', [UserController::class, 'clientsWithoutServices']);
-    Route::get('/clients/service', [UserController::class, 'clientsWithServices']);
+    Route::get('/users/clients/list', [UserController::class, 'clients']);
+    Route::get('/users/clients/noService/list', [UserController::class, 'clientsWithoutServices']);
+    Route::get('/users/clients/service/list', [UserController::class, 'clientsWithServices']);
 
     // Collaborators routes (from users)
-    Route::get('/collaborators', [UserController::class, 'collaborators']);
+    Route::get('/users/collaborators', [UserController::class, 'collaborators']);
 
 
 
@@ -114,13 +115,13 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
 
 
 
-    // Services routes
-    Route::get('/services', [ServiceController::class, 'index'])->name('services');
-    Route::get('/services/{service}', [ServiceController::class, 'show']);
-    Route::get('/services/list', [ServiceController::class, 'list']);
-    Route::post('/services', [ServiceController::class, 'create']);
-    Route::delete('/services/{service}', [ServiceController::class, 'delete']);
-    Route::patch('/services/{service}', [ServiceController::class, 'update']);
+    // Suscriptions routes
+    Route::get('/suscriptions', [SuscriptionController::class, 'index'])->name('suscriptions');
+    Route::get('/suscriptions/{suscription}', [SuscriptionController::class, 'show']);
+    Route::get('/suscriptions/list', [SuscriptionController::class, 'list']);
+    Route::post('/suscriptions', [SuscriptionController::class, 'create']);
+    Route::delete('/suscriptions/{suscription}', [SuscriptionController::class, 'delete']);
+    Route::patch('/suscriptions/{suscription}', [SuscriptionController::class, 'update']);
 
 
 

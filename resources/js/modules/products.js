@@ -1,13 +1,9 @@
+import {getList, createResource, deleteResource, updateResource, getResource} from "../api/apiFetch.js";
 import { statusListener, tagElement } from "../utils/Listeners";
-import { deleteProduct, createProduct, updateProduct, getProduct } from "../api/products";;
-
-import { getCategoryList } from "../api/categories";
-import { getSupplierList } from "../api/suppliers";
-
 import { customAlert, confirmAction, successAlert, errorAlert } from "../components/alert";
 import { addRow, deleteRow, updateRow } from "../utils/rows";
 import { insertDataInOptionsArray } from "../utils/insertDataInOptions";
-import {hideModal, showModal, clearModal, getValuesModal} from "../components/modals";
+import {hideModal, showModal, clearModal, getValuesModal, areAllFieldsFilled} from "../components/modals";
 import { productFieldsModal } from "../data/productsData";
 import { showValidationErrors } from "../utils/showValidationErrors";
 
@@ -15,13 +11,11 @@ document.addEventListener('DOMContentLoaded', async function () {
     statusListener();
     tagElement();
 
-    const categoryData = await getCategoryList();
-    const supplierData = await getSupplierList();
+    const categoryData = await getList('categories');
+    const supplierData = await getList('suppliers');
 
-    console.log(categoryData);
-
-    insertDataInOptionsArray(productFieldsModal.category_id, categoryData, 'categoria');
-    insertDataInOptionsArray(productFieldsModal.supplier_id, supplierData, 'proveedor');
+    insertDataInOptionsArray(productFieldsModal.category_id, categoryData.data, 'categoria');
+    insertDataInOptionsArray(productFieldsModal.supplier_id, supplierData.data, 'proveedor');
 
 });
 
@@ -81,7 +75,7 @@ async function showEditProductModal(id) {
     title.textContent = 'Actualizar Producto';
     button.textContent = 'Actualizar producto';
 
-    const response = await getProduct(id);
+    const response = await getResource(id, 'products');
 
     for (let key in productFieldsModal) {
         productFieldsModal[key].value = response[key] ?? 'none';
@@ -105,7 +99,12 @@ async function showEditProductModal(id) {
 async function addProduct() {
 
     const productData = getValuesModal(productFieldsModal);
-    const response = await createProduct(productData, csrfToken);
+
+    if (areAllFieldsFilled(productData)) {
+        return;
+    }
+
+    const response = await createResource(productData, 'products', csrfToken);
 
     if (response.errors) {
         showValidationErrors(response.errors);
@@ -140,7 +139,7 @@ async function deleteProductAction(id) {
         return;
     }
 
-    const response = await deleteProduct(id);
+    const response = await deleteResource(id, 'products');
 
     if (response.error) {
         customAlert({ title: 'Error al eliminar', text: response.message, icon: 'error' });
@@ -156,7 +155,12 @@ async function deleteProductAction(id) {
 async function editProduct() {
 
     const productData = getValuesModal(productFieldsModal);
-    const response = await updateProduct(productData, productData.id);
+
+    if (areAllFieldsFilled(productData)) {
+        return;
+    }
+
+    const response = await updateResource(productData, productData.id, 'products');
 
     if (response.errors) {
         showValidationErrors(response.errors);

@@ -1,12 +1,19 @@
-import { showModal, hideModal, getValuesModal } from '../components/modals.js';
+import {showModal, hideModal, getValuesModal, areAllFieldsFilled} from '../components/modals.js';
 import { insertDataInOptions } from '../utils/insertDataInOptions.js';
 import { supplierFieldsModal } from '../data/suppliersData.js';
 import { phonePrefixes } from '../utils/phonePrefixes.js';
 import { showValidationErrors } from "../utils/showValidationErrors.js";
 import { addRow, deleteRow, updateRow } from "../utils/rows.js";
 import { customAlert, confirmAction } from "../components/alert.js";
-import { createSupplier, deleteSupplier, getSupplier, updateSupplier } from "../api/suppliers.js";
 import { phoneListener } from "../utils/Listeners.js";
+import { getResource, updateResource, createResource, deleteResource } from "../api/apiFetch.js";
+
+
+const module = 'suppliers';
+const columns = ['name', 'email', 'prefix', 'phone', 'country', 'state', 'city', 'address'];
+const specialOptions = { status: 'status', phone: 'phone' };
+const idModal = 'form-supplier-modal';
+const idTable = 'supplierTable';
 
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -36,7 +43,7 @@ document.getElementById('supplierTable').addEventListener('click', function (e) 
 
 
 
-async function deleteSupplierAction(userId) {
+async function deleteSupplierAction(id) {
 
     const userResponse = await confirmAction({
         title: 'Eliminar provedor',
@@ -49,7 +56,7 @@ async function deleteSupplierAction(userId) {
         return;
     }
 
-    const response = await deleteSupplier(userId);
+    const response = await deleteResource(id, module);
 
     if (response.error) {
         customAlert({title: 'Error', text: response.message, icon: 'error'});
@@ -58,9 +65,8 @@ async function deleteSupplierAction(userId) {
 
     customAlert({title: 'Eliminado', text: response.message, icon: 'success'});
 
-    const idRow = `row-supplierTable-${userId}`;
+    const idRow = `row-supplierTable-${id}`;
     deleteRow(idRow);
-    return;
 }
 
 
@@ -82,7 +88,7 @@ export function showCreateSupplierModal() {
     document.getElementById('btn-submit-modal').innerText = "Agregar";
     button.onclick = addSupplier;
 
-    showModal('form-supplier-modal');
+    showModal(idModal);
 }
 
 window.showCreateSupplierModal = showCreateSupplierModal;
@@ -92,18 +98,15 @@ window.showCreateSupplierModal = showCreateSupplierModal;
 
 async function addSupplier() {
 
-    const supplierData = {
-        name: supplierFieldsModal.name.value,
-        email: supplierFieldsModal.email.value,
-        phone: supplierFieldsModal.phone.value,
-        address: supplierFieldsModal.address.value,
-        country: supplierFieldsModal.country.value,
-        state: supplierFieldsModal.state.value,
-        city: supplierFieldsModal.city.value,
-        prefix: supplierFieldsModal.prefix.value
-    };
+    const supplierData = getValuesModal(supplierFieldsModal);
 
-    const response = await createSupplier(supplierData, csrfToken);
+
+    if (areAllFieldsFilled(supplierData)) {
+        return;
+    }
+
+
+    const response = await createResource(supplierData, module, csrfToken);
 
     if (response.errors) {
         showValidationErrors(response.errors);
@@ -116,14 +119,10 @@ async function addSupplier() {
 
     customAlert({ title: 'Éxito', text: response.message, icon: 'success' });
 
-    const data = response.supplier;
-    const idTable = 'supplierTable';
-    const columns = ['name', 'email', 'prefix', 'phone', 'country', 'state', 'city', 'address'];
-    const specialOptions = {phone: 'phone'};
+    console.log(response);
 
-
-    addRow(data, idTable, columns, specialOptions);
-    hideModal('form-supplier-modal');
+    addRow(response.supplier, idTable, columns, specialOptions);
+    hideModal(idModal);
 }
 
 
@@ -134,7 +133,7 @@ async function addSupplier() {
 export async function showEditSupplierModal(id) {
 
     const button = document.getElementById('btn-submit-modal')
-    const data = await getSupplier(id);
+    const data = await getResource(id, module);
 
     for (let key in supplierFieldsModal) {
         if (!(supplierFieldsModal[key] instanceof HTMLSelectElement)) {
@@ -155,8 +154,7 @@ export async function showEditSupplierModal(id) {
     document.getElementById('btn-submit-modal').innerText = "Actualizar datos";
     button.onclick = updateSupplierAction;
 
-    showModal('form-supplier-modal');
-
+    showModal(idModal);
 }
 
 
@@ -164,7 +162,12 @@ export async function showEditSupplierModal(id) {
 async function updateSupplierAction() {
 
     const supplierData = getValuesModal(supplierFieldsModal);
-    const response = await updateSupplier(supplierData, supplierData.id);
+
+    if (areAllFieldsFilled(supplierData)) {
+        return;
+    }
+
+    const response = await updateResource(supplierData, supplierData.id, module);
 
     if (response.errors) {
 
@@ -183,13 +186,8 @@ async function updateSupplierAction() {
 
     customAlert({ title: 'Actualizado', text: response.message, icon: 'success' });
 
+    const idRow = `row-supplierTable-${response.supplier.id}`;
 
-    const data = response.supplier;
-    const idRow = `row-supplierTable-${data.id}`;
-    const columns = ['name', 'email', 'prefix', 'phone', 'country', 'state', 'city', 'address'];
-    const specialOptions = { status: 'status', phone: 'phone' };
-
-
-    updateRow(data, idRow, columns, specialOptions);
-    hideModal('form-supplier-modal');
+    updateRow(response.supplier, idRow, columns, specialOptions);
+    hideModal(idModal);
 }

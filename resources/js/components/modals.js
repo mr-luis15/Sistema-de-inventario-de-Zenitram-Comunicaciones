@@ -1,3 +1,5 @@
+import {warningAlert} from "./alert.js";
+
 export function showModal(id) {
     const modal = new bootstrap.Modal(document.getElementById(id));
     modal.show();
@@ -8,13 +10,45 @@ export function hideModal(id) {
     modal.hide();
 }
 
-export function clearModal(modal) {
+export function clearModal(modal)
+{
+    for (let key in modal)
+    {
+        if (modal[key] instanceof HTMLSelectElement)
+        {
+            modal[key].value = 'none';
+        } else {
+            modal[key].value = '';
+        }
+    }
+}
 
-    for (let key in modal) {
-        modal[key].value = '';
+
+
+export function areAllFieldsFilled(fieldsModal)
+{
+
+    for (let key in fieldsModal)
+    {
+        /*  || key !== 'suscription_number' */
+
+        /* console.log(key + ' : ' + fieldsModal[key]); */
+
+        if ((key !== 'id' && !fieldsModal[key]) || (fieldsModal[key] === 'none' && key !== 'id'))
+        {
+            warningAlert({
+                title: 'Cuidado',
+                text: 'Debes llenar todos los campos del formulario'
+            });
+            return true;
+        }
     }
 
+    return false;
 }
+
+
+
 
 export function getValuesModal(fieldsModal) {
 

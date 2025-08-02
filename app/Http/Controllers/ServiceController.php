@@ -2,26 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Create\CreateServiceRequest;
-use App\Http\Requests\Update\UpdateServiceRequest;
+use App\Http\Requests\Create\CreateSuscriptionRequest;
+use App\Http\Requests\Update\UpdateSuscriptionRequest;
 use App\Models\Service;
 use Illuminate\Http\Request;
-use App\Http\Services\ContractService;
+use App\Http\Services\SuscriptionService;
 
 class ServiceController extends Controller
 {
     public function index()
     {
-        $services = Service::paginate(10);
+        $services = Service::orderBy('id', 'desc')->paginate(10);
         return view('modules.services.services', compact('services'));
     }
 
 
 
-    public function create(CreateServiceRequest $request)
+    public function create(CreateSuscriptionRequest $request)
     {
         $validated = $request->validated();
-        $service = ContractService::create($validated);
+        $service = SuscriptionService::create($validated);
 
         $service->refresh();
 
@@ -80,12 +80,12 @@ class ServiceController extends Controller
 
 
 
-    public function update(UpdateServiceRequest $request, Service $service)
+    public function update(UpdateSuscriptionRequest $request, Service $service)
     {
         $validate = $request->validated();
 
         if ($validate['status'] == 'Terminado') {
-            $validate['end_date'] = now()->toDateTimeString();
+            $validate['end_date'] = now()->toDateString();
         }
 
         if ($validate['status'] != 'Terminado') {
@@ -102,7 +102,7 @@ class ServiceController extends Controller
             $message = 'Se ha producido un error al actualizar el servicio';
         }
 
-        $service->refresh();
+        //$service->refresh();
 
         return response()->json([
             'error' => $error,
@@ -125,10 +125,10 @@ class ServiceController extends Controller
 
     public function list()
     {
-        $service = Service::all();
+        $services = Service::all();
 
         return response()->json([
-            'service' => $service
+            'services' => $services
         ]);
     }
 

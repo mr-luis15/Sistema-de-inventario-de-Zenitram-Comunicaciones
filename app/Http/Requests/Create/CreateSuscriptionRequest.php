@@ -4,8 +4,9 @@ namespace App\Http\Requests\Create;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use App\Models\User;
 
-class CreateServiceRequest extends FormRequest
+class CreateSuscriptionRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -26,9 +27,18 @@ class CreateServiceRequest extends FormRequest
             'client_id' => [
                 'required',
                 'exists:users,id',
-                Rule::unique('services', 'client_id')->where(function ($query) {
-                    $query->whereIn('status', ['Activo', 'Suspendido']);
+                Rule::unique('suscriptions', 'client_id')->where(function ($query) {
+                    $query->whereIn('status', ['Activo', 'Suspendido'])->exists();
                 }),
+                function ($attribute, $value, $fail) {
+
+                    $user = User::find($this->input('client_id'));
+                    $status = $user->status;
+
+                    if ($status != 'Activo') {
+                        $fail('No puedes registrar una suscripción con este cliente ya que su estatus es ' . strtolower($status));
+                    }
+                }
             ],
             'plan_id' => 'required|exists:plans,id',
         ];
