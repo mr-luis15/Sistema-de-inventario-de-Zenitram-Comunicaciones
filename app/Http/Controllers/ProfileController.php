@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\Update\UpdatePasswordRequest;
+use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Exception;
-use App\Http\Requests\ChangePasswordRequest;
+
 
 class ProfileController extends Controller
 {
@@ -19,11 +19,11 @@ class ProfileController extends Controller
 
     /**
      * RECORDATORIO:
-     * No usar las validaciones de request separadas e intentar hacer 
+     * No usar las validaciones de request separadas e intentar hacer
      * las mias propias en el controlador
      */
 
-    public function changePassword(ChangePasswordRequest $request)
+    public function changePassword(UpdatePasswordRequest $request)
     {
 
         $user = Auth::user();
@@ -44,7 +44,7 @@ class ProfileController extends Controller
                 'message' => 'Ha habido un error al cambiar la contraseña',
                 'error' => true
             ], 422);
-            
+
         } catch (Exception $e) {
 
             return response()->json([

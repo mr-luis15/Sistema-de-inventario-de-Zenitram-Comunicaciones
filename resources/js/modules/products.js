@@ -168,7 +168,7 @@ async function editProduct() {
     }
 
     successAlert({title: 'Actualizado', text: response.message});
-    updateRow(response.product, 'row-productTable-' + productData.id, ['name', 'description', 'price', 'stock', 'category', 'supplier'], {price: 'price'});
+    updateRow(response.product, {price: 'price'});
     hideModal('form-product-modal');
 }
 

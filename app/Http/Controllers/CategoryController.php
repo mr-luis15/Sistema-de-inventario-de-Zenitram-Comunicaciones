@@ -41,17 +41,21 @@ class CategoryController extends Controller
         $result = $category->update($validate);
 
         if ($result) {
-            return response()->json([
-                'error' => false,
-                'message' => 'Categoria actualizada exitosamente',
-                'category' => $category
-            ], 200);
+            $message = 'Categoria actualizada exitosamente';
+            $error = false;
+            $status = 200;
+        } else {
+            $message = 'La categoria no pudo ser actualizada';
+            $error = true;
+            $status = 400;
+            $category = null;
         }
 
         return response()->json([
-            'error' => true,
-            'message' => 'No se ha podido actualizar la categoria',
-        ], 400);
+            'error' => $error,
+            'message' => $message,
+            'category' => $category
+        ], $status);
     }
 
 
@@ -63,17 +67,21 @@ class CategoryController extends Controller
         $category = Category::create($validate);
 
         if ($category) {
-            return response()->json([
-                'error' => false,
-                'message' => 'Categoria creada exitosamente',
-                'category' => $category
-            ], 201);
+            $message = 'Categoria creada exitosamente';
+            $error = false;
+            $status = 201;
+        } else {
+            $message = 'La categoria no pudo ser creada';
+            $error = true;
+            $status = 400;
+            $category = null;
         }
 
         return response()->json([
-            'error' => true,
-            'message' => 'No se ha podido crear la categoria',
-        ], 400);
+            'error' => $error,
+            'message' => $message,
+            'category' => $category
+        ], $status);
     }
 
 
@@ -88,14 +96,16 @@ class CategoryController extends Controller
         if ($result) {
             $error = false;
             $message = 'Categoria eliminada exitosamente';
+            $status = 200;
         } else {
             $error = true;
             $message = 'No se ha podido eliminar la categoria';
+            $status = 400;
         }
 
         return response()->json([
             'error' => $error,
             'message' => $message,
-        ], 400);
+        ], $status);
     }
 }

@@ -17,7 +17,7 @@ class UserController extends Controller
 
     public function index(): View
     {
-        $users = User::orderBy('id', 'desc')->paginate(5);
+        $users = User::orderBy('id', 'desc')->paginate(7);
         return view('modules.users.users', compact('users'));
     }
 
@@ -75,6 +75,13 @@ class UserController extends Controller
     {
         $clients = User::select('id', 'name')->where(['role' => 'cliente'])->get();
         return response()->json($clients);
+    }
+
+
+    public function collaborators(): JsonResponse
+    {
+        $collaborators = User::select('id', 'name')->where(['role' => 'colaborador'])->get();
+        return response()->json($collaborators);
     }
 
 

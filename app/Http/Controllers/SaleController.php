@@ -18,4 +18,35 @@ class SaleController extends Controller
         $sales = Sale::orderBy('id', 'desc')->paginate(10);
         return view('modules.sales.sales', compact('sales'));
     }
+
+
+    public function orders()
+    {
+        $sales = Sale::orderBy('id', 'desc')->paginate(10);
+        return view('modules.sales.orders', compact('sales'));
+    }
+
+
+
+    public function store(Request $request) {
+
+        /*
+        $request->validate([
+            'client_id' => 'required|exists:users,id',
+            'products' => 'required|array|min:1',
+            'products.*.id' => 'required|exists:productos,id',
+            'products.*.quiantity' => 'required|integer|min:1',
+        ]);
+        */
+
+        return response()->json($request);
+
+    }
+
+
+
+    public function create()
+    {
+        return view('modules.sales.create');
+    }
 }

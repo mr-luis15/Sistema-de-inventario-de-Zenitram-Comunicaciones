@@ -33,7 +33,7 @@ async function changePassword() {
     const passwordsData = getValuesModal(passwordFields);
 
 
-    if (areAllFieldsFilled(userData)) {
+    if (areAllFieldsFilled(passwordsData)) {
         return;
     }
 
@@ -57,6 +57,7 @@ async function changePassword() {
      */
     const response = await createResource(passwordsData, module, csrfToken);
 
+    // console.log(response);
 
     if (response.errors)
     {
@@ -70,8 +71,16 @@ async function changePassword() {
         return;
     }
 
+    if (response.status >= 400)
+    {
+        errorAlert({title: 'Error', text: 'Hubo un error inespedado'});
+        return;
+    }
+
 
     successAlert({title: 'Contraseña modificada con éxito', text: response.message});
+
+
     setTimeout(() => {
         logoutForm.submit();
         }, "2000"

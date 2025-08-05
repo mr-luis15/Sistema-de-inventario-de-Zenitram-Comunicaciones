@@ -19,7 +19,7 @@ class ProductController extends Controller
 
     public function list() : JsonResponse
     {
-        $products = Product::select('id', 'name')->get();
+        $products = Product::select('id', 'name', 'price', 'stock')->get();
         return response()->json($products);
     }
 
@@ -40,7 +40,7 @@ class ProductController extends Controller
                 'category' => $product->category->name,
                 'supplier' => $product->supplier->name
             ]
-        ]);
+        ], 200);
 
     }
 
@@ -61,9 +61,13 @@ class ProductController extends Controller
 
     public function create(CreateProductRequest $request)
     {
-        $validate = $request->validated();
-        $product = Product::create($validate);
+        $validated = $request->validated();
+
+        $validated['price'] = floatval($validated['price']);
+        $product = Product::create($validated);
+
         if ($product) {
+
             return response()->json([
                 'error' => false,
                 'message' => 'Producto creado con exito',
@@ -76,8 +80,11 @@ class ProductController extends Controller
                     'category' => $product->category->name,
                     'supplier' => $product->supplier->name
                 ]
-            ]);
+            ], 201);
+
         }
+
+
         return response()->json([
             'error' => true,
             'message' => 'Error al crear el producto'

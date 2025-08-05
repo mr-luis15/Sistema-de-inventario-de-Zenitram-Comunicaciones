@@ -22,7 +22,7 @@ class CreateProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|unique:products,name',
             'description' => 'nullable|string|max:1000',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
@@ -35,8 +35,11 @@ class CreateProductRequest extends FormRequest
     {
         return [
             'name.required' => 'El nombre del producto es obligatorio.',
+            'name.unique' => 'Este nombre ya esta registrado en otro producto.',
             'price.required' => 'El precio del producto es obligatorio.',
+            'price.numeric' => 'El precio del producto tiene que ser numerico.',
             'stock.required' => 'El stock del producto es obligatorio.',
+            'stock.integer' => 'El stock del producto tiene que ser un entero.',
             'category_id.required' => 'La categoría del producto es obligatoria.',
             'supplier_id.required' => 'El proveedor del producto es obligatorio.',
             'category_id.integer' => 'La categoria es invalida',

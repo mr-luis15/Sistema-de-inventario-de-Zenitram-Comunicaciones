@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Create\CreateServiceRequest;
 use App\Http\Requests\Create\CreateSuscriptionRequest;
+use App\Http\Requests\Update\UpdateServiceRequest;
 use App\Http\Requests\Update\UpdateSuscriptionRequest;
 use App\Models\Service;
 use Illuminate\Http\Request;
@@ -18,44 +20,65 @@ class ServiceController extends Controller
 
 
 
-    public function create(CreateSuscriptionRequest $request)
+
+    public function store(CreateServiceRequest $request)
     {
         $validated = $request->validated();
-        $service = SuscriptionService::create($validated);
 
-        $service->refresh();
+        $service = Service::create([
+            'client_id' => $validated['client_id'],
+            'collaborator_id' => $validated['collaborator_id'],
+            'address' => $validated['address'],
+            'observations' => $validated['observations'],
+            'scheduled_at' => $validated['scheduled_at'],
+            'status' => 'pendiente'
+        ]);
 
         return response()->json([
             'error' => false,
-            'message' => 'Servicio registrado correctamente',
+            'message' => 'Servicio creado correctamente',
+            'status' => 201,
             'service' => [
                 'id' => $service->id,
-                'status' => $service->status,
-                'plan_name' => $service->plan->name,
                 'client_name' => $service->client->name,
-                'service_number' => $service->service_number,
-                'start_date' => $service->start_date,
-                'end_date' => $service->end_date ?? 'No terminado'
+                'collaborator_name' => $service->collaborator->name,
+                'address' => $service->address,
+                'observations' => $service->observations,
+                'scheduled_at' => $service->scheduled_at,
+                'status' => $service->status,
+                'completed_at' => $service->completed_at ?? 'Pendiente'
             ]
         ], 201);
     }
 
 
 
-
     public function delete(Service $service)
     {
         if ($service->delete()) {
+            $message = 'Servicio eliminado correctamente';
+            $status = 200;
             $error = false;
-            $message = 'Se ha eliminado el servicio correctamente';
         } else {
+            $message = 'Error al eliminar el servicio';
+            $status = 400;
             $error = true;
-            $message = 'Se ha producido un error al eliminar el servicio';
         }
 
         return response()->json([
             'error' => $error,
-            'message' => $message
+            'message' => $message,
+            'status' => $status
+        ]);
+    }
+
+
+    public function list()
+    {
+        $services = Service::all();
+
+        return response()->json([
+            'services' => $services
         ]);
     }
 
@@ -66,69 +89,49 @@ class ServiceController extends Controller
         return response()->json([
             'service' => [
                 'id' => $service->id,
-                'status' => $service->status,
-                'plan_name' => $service->plan->name,
-                'client_name' => $service->client->name,
-                'service_number' => $service->service_number,
-                'start_date' => $service->start_date,
-                'end_date' => $service->end_date,
                 'client_id' => $service->client->id,
-                'plan_id' => $service->plan->id
+                'collaborator_id' => $service->collaborator->id,
+                'address' => $service->address,
+                'observations' => $service->observations,
+                'scheduled_at' => $service->scheduled_at,
+                'status' => $service->status,
+                'completed_at' => $service->completed_at ?? 'Pendiente'
             ]
-        ]);
+        ], 200);
     }
 
 
 
-    public function update(UpdateSuscriptionRequest $request, Service $service)
+    public function update(UpdateServiceRequest $request, Service $service)
     {
-        $validate = $request->validated();
+        $validated = $request->validated();
 
-        if ($validate['status'] == 'Terminado') {
-            $validate['end_date'] = now()->toDateString();
-        }
-
-        if ($validate['status'] != 'Terminado') {
-            $validate['end_date'] = null;
-        }
-
-        $result = $service->update($validate);
+        $result = $service->update($validated);
 
         if ($result) {
+            $message = 'Servicio actualizado correctamente';
+            $status = 200;
             $error = false;
-            $message = 'Se ha actualizado el servicio correctamente';
         } else {
+            $message = 'Error al actualizar el servicio';
+            $status = 400;
             $error = true;
-            $message = 'Se ha producido un error al actualizar el servicio';
         }
-
-        //$service->refresh();
 
         return response()->json([
             'error' => $error,
             'message' => $message,
+            'status' => $status,
             'service' => [
                 'id' => $service->id,
-                'status' => $service->status,
-                'plan_name' => $service->plan->name,
                 'client_name' => $service->client->name,
-                'service_number' => $service->service_number,
-                'start_date' => $service->start_date,
-                'end_date' => $service->end_date ?? 'No terminado'
+                'collaborator_name' => $service->collaborator->name,
+                'address' => $service->address,
+                'observations' => $service->observations,
+                'scheduled_at' => $service->scheduled_at,
+                'status' => $service->status,
+                'completed_at' => $service->completed_at ?? 'Pendiente',
             ]
-        ]);
-    }
-
-
-
-
-
-    public function list()
-    {
-        $services = Service::all();
-
-        return response()->json([
-            'services' => $services
         ]);
     }
 

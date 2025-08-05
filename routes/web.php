@@ -3,7 +3,9 @@
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmailController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\SaleController;
+use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\LoginController;
@@ -65,7 +67,7 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
     Route::get('/users/clients/service/list', [UserController::class, 'clientsWithServices']);
 
     // Collaborators routes (from users)
-    Route::get('/users/collaborators', [UserController::class, 'collaborators']);
+    Route::get('/users/collaborators/list', [UserController::class, 'collaborators']);
 
 
 
@@ -115,8 +117,8 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
 
 
 
-    // Suscriptions routes
-    Route::get('/suscriptions', [SuscriptionController::class, 'index'])->name('suscriptions');
+    // Subscriptions routes
+    Route::get('/suscriptions', [SuscriptionController::class, 'index'])->name('subscriptions');
     Route::get('/suscriptions/{suscription}', [SuscriptionController::class, 'show']);
     Route::get('/suscriptions/list', [SuscriptionController::class, 'list']);
     Route::post('/suscriptions', [SuscriptionController::class, 'create']);
@@ -126,8 +128,24 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
 
 
 
+    // Services routes
+    Route::get('/services', [ServiceController::class, 'index'])->name('services');
+    Route::get('/services/list', [ServiceController::class, 'list']);
+    Route::get('/services/{service}', [ServiceController::class, 'show']);
+    Route::post('/services', [ServiceController::class, 'store']);
+    Route::patch('/services/{service}', [ServiceController::class, 'update']);
+    Route::delete('/services/{service}', [ServiceController::class, 'delete']);
+
+
+
+
     // Sales routes
     Route::get('/sales', [SaleController::class, 'index'])->name('sales');
+    Route::get('/orders', [SaleController::class, 'orders'])->name('orders');
+    Route::get('/sales/create', [SaleController::class, 'create'])->name('sales.create');
+    Route::post('/sales', [SaleController::class, 'store']);
+
+
 
 
 

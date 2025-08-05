@@ -156,7 +156,7 @@ async function editPlan() {
     }
 
     successAlert({title: 'Actualizado', text: response.message});
-    updateRow(response.plan, 'row-planTable-' + planData.id, ['name', 'description', 'price', 'speed'], {price: 'price', speed: 'speed'});
+    updateRow(response.plan, 'row-planTable-' + planData.id, ['name', 'description', 'price', 'speed', 'folio'], {price: 'price', speed: 'speed'});
     hideModal('form-plan-modal');
 }
 

@@ -19,18 +19,18 @@
 
     <div id="main-content">
         <div class="page-title">
-            <h1>Panel de Categorias</h1>
-            <p>Aquí puedes visualizar y manejar toda la información de tus categorias</p>
+            <h1>Panel de Categorías</h1>
+            <p>Aquí puedes visualizar y manejar toda la información de tus categorías</p>
         </div>
         <div class="row">
             <div class="col-lg-12">
                 <div class="data-table">
                     <div class="data-table-header d-flex justify-content-between align-items-center">
-                        <h3 class="mb-0">Categorias registradas</h3>
+                        <h3 class="mb-0">Categorías registradas</h3>
                         <div>
 
                             <button type="button" class="btn btn-sm btn-primary" onclick="showCreateCategoryModal()">
-                                <i class="fas fa-user-plus"></i> Agregar nueva categoria
+                                <i class="fas fa-user-plus"></i> Agregar nueva categoría
                             </button>
 
                         </div>
@@ -58,14 +58,17 @@
 
                                         <td>
                                             <div class="button-group">
+
                                                 <button class="action-btn btn btn-sm btn-outline-success edit-button" data-action="edit"
                                                     data-id="{{ $category->id }}">
                                                     <i class="fas fa-edit"></i>
                                                 </button>
+
                                                 <button class="action-btn btn btn-sm btn-outline-danger delete-button" data-action="delete"
                                                     data-id="{{ $category->id }}">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
+
                                             </div>
                                         </td>
                                     </tr>

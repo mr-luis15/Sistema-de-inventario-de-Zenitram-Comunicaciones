@@ -15,6 +15,12 @@ class Sale extends Model
         'status'
     ];
 
+
+    public function sale_details()
+    {
+        return $this->hasMany(SaleDetail::class);
+    }
+
     public function client() {
         return $this->belongsTo(User::class, 'client_id');
     }
