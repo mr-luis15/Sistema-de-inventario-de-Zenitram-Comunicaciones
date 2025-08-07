@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Create\CreatePlanRequest;
 use App\Http\Requests\Update\UpdatePlanRequest;
-use App\Http\Services\PlanService;
 use App\Models\Plan;
+use App\Services\PlanService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\View\View;
 

@@ -9,7 +9,6 @@ export function showValidationErrors(errors)
     for (const field in errors) {
         errors[field].forEach(error =>
         {
-
             const li = document.createElement('li');
             const hr = document.createElement('hr');
 

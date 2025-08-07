@@ -82,7 +82,7 @@ export function showCreateSupplierModal() {
         }
     }
 
-    insertDataInOptions(supplierFieldsModal.prefix, phonePrefixes);
+    insertDataInOptions(supplierFieldsModal.prefix, phonePrefixes, 'prefijo');
 
     document.getElementById('title-modal').innerText = "Agregar nuevo provedor";
     document.getElementById('btn-submit-modal').innerText = "Agregar";

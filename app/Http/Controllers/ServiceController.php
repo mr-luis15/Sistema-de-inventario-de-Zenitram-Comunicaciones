@@ -3,12 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Create\CreateServiceRequest;
-use App\Http\Requests\Create\CreateSuscriptionRequest;
 use App\Http\Requests\Update\UpdateServiceRequest;
-use App\Http\Requests\Update\UpdateSuscriptionRequest;
 use App\Models\Service;
-use Illuminate\Http\Request;
-use App\Http\Services\SuscriptionService;
 
 class ServiceController extends Controller
 {
@@ -44,7 +40,7 @@ class ServiceController extends Controller
                 'collaborator_name' => $service->collaborator->name,
                 'address' => $service->address,
                 'observations' => $service->observations,
-                'scheduled_at' => $service->scheduled_at,
+                'scheduled_at' => $service->scheduled_at->format('d M Y'),
                 'status' => $service->status,
                 'completed_at' => $service->completed_at ?? 'Pendiente'
             ]
@@ -93,7 +89,7 @@ class ServiceController extends Controller
                 'collaborator_id' => $service->collaborator->id,
                 'address' => $service->address,
                 'observations' => $service->observations,
-                'scheduled_at' => $service->scheduled_at,
+                'scheduled_at' => $service->scheduled_at->format('Y-m-d'),
                 'status' => $service->status,
                 'completed_at' => $service->completed_at ?? 'Pendiente'
             ]
@@ -105,6 +101,10 @@ class ServiceController extends Controller
     public function update(UpdateServiceRequest $request, Service $service)
     {
         $validated = $request->validated();
+
+        if ($validated['status'] == 'completado') {
+            $validated['completed_at'] = now()->toDateString();
+        }
 
         $result = $service->update($validated);
 
@@ -118,6 +118,7 @@ class ServiceController extends Controller
             $error = true;
         }
 
+
         return response()->json([
             'error' => $error,
             'message' => $message,
@@ -128,9 +129,9 @@ class ServiceController extends Controller
                 'collaborator_name' => $service->collaborator->name,
                 'address' => $service->address,
                 'observations' => $service->observations,
-                'scheduled_at' => $service->scheduled_at,
+                'scheduled_at' => $service->scheduled_at->format('d M Y'),
                 'status' => $service->status,
-                'completed_at' => $service->completed_at ?? 'Pendiente',
+                'completed_at' => $service->completed_at->format('d M Y') ?? 'Pendiente',
             ]
         ]);
     }

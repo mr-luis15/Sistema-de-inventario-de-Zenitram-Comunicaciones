@@ -41,7 +41,7 @@
                             <thead>
                                 <tr>
                                     <th>Nombre</th>
-                                    <th>Descripcion</th>
+                                    {{-- <th>Descripcion</th> --}}
                                     <th>Precio unitario</th>
                                     <th>Stock</th>
                                     <th>Categoria</th>
@@ -55,7 +55,7 @@
 
                                     <tr id="row-productTable-{{ $product->id }}">
                                         <td>{{ $product->name }}</td>
-                                        <td>{{ $product->description }}</td>
+                                        {{-- <td>{{ $product->description }}</td> --}}
                                         <td>${{ $product->price }}</td>
                                         <td>{{ $product->stock }}</td>
                                         <td>{{ $product->category->name ?? 'No Asignado' }}</td>

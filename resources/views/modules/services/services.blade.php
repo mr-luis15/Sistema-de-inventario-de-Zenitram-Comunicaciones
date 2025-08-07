@@ -46,31 +46,39 @@
                                     <th>Estado</th>
                                     <th>Fecha programada</th>
                                     <th>Fecha completado</th>
-                                    <th>Observaciones</th>
+                                    {{-- <th>Observaciones</th> --}}
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
+
                                 @forelse ($services as $service)
+
                                     <tr id="row-serviceTable-{{ $service->id }}">
+
                                         <td>{{ $service->client->name }}</td>
                                         <td>{{ $service->collaborator->name ?? 'Sin asignar' }}</td>
                                         <td>{{ $service->address }}</td>
                                         <x-status>{{ $service->status }}</x-status>
-                                        <td>{{ $service->scheduled_at }}</td>
-                                        <td>{{ $service->completed_at ?? 'Pendiente' }}</td>
-                                        <td>{{ $service->observations }}</td>
+                                        <td>{{ $service->scheduled_at->format('d M Y') }}</td>
+                                        <td>{{ optional($service->completed_at)->format('d M Y') ?? 'Pendiente' }}</td>
+                                        {{-- <td>{{ $service->observations }}</td> --}}
                                         <td>
+
                                             <div class="button-group">
+
                                                 <button class="action-btn btn btn-sm btn-outline-success" data-action="edit"
                                                     data-id="{{ $service->id }}">
                                                     <i class="fas fa-edit"></i>
                                                 </button>
+
                                                 <button class="action-btn btn btn-sm btn-outline-danger"
                                                     data-action="delete" data-id="{{ $service->id }}">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
+
                                             </div>
+
                                         </td>
                                     </tr>
                                 @empty

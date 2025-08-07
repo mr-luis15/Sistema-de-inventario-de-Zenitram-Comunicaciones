@@ -106,6 +106,8 @@ async function updateUserAction() {
 
     const response = await updateResource(userData, userData.id, module);
 
+    console.log(response);
+
     if (response.errors) {
 
         if (typeof (response.errors) === 'string') {

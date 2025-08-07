@@ -1,7 +1,6 @@
 <?php
 
-namespace App\Http\Services;
-use App\Models\Service;
+namespace App\Services;
 use App\Models\Suscription;
 
 class SuscriptionService

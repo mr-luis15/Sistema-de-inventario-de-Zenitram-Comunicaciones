@@ -35,6 +35,12 @@ class UserController extends Controller
 
 
 
+    public function client(User $client): View
+    {
+        return view('modules.users.client', compact('client'));
+    }
+
+
 
 
     public function serarch(Request $request) : JsonResponse

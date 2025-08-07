@@ -1,9 +1,11 @@
 import {createResource, getList} from "../api/apiFetch.js";
 import {areAllFieldsFilled} from "../components/modals.js";
-import {successAlert} from "../components/alert.js";
+import {confirmAction, errorAlert, successAlert} from "../components/alert.js";
+import {showValidationErrors} from "../utils/showValidationErrors.js";
+import {statusListener} from "../utils/Listeners.js";
 
 
-const module = 'sales';
+const module = 'orders';
 const btnSubmit = document.getElementById('btn-submit-form');
 
 const addProductModal = document.getElementById('add-product-modal');
@@ -31,6 +33,8 @@ const btnCloseModal = document.getElementById('btn-close-modal');
 
 
 document.addEventListener('DOMContentLoaded', async function () {
+
+    statusListener();
 
     const clients = await getList('users/clients');
     const products = await getList('products');
@@ -159,7 +163,6 @@ addedProductsDiv.addEventListener('click', function(e) {
     const productItem = document.getElementById('product-item-' + idButton);
     productItem.remove();
 
-    console.log(subTotal);
 
     // Eliminamos el registro del producto mediante el ID del mismo
     productsData = productsData.filter(producto => producto.id !== parseInt(idButton));
@@ -180,13 +183,27 @@ function calcularPagoTotal(subtotal)
 
 
 btnSubmit.addEventListener('click', async function () {
-    addSale();
+    addOrder();
 })
 
 
 
 
-async function addSale() {
+async function addOrder() {
+
+    const userResponse = await confirmAction({
+        title: '¿Quieres confirmar este pedido?',
+        text: 'Una vez que lo aceptes se registrará el pedido',
+        action: 'Registrar',
+        icon: 'question'
+    });
+
+
+    if (!userResponse.isConfirmed) {
+        return;
+    }
+
+
     const saleData = {
         client_id: clienteSelect.value,
         products: productsData
@@ -198,10 +215,20 @@ async function addSale() {
 
     const response = await createResource(saleData, module, csrfToken);
 
-    if (response) {
-        successAlert({title: 'Realizado', text: 'La venta se ha asignado con exito'});
+    if (response.errors) {
+        showValidationErrors(response.errors);
+        return;
     }
-    console.log(response);
+
+    if (response.error) {
+        errorAlert({title: 'Error', text: response.message});
+        return;
+    }
+
+    // successAlert({title: 'Realizado', text: 'La venta se ha asignado con exito'});
+    // console.log(response);
+
+    window.location.href = `/orders/${response.order.id}`;
 }
 
 
@@ -213,7 +240,7 @@ async function addSale() {
 
 // Cargar clientes
 function cargarClientes(clients) {
-    clienteSelect.innerHTML = '<option value="">Seleccione un cliente...</option>';
+    clienteSelect.innerHTML = '<option value="">Seleccione un cliente</option>';
     clients.data.forEach(client => {
         const option = document.createElement('option');
         option.value = client.id;

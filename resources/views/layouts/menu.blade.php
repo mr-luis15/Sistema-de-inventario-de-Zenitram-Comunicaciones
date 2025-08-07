@@ -61,8 +61,8 @@
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href=" {{ route('sales') }} ">
-                <i class="fas fa-calendar"></i> <span>Ventas</span>
+            <a class="nav-link" href=" {{ route('orders') }} ">
+                <i class="fas fa-calendar"></i> <span>Pedidos</span>
                 {{-- <span class="badge bg-danger">12</span> --}}
             </a>
         </li>

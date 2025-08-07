@@ -62,6 +62,7 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
     Route::delete('/users/{user}', [UserController::class, 'delete']);
 
     // Clients routes (from users)
+    Route::get('/users/client/{client}', [UserController::class, 'client']);
     Route::get('/users/clients/list', [UserController::class, 'clients']);
     Route::get('/users/clients/noService/list', [UserController::class, 'clientsWithoutServices']);
     Route::get('/users/clients/service/list', [UserController::class, 'clientsWithServices']);
@@ -139,18 +140,27 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
 
 
 
+    // Orders routes
+    Route::get('/orders', [OrderController::class, 'index'])->name('orders');
+    Route::get('/orders/create', [OrderController::class, 'create'])->name('orders.create');
+    Route::post('/orders', [OrderController::class, 'store']);
+    Route::delete('/orders/{order}', [OrderController::class, 'delete']);
+    Route::get('/orders/{order}', [OrderController::class, 'order']);
+    Route::patch('/orders/{order}', [OrderController::class, 'changeStatus']);
+    Route::put('/orders/{order}', [OrderController::class, 'update']);
+
+
+
+
     // Sales routes
     Route::get('/sales', [SaleController::class, 'index'])->name('sales');
-    Route::get('/orders', [SaleController::class, 'orders'])->name('orders');
     Route::get('/sales/create', [SaleController::class, 'create'])->name('sales.create');
     Route::post('/sales', [SaleController::class, 'store']);
+    Route::delete('/sales/{sale}', [SaleController::class, 'delete']);
+    Route::get('/sales/{sale}', [SaleController::class, 'show']);
+    Route::patch('/sales/{sale}', [SaleController::class, 'update']);
 
 
-
-
-
-    // Orders routes
-    // Route::get('/orders/view', [OrderController::class, 'index'])->name('orders');
 
 
 

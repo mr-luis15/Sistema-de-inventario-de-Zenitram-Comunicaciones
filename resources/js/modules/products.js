@@ -7,6 +7,12 @@ import {hideModal, showModal, clearModal, getValuesModal, areAllFieldsFilled} fr
 import { productFieldsModal } from "../data/productsData";
 import { showValidationErrors } from "../utils/showValidationErrors";
 
+
+const idTable = 'productTable';
+const columns = ['name', 'price', 'stock', 'category', 'supplier'];
+const specialOptions = { price: 'price' };
+
+
 document.addEventListener('DOMContentLoaded', async function () {
     statusListener();
     tagElement();
@@ -118,7 +124,7 @@ async function addProduct() {
 
     customAlert({ title: 'Producto creado', text: response.message, icon: 'success' });
 
-    addRow(response.product, 'productTable', ['name', 'description', 'price', 'stock', 'category', 'supplier'], { price: 'price' });
+    addRow(response.product, idTable, columns, specialOptions);
     hideModal('form-product-modal');
 }
 
@@ -167,8 +173,10 @@ async function editProduct() {
         throw new Error('Error de validación de datos');
     }
 
+    const idRow = `row-${idTable}-${productData.id}`;
+
     successAlert({title: 'Actualizado', text: response.message});
-    updateRow(response.product, {price: 'price'});
+    updateRow(response.product, idRow, columns, specialOptions);
     hideModal('form-product-modal');
 }
 
