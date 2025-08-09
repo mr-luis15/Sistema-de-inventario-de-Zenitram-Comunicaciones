@@ -145,9 +145,12 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
     Route::get('/orders/create', [OrderController::class, 'create'])->name('orders.create');
     Route::post('/orders', [OrderController::class, 'store']);
     Route::delete('/orders/{order}', [OrderController::class, 'delete']);
-    Route::get('/orders/{order}', [OrderController::class, 'order']);
+    Route::get('/orders/{order}', [OrderController::class, 'order'])->name('order');
     Route::patch('/orders/{order}', [OrderController::class, 'changeStatus']);
     Route::put('/orders/{order}', [OrderController::class, 'update']);
+
+    Route::get('/orders/edit/{order}', [OrderController::class, 'edit'])->name('edit.order');
+    // Route::get('/orders/{order}', [OrderController::class, 'show']);
 
 
 
@@ -159,7 +162,10 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
     Route::delete('/sales/{sale}', [SaleController::class, 'delete']);
     Route::get('/sales/{sale}', [SaleController::class, 'show']);
     Route::patch('/sales/{sale}', [SaleController::class, 'update']);
-
+    
+    Route::get('/sales/sale/{sale}', [SaleController::class, 'sale'])->name('sale');
+    Route::get('/sales/by-order/{order}', [SaleController::class, 'getSaleByOrder'])->name('sale.by.order');
+    Route::get('/sales/invoice/{sale}', [SaleController::class, 'getInvoiceData']);
 
 
 

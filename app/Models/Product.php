@@ -12,12 +12,28 @@ class Product extends Model
         'price', 'stock',
         'category_id', 'supplier_id', 'is_active',
     ];
+
+
     public function category()
     {
         return $this->belongsTo(Category::class);
     }
+
+
     public function supplier()
     {
         return $this->belongsTo(Supplier::class);
+    }
+
+
+    public function sale_details()
+    {
+        return $this->hasMany(SaleDetails::class);
+    }
+
+    
+    public function sales()
+    {
+        return $this->belongsToMany(Sale::class, SaleDetails::class);
     }
 }

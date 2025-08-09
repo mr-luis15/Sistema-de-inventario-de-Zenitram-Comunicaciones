@@ -58,6 +58,17 @@ async function deleteSupplierAction(id) {
 
     const response = await deleteResource(id, module);
 
+    if (response.errors) {
+
+        if (Object.keys(response.errors).length == 1) {
+            customAlert({title: 'Error', text: response.message, icon: 'error'});
+            return;
+        }
+
+        showValidationErrors(response.errors);
+        return;
+    }
+
     if (response.error) {
         customAlert({title: 'Error', text: response.message, icon: 'error'});
         return;
@@ -176,7 +187,7 @@ async function updateSupplierAction() {
         }
 
         showValidationErrors(response.errors);
-        throw new Error('Error de validacion al modificar datos de un proveedor');
+        return;
     }
 
     if (response.error) {

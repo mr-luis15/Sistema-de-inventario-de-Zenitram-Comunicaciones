@@ -17,11 +17,15 @@ class ProductController extends Controller
     }
 
 
+
+
     public function list() : JsonResponse
     {
         $products = Product::select('id', 'name', 'price', 'stock')->get();
         return response()->json($products);
     }
+
+
 
 
     public function update(UpdateProductRequest $request, Product $product) {

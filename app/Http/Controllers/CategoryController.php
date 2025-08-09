@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Create\CreateCategoryRequest;
+use App\Http\Requests\Delete\DeleteCategoryRequest;
 use App\Http\Requests\Update\UpdateCategoryRequest;
 use App\Models\Category;
 
@@ -89,7 +90,7 @@ class CategoryController extends Controller
 
 
 
-    public function delete(Category $category)
+    public function delete(DeleteCategoryRequest $request, Category $category)
     {
         $result = $category->delete();
 

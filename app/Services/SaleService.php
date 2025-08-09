@@ -9,6 +9,20 @@ use Illuminate\Support\Facades\DB;
 
 class SaleService
 {
+
+    public static function getTotalProfits() 
+    {
+        $allSales = Sale::all();
+        $total_profits_generated = 0;
+
+        foreach ($allSales as $sale) {
+            $total_profits_generated += $sale->total;
+        }
+
+        return $total_profits_generated;
+    }
+
+
     public static function generateSaleNumber()
     {
         $last_id = Sale::max('id') + 1;
@@ -29,6 +43,7 @@ class SaleService
                 'order_id' => $order->id,
                 'client_id' => $order->client_id,
                 'total' => $order->total,
+                'payment_method' => 'Efectivo',
                 'sale_number' => self::generateSaleNumber()
             ]);
 

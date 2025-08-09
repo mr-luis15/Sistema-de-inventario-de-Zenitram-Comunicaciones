@@ -1,8 +1,8 @@
-import {createResource, getList} from "../api/apiFetch.js";
-import {areAllFieldsFilled} from "../components/modals.js";
-import {confirmAction, errorAlert, successAlert} from "../components/alert.js";
-import {showValidationErrors} from "../utils/showValidationErrors.js";
-import {statusListener} from "../utils/Listeners.js";
+import { createResource, getList } from "../../api/apiFetch.js";
+import { areAllFieldsFilled } from "../../components/modals.js";
+import { confirmAction, errorAlert, successAlert } from "../../components/alert.js";
+import { showValidationErrors } from "../../utils/showValidationErrors.js";
+import { statusListener } from "../../utils/Listeners.js";
 
 
 const module = 'orders';
@@ -34,8 +34,6 @@ const btnCloseModal = document.getElementById('btn-close-modal');
 
 document.addEventListener('DOMContentLoaded', async function () {
 
-    statusListener();
-
     const clients = await getList('users/clients');
     const products = await getList('products');
 
@@ -54,7 +52,7 @@ addProduct.addEventListener('click', function () {
     addProductModal.style.display = 'flex';
 });
 
-btnCloseModal.addEventListener('click', function() {
+btnCloseModal.addEventListener('click', function () {
     addProductModal.style.display = 'none';
 });
 
@@ -86,8 +84,7 @@ productSelect.addEventListener('change', function () {
 
 
 
-function addProductToList()
-{
+function addProductToList() {
     const cantidadSolicitada = parseInt(quantityProductInput.value);
     const stockDelProducto = parseInt(selectedProduct.dataset.stock);
     const precioProducto = selectedProduct.dataset.price;
@@ -138,8 +135,7 @@ function addProductToList()
                 </div>
                 <button class="btn btn-outline-danger delete-product" type="button" data-subtotal="${subtotal}" data-id="${productId}">
                     <i class="fa-solid fa-trash-can"></i>
-                </button>
-            `;
+                </button>`;
     addedProductsDiv.appendChild(productItem);
 
     calcularPagoTotal(subtotal);
@@ -150,7 +146,7 @@ function addProductToList()
 
 
 
-addedProductsDiv.addEventListener('click', function(e) {
+addedProductsDiv.addEventListener('click', function (e) {
     // Buscar el botón más cercano, no solo el target directo
     const deleteButton = e.target.closest('.delete-product');
 
@@ -172,8 +168,7 @@ addedProductsDiv.addEventListener('click', function(e) {
 
 
 
-function calcularPagoTotal(subtotal)
-{
+function calcularPagoTotal(subtotal) {
     totalPagar += subtotal;
     totalPay.value = totalPagar.toFixed(2);
 }
@@ -221,7 +216,7 @@ async function addOrder() {
     }
 
     if (response.error) {
-        errorAlert({title: 'Error', text: response.message});
+        errorAlert({ title: 'Error', text: response.message });
         return;
     }
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Create\CreateSupplierRequest;
+use App\Http\Requests\Delete\DeleteSupplierRequest;
 use App\Http\Requests\Update\UpdateSupplierRequest;
 use App\Models\Supplier;
 
@@ -78,7 +79,7 @@ class SupplierController extends Controller
     }
 
 
-    public function delete(Supplier $supplier)
+    public function delete(DeleteSupplierRequest $request, Supplier $supplier)
     {
         $result = $supplier->delete();
 

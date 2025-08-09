@@ -84,6 +84,18 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
 
+    public function sales()
+    {
+        return $this->hasMany(Sale::class, 'client_id');
+    }
+
+
+
+
+
+
+
+
 
 
     public function clientServices()

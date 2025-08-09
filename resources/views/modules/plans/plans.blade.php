@@ -45,7 +45,6 @@
                                     <th>Precio</th>
                                     <th>Velocidad</th>
                                     <th>Folio</th>
-                                    {{-- <th>N. Servicios asignados</th> --}}
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
@@ -53,14 +52,20 @@
 
                                 @forelse ($plans as $plan)
 
+                                    @php
+
+                                    $plan->price = '$' . number_format($plan->price, 2);
+                                    $plan->speed = $plan->speed . 'MB';
+
+                                    @endphp
+
                                     <tr id="row-planTable-{{ $plan->id }}">
 
                                         <td>{{ $plan->name }}</td>
                                         <td>{{ $plan->description }}</td>
-                                        <td>${{ $plan->price }}</td>
-                                        <td>{{ $plan->speed  }} MB</td>
+                                        <td>{{ $plan->price }}</td>
+                                        <td>{{ $plan->speed }}</td>
                                         <td>{{ $plan->folio }}</td>
-                                        {{--<td>{{ $plan->services_count }}</td>--}}
                                         <td>
 
                                             <div class="button-group">

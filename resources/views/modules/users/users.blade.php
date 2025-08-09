@@ -29,11 +29,11 @@
                         <h3 class="mb-0">Usuarios registrados</h3>
                         <div>
 
-                            <button type="button" class="btn btn-sm btn-primary" onclick="showCreateUserModal()">
+                            <button type="button" class="update-btn" onclick="showCreateUserModal()">
                                 <i class="fas fa-user-plus"></i> Agregar nuevo usuario
                             </button>
 
-                            <a href="{{ route('users.email') }}" class="btn btn-sm btn-success">
+                            <a href="{{ route('users.email') }}" class="update-btn-success">
                                 <i class="fas fa-envelope"></i> Enviar correo
                             </a>
 

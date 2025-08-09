@@ -8,11 +8,16 @@ use Illuminate\Database\Eloquent\Model;
 class Plan extends Model
 {
     use HasFactory;
+
+
     protected $fillable = [
         'name', 'folio',
         'speed', 'description', 'price'
     ];
-    public function suscriptions() {
+
+    
+    public function suscriptions() 
+    {
         return $this->hasMany(Suscription::class);
     }
 }

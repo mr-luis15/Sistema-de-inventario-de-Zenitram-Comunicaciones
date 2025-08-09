@@ -32,17 +32,17 @@
         </li> --}}
         <li class="nav-item">
             <a class="nav-link" href=" {{ route('suppliers') }} ">
-                <i class="fas fa-car-side"></i> <span>Proveedores</span>
+                <i class="fas fa-caravan"></i> <span>Proveedores</span>
             </a>
         </li>
         <li class="nav-item">
             <a class="nav-link" href=" {{ route('categories') }} ">
-                <i class="fas fa-boxes"></i> <span>Categorías</span>
+                <i class="fas fa-sitemap"></i> <span>Categorías</span>
             </a>
         </li>
         <li class="nav-item">
             <a class="nav-link" href=" {{ route('products') }} ">
-                <i class="fas fa-box"></i> <span>Productos</span>
+                <i class="fas fa-boxes"></i> <span>Productos</span>
             </a>
         </li>
         <li class="nav-item">
@@ -52,17 +52,23 @@
         </li>
         <li class="nav-item">
             <a class="nav-link" href=" {{ route('subscriptions') }} ">
-                <i class="fas fa-network-wired"></i> <span>Suscripciones</span>
+                <i class="fas fa-wifi"></i> <span>Suscripciones</span>
             </a>
         </li>
         <li class="nav-item">
             <a class="nav-link" href=" {{ route('services') }} ">
-                <i class="far fa-clock"></i> <span>Servicios</span>
+                <i class="fas fa-cogs"></i> <span>Servicios</span>
             </a>
         </li>
         <li class="nav-item">
             <a class="nav-link" href=" {{ route('orders') }} ">
                 <i class="fas fa-calendar"></i> <span>Pedidos</span>
+                {{-- <span class="badge bg-danger">12</span> --}}
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href=" {{ route('sales') }} ">
+                <i class="fas fa-money-check"></i> <span>Ventas</span>
                 {{-- <span class="badge bg-danger">12</span> --}}
             </a>
         </li>

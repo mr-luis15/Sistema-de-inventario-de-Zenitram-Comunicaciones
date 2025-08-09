@@ -49,7 +49,7 @@
                         <div class="form-group">
                             <label>Escoger productos</label>
 
-                            <button type="button" id="add-product" class="btn-form btn-primary">
+                            <button type="button" id="add-product" class="update-btn">
                                 Agregar Producto
                             </button>
 
@@ -75,8 +75,8 @@
 
 
                     <div class="form-row" style="display: flex; flex-direction: row-reverse";>
-                        <a href="{{ route('orders') }}" class="btn-form btn-secondary">Cancelar</a>
-                        <button type="button" class="btn-form btn-primary" id="btn-submit-form"><i class="fas fa-plus"></i> Guardar venta</button>
+                        <a href="{{ route('orders') }}" class="update-btn-gray">Cancelar</a>
+                        <button type="button" class="update-btn" id="btn-submit-form"><i class="fas fa-plus"></i> Guardar pedido</button>
                     </div>
 
                 </form>
@@ -109,12 +109,12 @@
                     </div>
 
                     <div class="form-row">
-                        <button type="button" id="btn-close-modal" class="btn btn-outline-danger btn-modal-product">
+                        <button type="button" id="btn-close-modal" class="update-btn-danger btn-modal-product">
                             Cancelar
                         </button>
 
-                        <button type="button" id="add-product-btn" class="btn btn-outline-primary btn-modal-product">
-                            Agregar a la venta
+                        <button type="button" id="add-product-btn" class="update-btn btn-modal-product">
+                            Agregar al pedido
                         </button>
                     </div>
 
@@ -128,7 +128,7 @@
     @include('layouts._partials.error-div')
 
     @section('script')
-        @vite('resources/js/modules/create-orders.js')
+        @vite('resources/js/modules/orders/create-orders.js')
     @endsection
 
 

@@ -19,19 +19,33 @@ class Sale extends Model
     ];
 
 
+    protected $casts = [
+        'invoice_generated' => 'boolean',
+    ];
+
+
+
     public function client()
     {
-        return $this->belongsTo(User::class, 'client_id');
+        return $this->belongsTo(User::class);
     }
+
 
     public function order()
     {
-        return $this->belongsTo(Order::class, 'order_id');
+        return $this->belongsTo(Order::class);
     }
+
+
+    public function details()
+    {
+        return $this->hasMany(SaleDetails::class);
+    }
+
 
     public function products()
     {
-        return $this->belongsToMany(Product::class, 'product_id');
+        return $this->belongsToMany(Product::class, SaleDetails::class);
     }
 
 }

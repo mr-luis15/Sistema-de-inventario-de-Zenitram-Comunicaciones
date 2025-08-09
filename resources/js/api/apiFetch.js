@@ -25,6 +25,30 @@ export async function getResource(id, module)
 
 
 
+export async function modifyResource(data, id, module)
+{
+    const response = await fetch(`${url}${module}/${id}`,
+        {
+        method: 'PUT',
+        body: JSON.stringify(data),
+        headers: {
+            'X-CSRF-TOKEN': csrfToken,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        }
+    })
+
+    const jsonResponse = await response.json();
+
+    return {
+        status: response.status,
+        ...jsonResponse
+    }
+}
+
+
+
+
 
 
 export async function getList(module)

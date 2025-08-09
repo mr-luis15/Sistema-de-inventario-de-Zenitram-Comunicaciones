@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Suscription extends Model
+{
+    use HasFactory;
+
+    
+    protected $fillable = [
+        'suscription_number', 'client_id',
+        'plan_id', 'folio', 'status', 'start_date', 'end_date'
+    ];
+
+
+    public function plan() 
+    {
+        return $this->belongsTo(Plan::class);
+    }
+
+
+    public function client() 
+    {
+        return $this->belongsTo(User::class);
+    }
+}

@@ -3,50 +3,66 @@
 namespace App\Http\Controllers;
 
 use App\Models\Sale;
+use App\Models\Order;
+use App\Services\SaleService;
 use Illuminate\Http\Request;
 
 class SaleController extends Controller
 {
 
     /**
-     * ndicar que la fecha de venta se marque como "en proceso" hasta que la vennta sea marcada
+     * Indicar que la fecha de venta se marque como "en proceso" hasta que la vennta sea marcada
      * como aceptada y una vez que sea aceptada marcar la fecha de venta como now()
      */
 
+    // Metodo para retornar la tabla de ventas
     public function index()
     {
-        $sales = Sale::orderBy('id', 'desc')->paginate(10);
-        return view('modules.sales.sales', compact('sales'));
+        $total_profits_generated = SaleService::getTotalProfits();
+        $sales = Sale::orderBy('id', 'desc')->paginate(5);
+
+        return view('modules.sales.sales', compact('sales', 'total_profits_generated'));
     }
 
 
-    public function orders()
+    // Metodo para retornar la vista de una venta en particular
+    public function sale(Sale $sale)
     {
-        $sales = Sale::orderBy('id', 'desc')->paginate(10);
-        return view('modules.sales.orders', compact('sales'));
+        return view('modules.sales.show', compact('sale'));
     }
 
 
-
-    public function store(Request $request) {
-
-        /*
-        $request->validate([
-            'client_id' => 'required|exists:users,id',
-            'products' => 'required|array|min:1',
-            'products.*.id' => 'required|exists:productos,id',
-            'products.*.quiantity' => 'required|integer|min:1',
-        ]);
-        */
-
-        return response()->json($request);
-
-    }
-
-
-
-    public function create()
+    // Metodo para retornar una venta a traves de un pedido aprobado
+    public function getSaleByOrder(Order $order)
     {
-        return view('modules.sales.create');
+        $sale = $order->sale;
+        return view('modules.sales.show', compact('sale'));
     }
+
+
+
+    // Metodo para generar  uns factura
+    public function generateInvoice(Sale $sale) 
+    {
+        // Metodo to generte a invoice
+    }
+
+
+    // Ests metodo será utilizado para obtener los datos y relaciones d euna venta para generar su factura
+    public function getInvoiceData(Sale $sale)
+    {
+        $sale->load('client', 'details.product');
+        return response()->json($sale);
+    }
+
+
+
+    // Get a sale
+    public function show(Sale $sale)
+    {
+        $sale->load('client', 'details');
+        return response()->json($sale);
+    }
+
+
 }

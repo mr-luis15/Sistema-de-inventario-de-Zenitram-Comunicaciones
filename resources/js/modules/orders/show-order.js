@@ -1,11 +1,13 @@
-import {confirmAction, customAlert, errorAlert, successAlert} from "../components/alert.js";
-import {updateResource} from "../api/apiFetch.js";
-import {showValidationErrors} from "../utils/showValidationErrors.js";
+import {confirmAction, customAlert, errorAlert, successAlert} from "../../components/alert.js";
+import {updateResource} from "../../api/apiFetch.js";
+import {showValidationErrors} from "../../utils/showValidationErrors.js";
 
 
 const module = 'orders';
 const btnSubmit = document.getElementById('btn-submit-modal');
 const selectStatus = document.getElementById('status-modal');
+const editOrderButton = document.getElementById('edit-order');
+
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -14,7 +16,33 @@ document.addEventListener('DOMContentLoaded', function () {
         btnSubmit.disabled = true;
     }
 
+    /*
+    if (orderStatus === 'rechazado') {
+        removeElementsIfIsRejected();
+    }
+
+    if (orderStatus === 'aprobado') {
+        setElementsIfIsApprove();
+    }
+        */
+
 });
+
+
+
+function setElementsIfIsApprove() {
+    selectStatus.remove();
+    btnSubmit.textContent = 'Ver venta';
+    btnSubmit.location.herf = '/sales/'
+}
+
+
+
+function removeElementsIfIsRejected() {
+    btnSubmit.remove();
+    selectStatus.remove();
+    editOrderButton.remove();
+}
 
 
 
@@ -68,8 +96,17 @@ btnSubmit.addEventListener('click', async function() {
         return;
     }
 
-    successAlert({title: response.status.toUpperCase(), text: response.message});
     changeStatusBadgeInvoice(response.status);
+
+    if (response.status === 'aprobado') {
+        window.location.href = `/sales/sale/${response.sale_id}`;
+    }
+
+    if (response.status === 'rechazado') {
+        successAlert({title: response.status.toUpperCase(), text: response.message});
+        removeElementsIfIsRejected();
+    }
+
 });
 
 

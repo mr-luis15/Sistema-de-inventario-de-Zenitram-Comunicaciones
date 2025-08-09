@@ -21,13 +21,28 @@ class Order extends Model
         'accepted_at' => 'date'
     ];
 
+
+
     public function client()
     {
         return $this->belongsTo(User::class, 'client_id');
     }
 
+
     public function details()
     {
         return $this->hasMany(OrderDetails::class , 'order_id');
+    }
+
+
+    public function products()
+    {
+        return $this->belongsToMany(Product::class, OrderDetails::class);
+    }
+
+    
+    public function sale()
+    {
+        return $this->hasOne(Sale::class);
     }
 }

@@ -1,6 +1,6 @@
 import {createResource, deleteResource, updateResource, getResource} from "../api/apiFetch.js";
 import { showValidationErrors } from '../utils/showValidationErrors';
-import { customAlert, confirmAction } from "../components/alert";
+import { customAlert, confirmAction, errorAlert } from "../components/alert";
 import { showModal, hideModal } from "../components/modals";
 import { deleteRow, addRow, updateRow } from "../utils/rows";
 import { categoryFieldsModal } from '../data/categoriesData';
@@ -161,6 +161,18 @@ async function deleteCategoryAction(id) {
     }
 
     const result = await deleteResource(id, module);
+
+    if (result.errors) {
+
+        if (Object.keys(result.errors).length === 1) {
+            errorAlert({title: 'Error', text: result.message});
+            return;
+        }
+
+        showValidationErrors(result.errors);
+        return;
+    }
+
 
     if (result.error) {
 

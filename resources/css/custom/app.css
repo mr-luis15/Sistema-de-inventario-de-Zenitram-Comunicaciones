@@ -571,7 +571,8 @@ table.dataTable tbody tr {
     box-shadow: 0 1px 3px rgb(0 0 0 / 0.05);
     margin-bottom: 10px;
     border-radius: 8px;
-    display: table-row; /* Para que mantenga el comportamiento de fila */
+    display: table-row;
+    /* Para que mantenga el comportamiento de fila */
 }
 
 /* Celdas con padding cómodo */
@@ -581,7 +582,7 @@ table.dataTable tbody td {
 }
 
 /* Quitar bordes entre filas para efecto limpio */
-table.dataTable tbody tr + tr {
+table.dataTable tbody tr+tr {
     border-top: none;
 }
 
@@ -1382,7 +1383,8 @@ table.dataTable tbody tr + tr {
 }
 
 
-.form-group select:disabled, input:disabled {
+.form-group select:disabled,
+input:disabled {
     border-color: #b2b7bb;
     background-color: rgba(219, 219, 219, 0.66);
 }
@@ -1547,7 +1549,8 @@ label::after {
 }*/
 
 /* Inputs y selects con diseño moderno */
-select, input {
+select,
+input {
     width: 100%;
     padding: 16px 20px;
     border: 2px solid #e5e7eb;
@@ -1560,7 +1563,8 @@ select, input {
     font-weight: 500;
 }
 
-select:focus, input:focus {
+select:focus,
+input:focus {
     outline: none;
     border-color: #3b82f6;
     box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
@@ -1627,14 +1631,18 @@ input:disabled {
 
 
 /* Botón primario elegante */
-.btn-primary/*, .btn-outline-primary*/ {
+.btn-primary
+
+/*, .btn-outline-primary*/
+    {
     background: linear-gradient(135deg, #3b82f6, #6366f1);
     color: white;
     font-weight: 600;
     /* box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3); */
 }
 
-.btn-primary:hover, .btn-outline-primary:hover {
+.btn-primary:hover,
+.btn-outline-primary:hover {
     background: linear-gradient(135deg, #2563eb, #4f46e5);
     /*box-shadow: 0 12px 28px rgba(59, 130, 246, 0.4);*/
     transform: translateY(-2px);
@@ -1645,16 +1653,22 @@ input:disabled {
 
 
 /* Botón success elegante */
-.btn-success/*, .btn-outline-success*/ {
+.btn-success
+
+/*, .btn-outline-success*/
+    {
     background: linear-gradient(135deg, #1c8d2b, #1c942c);
     color: white;
     font-weight: 600;
     /* box-shadow: 0 8px 20px rgba(30, 194, 52, 0.3); */
 }
 
-.btn-success:hover/*, .btn-outline-success:hover*/ {
+.btn-success:hover
+
+/*, .btn-outline-success:hover*/
+    {
     background: linear-gradient(135deg, #0e812e, #168036);
-    /* box-shadow: 0 12px 28px rgba(34, 148, 81, 0.4); */
+    box-shadow: 0 12px 28px rgba(34, 148, 81, 0.4);
     transform: translateY(-2px);
 }
 
@@ -1665,15 +1679,19 @@ input:disabled {
 
 
 /* Botón secundario elegante */
-.btn-secondary, .btn-outline-secondary {
+.btn-secondary,
+.btn-outline-secondary {
     background: linear-gradient(135deg, #8c8c8c, #6e6e6e);
     color: white;
     font-weight: 600;
-    border: none /*2px solid #e2e8f0*/;
+    border: none
+        /*2px solid #e2e8f0*/
+    ;
     /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); */
 }
 
-.btn-secondary:hover, .btn-outline-secondary:hover {
+.btn-secondary:hover,
+.btn-outline-secondary:hover {
     background: linear-gradient(135deg, #757575, #565656);
     color: #ffffff;
     transform: translateY(-1px);
@@ -1735,6 +1753,7 @@ input:disabled {
     overflow: hidden;
 }
 
+/*
 .producto-item::before {
     content: '';
     position: absolute;
@@ -1744,6 +1763,7 @@ input:disabled {
     width: 4px;
     background: linear-gradient(135deg, #3b82f6, #8b5cf6);
 }
+*/
 
 .producto-item:hover {
     transform: translateY(-2px);
@@ -1792,8 +1812,13 @@ input:disabled {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 /* Contenido del modal */
@@ -1815,6 +1840,7 @@ input:disabled {
         opacity: 0;
         transform: translateY(30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -1917,7 +1943,8 @@ input:disabled {
 }
 
 /* Animación sutil para elementos que aparecen */
-.form-group, .producto-item {
+.form-group,
+.producto-item {
     animation: slideInUp 0.5s ease forwards;
 }
 
@@ -1926,6 +1953,7 @@ input:disabled {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -1954,6 +1982,7 @@ input:disabled {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     overflow: hidden;
     border: 1px solid #e2e8f0;
+    margin-top: 10px;
 }
 
 /* Header más compacto */
@@ -2054,12 +2083,16 @@ input:disabled {
     color: white;
 }
 
-.status-select:disabled, option:disabled {
+.status-select:disabled,
+option:disabled {
     background: rgba(162, 173, 187, 0.78);
     cursor: not-allowed;
 }
 
-.update-btn {
+.update-btn,
+.update-btn-success,
+.update-btn-gray,
+.update-btn-danger {
     background: linear-gradient(135deg, #3b82f6, #1d4ed8);
     color: white;
     border: none;
@@ -2070,6 +2103,7 @@ input:disabled {
     cursor: pointer;
     transition: all 0.2s ease;
     white-space: nowrap;
+    text-decoration: none;
 }
 
 .update-btn:hover {
@@ -2081,6 +2115,42 @@ input:disabled {
     background: linear-gradient(135deg, rgba(59, 130, 246, 0.73), rgba(29, 78, 216, 0.54));
     cursor: not-allowed;
 }
+
+
+/* BTN-UPDATE-SUCCESS */
+.update-btn-success {
+    background: linear-gradient(135deg, #11c964, #108f44);
+}
+
+.update-btn-success:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 246, 128, 0.3)
+}
+
+
+/* UPDATE-BTN-GRAY */
+.update-btn-gray {
+    background: linear-gradient(135deg, #9c9c9c, #717171);
+}
+
+.update-btn-gray:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(147, 147, 147, 0.288)
+}
+
+
+
+/* UPDATE-BTN-DANGER */
+.update-btn-danger {
+    background: linear-gradient(135deg, #cd2f2f, #ad0c0c);
+}
+
+.update-btn-danger:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(169, 29, 29, 0.288)
+}
+
+
 
 
 /* Layout principal más compacto */
@@ -2295,4 +2365,40 @@ input:disabled {
     .order-title {
         font-size: 1.25rem;
     }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.summary-container {
+    padding: 10px;
+    border: 1px solid #10b981;
+    border-radius: 15px;
+    background-color: #2dd69e50;
+}
+
+.summary-container h2 {
+    font-size: 20px;
+}
+
+.summary-container p {
+    margin: 0;
+}
+
+.summary-container .summary-amount {
+    font-weight: 600;
+    font-size: 17px;
+    color: #2f8e48;
 }
