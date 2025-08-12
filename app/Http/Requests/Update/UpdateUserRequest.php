@@ -24,31 +24,22 @@ class UpdateUserRequest extends FormRequest
     public function rules(): array
     {
 
-        $userId = $this->route('user')->id;
+        $user = $this->route('user');
 
         return [
-            'id' => ['required',
-                function ($attribute, $value, $fail) use ($userId)
-                {
-                    if ($userId === Auth::id())
-                    {
-                        $fail('No puedes cambiar el estado de tu propio usuario');
-                    }
-                }
-            ],
+            'id' => ['required', 'exists:users,id'],
             'name' => ['required', 'max:255'],
             'prefix' => ['required'],
             'email' => [
                 'required',
                 'email',
-                Rule::unique('users')->ignore($userId)
+                Rule::unique('users')->ignore($user->id)
             ],
+
             'role' => [
                 'required',
-                function ($attribute, $value, $fail)
-                {
-                    if (!in_array($value, ['Administrador', 'Colaborador', 'Cliente']))
-                    {
+                function ($attribute, $value, $fail) {
+                    if (!in_array($value, ['Administrador', 'Colaborador', 'Cliente'])) {
                         $fail('El rol ' . strtolower($value) . ' no es valido');
                     }
                 }
@@ -57,40 +48,50 @@ class UpdateUserRequest extends FormRequest
                 'required',
                 'digits:10',
                 'integer',
-                Rule::unique('users')->ignore($userId)
+                Rule::unique('users')->ignore($user->id)
             ],
             'status' => [
                 'required',
-                function($attribute, $value, $fail)
-                {
+                function ($attribute, $value, $fail) use ($user) {
 
-                    if (!in_array($value, ['Activo', 'No activo']))
-                    {
+                    if ($user->id === Auth::id() && $value != $user->status) {
+                        $fail('No puedes cambiar el estatus de tu propio usuario');
+                        return;
+                    }
+
+                    if (!in_array($value, ['Activo', 'No activo'])) {
                         $fail('El estatus no es valido');
+                        return;
                     }
 
 
-                    $user = $this->route('user');
-                    $userHaveActiveService = $user->suscriptions()
-                        ->where('status', 'Activo')
-                        ->orWhere('status', 'Suspendido')
-                        ->exists();
+                    if ($user->role === 'Cliente') {
 
+                        $userHaveActiveService = $user->suscriptions()
+                            ->where('status', 'Activo')
+                            ->orWhere('status', 'Suspendido')
+                            ->exists();
 
-                    if ($value === 'No activo' && $userHaveActiveService && $user->suscriptions()->count() > 0)
-                    {
-                        $fail(
-                            'Este usuario tiene una suscripción no terminada.
-                            No puedes cambiar su estatus hasta que la suscripción haya finalizado'
-                        );
+                        if ($value === 'No activo' && $userHaveActiveService && $user->suscriptions()->count() > 0) {
+                            $fail('Este usuario tiene una suscripción no terminada.
+                                No puedes cambiar su estatus hasta que la suscripción haya finalizado');
+                        }
+
+                        $userHaveAPendingOrder = $user->orders()->where(['status' => 'pendiente'])->exists();
+
+                        if ($value === 'No activo' && $userHaveAPendingOrder) {
+                            $fail('No puedes cambiar el estatus de un usuario con un pedido pendiente');
+                        }
                     }
                 }
             ]
+
         ];
     }
 
 
-    public function messages() {
+    public function messages()
+    {
         return [
             'name.required' => 'El nombre e sun campo obligatorio',
             'name.max' => 'No puede tener mas de 255 caracteres',

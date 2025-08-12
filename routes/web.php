@@ -3,6 +3,7 @@
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmailController;
+use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\ServiceController;
@@ -16,7 +17,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\SuscriptionController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Http\Controllers\SupplierController;
-
+use App\Models\Service;
 
 // Public routes
 Route::view('/', 'public.home')->name('home');
@@ -40,34 +41,38 @@ Route::post('/register', [RegisterController::class, 'create'])->name('register-
 
 
 
-// Admin routes
-Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
 
 
-    // Navigation routes
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+// Default routes
+Route::middleware('auth', 'active')->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
     Route::get('/profile', [ProfileController::class, 'profile'])->withoutMiddleware(EnsureUserIsAdmin::class)->name('profile');
     Route::post('/profile', [ProfileController::class, 'changePassword']);
+});
 
 
 
+
+
+
+// Admin routes
+Route::middleware('auth', 'admin', 'active')->group(function () {
+
+
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Users routes
     Route::get('/users', [UserController::class, 'index'])->name('users');
     Route::get('/users/list', [UserController::class, 'list']);
     Route::get('/users/{user}', [UserController::class, 'show']);
     Route::post('/users', [UserController::class, 'create']);
-    Route::patch('/users/{user}', [UserController::class, 'update']);
+    Route::put('/users/{user}', [UserController::class, 'update']);
     Route::delete('/users/{user}', [UserController::class, 'delete']);
-
-    // Clients routes (from users)
     Route::get('/users/client/{client}', [UserController::class, 'client']);
     Route::get('/users/clients/list', [UserController::class, 'clients']);
     Route::get('/users/clients/noService/list', [UserController::class, 'clientsWithoutServices']);
     Route::get('/users/clients/service/list', [UserController::class, 'clientsWithServices']);
-
-    // Collaborators routes (from users)
     Route::get('/users/collaborators/list', [UserController::class, 'collaborators']);
 
 
@@ -78,7 +83,7 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
     Route::get('/suppliers/list', [SupplierController::class, 'list']);
     Route::get('/suppliers/{supplier}', [SupplierController::class, 'show']);
     Route::post('/suppliers', [SupplierController::class, 'create']);
-    Route::patch('/suppliers/{supplier}', [SupplierController::class, 'update']);
+    Route::put('/suppliers/{supplier}', [SupplierController::class, 'update']);
     Route::delete('/suppliers/{supplier}', [SupplierController::class, 'delete']);
 
 
@@ -89,7 +94,7 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
     Route::get('/categories/list', [CategoryController::class, 'list']);
     Route::get('/categories/{category}', [CategoryController::class, 'show']);
     Route::post('/categories', [CategoryController::class, 'create']);
-    Route::patch('/categories/{category}', [CategoryController::class, 'update']);
+    Route::put('/categories/{category}', [CategoryController::class, 'update']);
     Route::delete('/categories/{category}', [CategoryController::class, 'delete']);
 
 
@@ -100,7 +105,7 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
     Route::get('/products/list', [ProductController::class, 'list']);
     Route::get('/products/{product}', [ProductController::class, 'show']);
     Route::post('/products', [ProductController::class, 'create']);
-    Route::patch('/products/{product}', [ProductController::class, 'update']);
+    Route::put('/products/{product}', [ProductController::class, 'update']);
     Route::delete('/products/{product}', [ProductController::class, 'delete']);
 
 
@@ -112,7 +117,7 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
     Route::get('/plans/{plan}', [PlanController::class, 'show']);
     Route::post('/plans', [PlanController::class, 'create']);
     Route::delete('/plans/{plan}', [PlanController::class, 'delete']);
-    Route::patch('/plans/{plan}', [PlanController::class, 'update']);
+    Route::put('/plans/{plan}', [PlanController::class, 'update']);
 
 
 
@@ -124,7 +129,7 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
     Route::get('/suscriptions/list', [SuscriptionController::class, 'list']);
     Route::post('/suscriptions', [SuscriptionController::class, 'create']);
     Route::delete('/suscriptions/{suscription}', [SuscriptionController::class, 'delete']);
-    Route::patch('/suscriptions/{suscription}', [SuscriptionController::class, 'update']);
+    Route::put('/suscriptions/{suscription}', [SuscriptionController::class, 'update']);
 
 
 
@@ -134,7 +139,6 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
     Route::get('/services/list', [ServiceController::class, 'list']);
     Route::get('/services/{service}', [ServiceController::class, 'show']);
     Route::post('/services', [ServiceController::class, 'store']);
-    Route::patch('/services/{service}', [ServiceController::class, 'update']);
     Route::delete('/services/{service}', [ServiceController::class, 'delete']);
 
 
@@ -148,9 +152,7 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
     Route::get('/orders/{order}', [OrderController::class, 'order'])->name('order');
     Route::patch('/orders/{order}', [OrderController::class, 'changeStatus']);
     Route::put('/orders/{order}', [OrderController::class, 'update']);
-
     Route::get('/orders/edit/{order}', [OrderController::class, 'edit'])->name('edit.order');
-    // Route::get('/orders/{order}', [OrderController::class, 'show']);
 
 
 
@@ -161,8 +163,7 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
     Route::post('/sales', [SaleController::class, 'store']);
     Route::delete('/sales/{sale}', [SaleController::class, 'delete']);
     Route::get('/sales/{sale}', [SaleController::class, 'show']);
-    Route::patch('/sales/{sale}', [SaleController::class, 'update']);
-    
+    Route::put('/sales/{sale}', [SaleController::class, 'update']);
     Route::get('/sales/sale/{sale}', [SaleController::class, 'sale'])->name('sale');
     Route::get('/sales/by-order/{order}', [SaleController::class, 'getSaleByOrder'])->name('sale.by.order');
     Route::get('/sales/invoice/{sale}', [SaleController::class, 'getInvoiceData']);
@@ -170,32 +171,28 @@ Route::middleware('auth', 'IsAdmin', 'isActive')->group(function () {
 
 
 
+    // Inventory routes
+    Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
+    
+
+
+
     // Mail routes
     Route::get('email/users', [EmailController::class, 'usersEmail'])->name('users.email');
     Route::get('email/suppliers', [EmailController::class, 'suppliersEmail'])->name('suppliers.email');
-
 });
 
 
 
 
-
-
-
-
-
-/**
- * EJEMPLOS DE MANEJO DE RUTAS E INFORMACION
- */
-
-
-/*
-Route::get('/set-session', function () {
-    session(['my_test_key' => 'Hello from session!']);
-    return 'Data saved to session. Now refresh the page or visit another route.';
+Route::middleware('auth', 'admin_or_collaborator', 'active')->group(function () {
+    Route::get('/services/{service}/info', [ServiceController::class, 'serviceInfo'])->name('info.service');
+    Route::put('/services/{service}', [ServiceController::class, 'update']);
+    Route::patch('services/{service}', [ServiceController::class, 'modifyStatus'])->name('modify.status.service');
 });
 
-Route::get('/get-session', function () {
-    return session('my_test_key', 'No data found in session.');
+
+
+Route::middleware('auth', 'collaborator', 'active')->group(function () {
+    Route::get('/collaborator/services/{collaborator}', [UserController::class, 'getAssignedServices'])->name('my.assigned.services');
 });
-*/

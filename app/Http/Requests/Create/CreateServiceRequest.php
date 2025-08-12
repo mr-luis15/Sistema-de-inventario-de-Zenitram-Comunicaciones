@@ -45,8 +45,9 @@ class CreateServiceRequest extends FormRequest
 
             }],
             'address' => 'required|string',
-            'scheduled_at' => 'required|date',
-            'observations' => 'nullable|string'
+            'scheduled_date' => 'required|date',
+            'scheduled_time' => 'required|date_format:H:i',
+            'client_observations' => 'nullable|string'
         ];
     }
 
@@ -58,8 +59,8 @@ class CreateServiceRequest extends FormRequest
             'client_id.exists' => 'El cliente seleccionado no existe.',
             'collaborator_id.required' => 'El collaborador es obligatorio.',
             'address.required' => 'La dirección ess obligatoria',
-            'scheduled_at.required' => 'La fecha es obligatoria',
-            'scheduled_at.date' => 'La fecha debe estar en el formato correcto',
+            'scheduled_date.required' => 'La fecha es obligatoria',
+            'scheduled_date.date' => 'La fecha debe estar en el formato correcto',
         ];
     }
 }

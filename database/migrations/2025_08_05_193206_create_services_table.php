@@ -17,10 +17,11 @@ return new class extends Migration
             $table->foreignId('client_id')->constrained('users')->onDelete('restrict')->onUpdate('cascade');
             $table->foreignId('collaborator_id')->constrained('users')->onDelete('restrict')->onUpdate('cascade');
             $table->string('address');
-            $table->date('completed_at')->nullable();
-            $table->date('scheduled_at');
-            $table->enum('status', ['completado', 'pendiente', 'cancelado'])->default('pendiente');
-            $table->text('observations')->nullable();
+            $table->datetime('completed_at')->nullable();
+            $table->datetime('scheduled_at');
+            $table->enum('status', ['completado', 'pendiente', 'cancelado', 'reprogramado'])->default('pendiente');
+            $table->text('client_observations')->nullable();
+            $table->text('collaborator_observations')->nullable();
         });
     }
 

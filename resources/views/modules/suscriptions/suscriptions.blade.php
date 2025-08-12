@@ -19,13 +19,75 @@
         </div>
         <div class="row">
             <div class="col-lg-12">
+
+
+                <form method="GET" action="{{ route('subscriptions') }}" class="mb-3">
+                    <div class="row g-2 align-items-center">
+                        <div class="col-auto">
+                            <input type="text" style="width: 300px" name="search" class="form-control"
+                                   placeholder="Buscar por numero de suscripción"
+                                   value="{{ request('search') }}">
+                        </div>
+
+                        <div class="col-auto">
+                            <select name="client" class="form-select">
+                                <option value="">Todos los clientes</option>
+
+                                @foreach($clients as $client)
+
+                                    <option value="{{ $client->id }}" {{ request('client') == $client->id ? 'selected' : '' }}>
+                                        {{ $client->name }}
+                                    </option>
+
+                                @endforeach
+
+                            </select>
+                        </div>
+
+                        <div class="col-auto">
+                            <select name="plan" class="form-select">
+                                <option value="">Todos los planes</option>
+
+                                @foreach($plans as $plan)
+
+                                    <option value="{{ $plan->id }}" {{ request('plan') == $plan->id ? 'selected' : '' }}>
+                                        {{ $plan->name }}
+                                    </option>
+
+                                @endforeach
+
+                            </select>
+                        </div>
+
+                        <div class="col-auto">
+                            <select name="status" class="form-select">
+                                <option value="">Todos los estatus</option>
+                                <option value="Activo" {{ request('status') == 'Activo' ? 'selected' : '' }}>Activo</option>
+                                <option value="Suspendido" {{ request('status') == 'Suspendido' ? 'selected' : '' }}>Suspendido</option>
+                                <option value="Terminado" {{ request('status') == 'Terminado' ? 'selected' : '' }}>Terminado</option>
+                            </select>
+                        </div>
+
+                        <div class="col-auto">
+                            <button type="submit" class="update-btn">
+                                <i class="fas fa-search"></i> Filtrar
+                            </button>
+                            <button type="button" id="clear-search" class="update-btn-gray">
+                                <i class="fas fa-undo"></i> Limpiar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+
+
                 <div class="data-table">
                     <div class="data-table-header d-flex justify-content-between align-items-center">
                         <h3 class="mb-0">Suscripciones registradas</h3>
                         <div>
 
-                            <button type="button" class="btn btn-sm btn-primary" onclick="showCreateSuscriptionModal()">
-                                <i class="fas fa-user-plus"></i> Agregar nuevo suscripcion
+                            <button type="button" class="update-btn" onclick="showCreateSuscriptionModal()">
+                                Agregar nueva suscripción
                             </button>
 
                         </div>
@@ -54,8 +116,8 @@
                                     <td>{{ $suscription->plan->name }}</td>
                                     <td>{{ $suscription->client->name }}</td>
                                     <x-status>{{ $suscription->status }}</x-status>
-                                    <td>{{ $suscription->start_date }}</td>
-                                    <td>{{ $suscription->end_date ?? 'No terminado' }}</td>
+                                    <td>{{ $suscription->start_date->format('d/m/Y') }}</td>
+                                    <td>{{ optional($suscription->end_date)->format('d/m/Y') ?? 'No terminado' }}</td>
                                     <td>
                                         <div class="button-group">
 
@@ -96,6 +158,13 @@
         </div>
     </div>
 
+    <script>
+        const clearSearchBtn = document.getElementById('clear-search');
+
+        clearSearchBtn.addEventListener('click', function () {
+            window.location.href = "{{ route('subscriptions') }}";
+        });
+    </script>
 
     @include('layouts._partials.error-div')
 

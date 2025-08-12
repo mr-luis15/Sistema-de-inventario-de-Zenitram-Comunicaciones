@@ -24,13 +24,68 @@
         </div>
         <div class="row">
             <div class="col-lg-12">
+
+
+
+                <form method="GET" action="{{ route('products') }}" class="mb-3">
+                    <div class="row g-2 align-items-center">
+                        <div class="col-auto">
+                            <input type="text" style="width: 300px" name="search" class="form-control"
+                                   placeholder="Buscar por nombre o precio o stock"
+                                   value="{{ request('search') }}">
+                        </div>
+
+                        <div class="col-auto">
+                            <select name="category" class="form-select">
+                                <option value="">Filtrar por categoria</option>
+
+                                @foreach($categories as $category)
+
+                                    <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
+                                        {{ $category->name }}
+                                    </option>
+
+                                @endforeach
+
+                            </select>
+                        </div>
+
+                        <div class="col-auto">
+                            <select name="supplier" class="form-select">
+                                <option value="">Filtrar por proveedor</option>
+
+                                @foreach($suppliers as $supplier)
+
+                                    <option value="{{ $supplier->id }}" {{ request('supplier') == $supplier->id ? 'selected' : '' }}>
+                                        {{ $supplier->name }}
+                                    </option>
+
+                                @endforeach
+
+                            </select>
+                        </div>
+
+                        <div class="col-auto">
+                            <button type="submit" class="update-btn">
+                                <i class="fas fa-search"></i> Filtrar
+                            </button>
+                            <button type="button" id="clear-search" class="update-btn-gray">
+                                <i class="fas fa-undo"></i> Limpiar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+
+
+
                 <div class="data-table">
                     <div class="data-table-header d-flex justify-content-between align-items-center">
                         <h3 class="mb-0">Productos registrados</h3>
                         <div>
 
-                            <button type="button" class="btn btn-sm btn-primary" onclick="showCreateProductModal()">
-                                <i class="fas fa-user-plus"></i> Agregar nuevo producto
+                            <button type="button" class="update-btn" onclick="showCreateProductModal()">
+                                Agregar nuevo producto
                             </button>
 
                         </div>
@@ -41,7 +96,6 @@
                             <thead>
                                 <tr>
                                     <th>Nombre</th>
-                                    {{-- <th>Descripcion</th> --}}
                                     <th>Precio unitario</th>
                                     <th>Stock</th>
                                     <th>Categoria</th>
@@ -55,7 +109,6 @@
 
                                     <tr id="row-productTable-{{ $product->id }}">
                                         <td>{{ $product->name }}</td>
-                                        {{-- <td>{{ $product->description }}</td> --}}
                                         <td>${{ $product->price }}</td>
                                         <td>{{ $product->stock }}</td>
                                         <td>{{ $product->category->name ?? 'No Asignado' }}</td>
@@ -95,11 +148,16 @@
         </div>
     </div>
 
+    <script>
+        const clearSearchBtn = document.getElementById('clear-search');
+
+        clearSearchBtn.addEventListener('click', function () {
+            window.location.href = "{{ route('products') }}";
+        });
+    </script>
+
 
     @include('layouts._partials.error-div')
-
-
-    @include('layouts.modals.show-user-modal')
 
 
     @include('layouts.modals.form-product-modal')

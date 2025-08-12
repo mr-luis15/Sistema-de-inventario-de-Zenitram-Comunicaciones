@@ -6,6 +6,7 @@ use App\Models\Sale;
 use App\Models\Order;
 use App\Services\SaleService;
 use Illuminate\Http\Request;
+use App\Models\User;
 
 class SaleController extends Controller
 {
@@ -16,12 +17,29 @@ class SaleController extends Controller
      */
 
     // Metodo para retornar la tabla de ventas
-    public function index()
+    public function index(Request $request)
     {
-        $total_profits_generated = SaleService::getTotalProfits();
-        $sales = Sale::orderBy('id', 'desc')->paginate(5);
+        $sales = Sale::query();
 
-        return view('modules.sales.sales', compact('sales', 'total_profits_generated'));
+        if ($request->filled('search')) {
+            $sales->where(function ($query) use ($request) {
+                $query->where('sale_number', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        if ($request->filled('client')) {
+            $sales->where('client_id', $request->client);
+        }
+
+        if ($request->filled('status')) {
+            $sales->where('status', $request->status);
+        }
+
+        $clients = User::select('id', 'name')->where(['role' => 'Cliente'])->get();
+        $sales = $sales->orderBy('id', 'desc')->paginate(5)->appends($request->query());
+        $total_profits_generated = SaleService::getTotalProfits();
+
+        return view('modules.sales.sales', compact('sales', 'clients', 'total_profits_generated'));
     }
 
 

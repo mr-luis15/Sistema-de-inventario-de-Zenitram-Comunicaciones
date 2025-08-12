@@ -19,7 +19,8 @@ class EnsureUserIsActive
         $user = Auth::user();
 
         if ($user->status != 'Activo') {
-            return redirect()->route('login');
+            // return redirect()->route('login');
+            abort(403, 'Usuario no activo');
         }
 
         return $next($request);

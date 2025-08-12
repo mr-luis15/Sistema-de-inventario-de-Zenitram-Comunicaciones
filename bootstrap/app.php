@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Middleware\CheckRoleAdminOrCollaborator;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\EnsureUserIsAdmin;
+use App\Http\Middleware\EnsureUserIsCollaborator;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,12 +15,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        
+
         $middleware->redirectGuestsTo('/login');
-        
+
         $middleware->alias([
-            'IsAdmin' => EnsureUserIsAdmin::class,
-            'isActive' => EnsureUserIsActive::class
+            'admin' => EnsureUserIsAdmin::class,
+            'active' => EnsureUserIsActive::class,
+            'collaborator' => EnsureUserIsCollaborator::class,
+            'admin_or_collaborator' => CheckRoleAdminOrCollaborator::class
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

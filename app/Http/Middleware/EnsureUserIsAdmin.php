@@ -20,7 +20,8 @@ class EnsureUserIsAdmin
         $user = Auth::user();
 
         if ($user->role != 'Administrador') {
-            return redirect()->route('login');
+            // return redirect()->route('login');
+            abort(403, 'Usuario no autorizado');
         }
         return $next($request);
     }

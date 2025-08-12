@@ -23,20 +23,75 @@
         <div class="row">
             <div class="col-lg-12">
 
-                <div class="data-table">
-                    <div class="data-table-header d-flex justify-content-between align-items-center">
-                        <h3 class="mb-0">Pedidos registradas</h3>
+                {{-- Formulario para filtrar tados --}}
 
-                        <div>
+                <form method="GET" action="{{ route('orders') }}" class="mb-3">
+                    <div class="row g-2 align-items-center">
 
-                            <a type="button" class="update-btn" href="{{ route('orders.create') }}">
-                                Nuevo pedido
-                            </a>
+                        <div class="col-auto">
+                            <input style="width: 300px" type="text" name="search" class="form-control"
+                                placeholder="Buscar por número de pedido" value="{{ request('search') }}">
+                        </div>
 
+
+                        <div class="col-auto">
+                            <select name="client" class="form-select">
+                                <option value="">Todos los clientes</option>
+
+                                @foreach ($clients as $client)
+
+                                    <option value="{{ $client->id }}"
+                                        {{ request('client') == $client->id ? 'selected' : '' }}>
+                                        {{ $client->name }}
+                                    </option>
+
+                                @endforeach
+
+                            </select>
+                        </div>
+
+                        <div class="col-auto">
+                            <select name="status" class="form-select">
+                                <option value="">Todos los estatus</option>
+
+                                <option value="aprobado" {{ request('status') == 'aprobado' ? 'selected' : '' }}>
+                                    aprobado
+                                </option>
+
+                                <option value="pendiente" {{ request('status') == 'pendiente' ? 'selected' : '' }}>
+                                    pendiente
+                                </option>
+
+                                <option value="cancelado" {{ request('status') == 'cancelado' ? 'selected' : '' }}>
+                                    cancelado
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="col-auto">
+                            <button type="submit" class="update-btn">
+                                <i class="fas fa-search"></i> Filtrar
+                            </button>
+                            <button type="button" id="clear-search" class="update-btn-gray">
+                                <i class="fas fa-undo"></i> Limpiar
+                            </button>
                         </div>
 
                     </div>
+                </form>
 
+                <div class="data-table">
+                    <div class="data-table-header d-flex justify-content-between align-items-center">
+                        <h3 class="mb-0">Pedidos registradas</h3>
+                        <div>
+
+                            <a type="button" class="update-btn" href="{{ route('orders.create') }}">
+                                Registrar nuevo pedido
+                            </a>
+
+                        </div>
+                    </div>
 
                     <div class="table-responsive mt-3">
                         <table class="table table-hover" id="ordersTable">
@@ -52,7 +107,6 @@
                                 </tr>
                             </thead>
                             <tbody>
-
                                 @forelse ($orders as $order)
                                     @php
 
@@ -62,7 +116,7 @@
 
                                     @endphp
 
-                                    <tr id='row-order-{{ $order->id }}''>
+                                    <tr id='row-order-{{ $order->id }}'>
                                         <td>{{ $order->order_number }}</td>
                                         <td>{{ $order->client->name }}</td>
                                         <td>{{ $created_at }}</td>
@@ -96,7 +150,7 @@
 
                                     <tr>
                                         <td id="tag-element-none" class="text-center text-muted fst-italic" colspan="7">
-                                            <i class="fas fa-info-circle me-2"></i> No hay pedidos registradas aún.
+                                            <i class="fas fa-info-circle me-2"></i> No se han encontrado pedidos.
                                         </td>
                                     </tr>
                                 @endforelse

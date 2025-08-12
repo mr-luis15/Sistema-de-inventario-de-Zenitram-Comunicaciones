@@ -12,13 +12,14 @@ class Service extends Model
         'address',
         'completed_at',
         'status',
-        'observations',
+        'client_observations',
+        'collaborator_observations',
         'scheduled_at',
     ];
 
     protected $casts = [
-        'scheduled_at' => 'date',
-        'completed_at' => 'date'
+        'scheduled_at' => 'datetime',
+        'completed_at' => 'datetime'
     ];
 
 

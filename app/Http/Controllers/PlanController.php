@@ -7,13 +7,25 @@ use App\Http\Requests\Update\UpdatePlanRequest;
 use App\Models\Plan;
 use App\Services\PlanService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\View\View;
+use Illuminate\Http\Request;
 
 class PlanController extends Controller
 {
-    public function index() : View
+    public function index(Request $request)
     {
-        $plans = Plan::orderBy('id', 'desc')->withCount('suscriptions')->paginate(10);
+        $plans = Plan::query();
+
+        if ($request->filled('search')) {
+            $plans->where(function ($query) use ($request) {
+                $query->where('name', 'like', '%' . $request->search . '%')
+                    ->orWhere('description', 'like', '%' . $request->search . '%')
+                    ->orWhere('price', 'like', '%' . $request->search . '%')
+                    ->orWhere('speed', 'like', '%' . $request->search . '%')
+                    ->orWhere('folio', 'like', '%' . $request->search . '%');
+            });
+        }
+        $plans = $plans->orderBy('id', 'desc')->paginate(5)->appends($request->query());
+
         return view('modules.plans.plans', compact('plans'));
     }
 

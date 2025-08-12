@@ -42,9 +42,9 @@ class UpdateServiceRequest extends FormRequest
 
             }],
             'address' => 'required|string',
-            'scheduled_at' => 'required|date',
-            'status' => 'required',
-            'observations' => 'nullable|string',
+            'scheduled_date' => 'required|date',
+            'scheduled_time' => 'required|date_format:H:i',
+            'client_observations' => 'nullable|string',
         ];
     }
 
@@ -57,10 +57,9 @@ class UpdateServiceRequest extends FormRequest
             'collaborator_id.required' => 'El collaborador es obligatorio.',
             'collaborator_id.exists' => 'El collaborador seleccionado no existe.',
             'address.required' => 'La direción es obligatoria.',
-            'scheduled_at.required' => 'La fecha es obligatoria.',
-            'scheduled_at.date' => 'La fecha programada debe estar en formato de fecha',
-            'status.required' => 'El estado es obligatorio.',
-            'observations.string' => 'Las observaciones es deben ser un texto',
+            'scheduled_date.required' => 'La fecha es obligatoria.',
+            'scheduled_date.date' => 'La fecha programada debe estar en formato de fecha',
+            'client_observations.string' => 'Las observaciones es deben ser un texto',
         ];
     }
 }

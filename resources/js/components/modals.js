@@ -12,8 +12,10 @@ export function hideModal(id) {
 
 export function clearModal(modal)
 {
+    // console.log(modal);
     for (let key in modal)
     {
+        // console.log(key);
         if (modal[key] instanceof HTMLSelectElement)
         {
             modal[key].value = 'none';

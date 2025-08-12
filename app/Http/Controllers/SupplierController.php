@@ -6,12 +6,29 @@ use App\Http\Requests\Create\CreateSupplierRequest;
 use App\Http\Requests\Delete\DeleteSupplierRequest;
 use App\Http\Requests\Update\UpdateSupplierRequest;
 use App\Models\Supplier;
+use Illuminate\Http\Request;
 
 class SupplierController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $suppliers = Supplier::orderBy('id', 'desc')->paginate(10);
+        $supplier = Supplier::query();
+
+        if ($request->filled('search')) {
+            $supplier->where(function ($query) use ($request) {
+                $query->where('name', 'like', '%' . $request->search . '%')
+                    ->orWhere('email', 'like', '%' . $request->search . '%')
+                    ->orWhere('phone', 'like', '%' . $request->search . '%')
+                    ->orWhere('prefix', 'like', '%' . $request->search . '%')
+                    ->orWhere('country', 'like', '%' . $request->search . '%')
+                    ->orWhere('state', 'like', '%' . $request->search . '%')
+                    ->orWhere('city', 'like', '%' . $request->search . '%')
+                    ->orWhere('address', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        $suppliers = $supplier->orderBy('id', 'desc')->paginate(5)->appends($request->query());
+
         return view('modules.suppliers.suppliers', compact('suppliers'));
     }
 

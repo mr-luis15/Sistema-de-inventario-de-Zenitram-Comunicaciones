@@ -30,17 +30,12 @@
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="scheduled_at-modal">Fecha programada *</label>
-                        <input type="date" id="scheduled_at-modal" name="scheduled_at" required>
+                        <label for="scheduled_date-modal">Fecha programada *</label>
+                        <input type="date" id="scheduled_date-modal" name="scheduled_date" required>
                     </div>
                     <div class="form-group">
-                        <label for="status-modal">Estado *</label>
-                        <select id="status-modal" name="status" required>
-                            <option value="none">Escoger estatus</option>
-                            <option value="pendiente">Pendiente</option>
-                            <option value="completado">Completado</option>
-                            <option value="cancelado">Cancelado</option>
-                        </select>
+                        <label for="scheduled_time-modal">Hora programada *</label>
+                        <input type="time" id="scheduled_time-modal" name="scheduled_time" required>
                     </div>
                 </div>
                 <div class="form-row">
@@ -51,8 +46,8 @@
                 </div>
                 <input type="hidden" id="id-modal" value="none">
                 <div class="form-actions">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-                    <button type="button" id="btn-submit-modal" class="btn btn-primary">Guardar</button>
+                    <button type="button" id="close-modal-btn" class="update-btn-danger" data-dismiss="modal">Cancelar</button>
+                    <button type="button" id="btn-submit-modal" class="update-btn">Guardar</button>
                 </div>
             </form>
         </div>

@@ -15,18 +15,34 @@ use Illuminate\Support\Facades\Hash;
 class UserController extends Controller
 {
 
-    public function index(): View
+    public function index(Request $request)
     {
-        $users = User::orderBy('id', 'desc')->paginate(7);
+        $users = User::query();
+
+        if ($request->filled('search')) {
+            $users->where(function ($query) use ($request) {
+                $query->where('name', 'like', '%' . $request->search . '%')
+                    ->orWhere('email', 'like', '%' . $request->search . '%')
+                    ->orWhere('phone', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        if ($request->filled('status')) {
+            $users->where('status', $request->status);
+        }
+
+        if ($request->filled('role')) {
+            $users->where('role', $request->role);
+        }
+
+        $users = $users->orderBy('id', 'desc')->paginate(5)->appends($request->query());
+
         return view('modules.users.users', compact('users'));
     }
 
 
 
-
-
-
-    public function list() : JsonResponse
+    public function list(): JsonResponse
     {
         $users = User::all();
         return response()->json($users);
@@ -35,38 +51,12 @@ class UserController extends Controller
 
 
 
-    public function client(User $client): View
-    {
-        return view('modules.users.client', compact('client'));
-    }
-
-
-
-
-    public function serarch(Request $request) : JsonResponse
-    {
-        $search = $request->input('search');
-        $users = User::where('name', 'like', "%{$search}%")
-            ->orWhere('email', 'like', "%{$search}%")
-            ->orWhere('phone', 'like', "%{$search}%")
-            ->orWhere('status', 'like', "%{$search}%")
-            ->orWhere('role', 'like', "%{$search}%")
-            ->get();
-
-        return response()->json($users);
-    }
-
-
-
-
-
-
     // Este metodo será utilizado para intentar obtener los clientes que no tienen un servicio asignado
     public function clientsWithoutServices(): JsonResponse
     {
         $clients = User::where('role', 'cliente')->whereDoesntHave('suscriptions', function ($query) {
-                $query->whereIn('status', ['activo', 'suspendido']);
-            })
+            $query->whereIn('status', ['activo', 'suspendido']);
+        })
             ->get();
 
         return response()->json($clients);
@@ -82,6 +72,9 @@ class UserController extends Controller
         $clients = User::select('id', 'name')->where(['role' => 'cliente'])->get();
         return response()->json($clients);
     }
+
+
+
 
 
     public function collaborators(): JsonResponse
@@ -106,25 +99,23 @@ class UserController extends Controller
 
         $user = User::create($validate);
 
-        if ($user)
-        {
-            $message = 'El usuario ha sido registrado exitosamente';
-            $error = false;
+        if ($user) {
             $status = 201;
-        } else
-        {
-            $message = 'Hubo un error inesperado. No se ha creado el usuario';
-            $error = true;
+            $response = [
+                'message' => 'El usuario ha sido registrado exitosamente',
+                'error' => false,
+                'user' => $user
+            ];
+        } else {
             $status = 400;
-            $user = null;
+            $response = [
+                'message' => 'Hubo un error al crear el usuario',
+                'error' => false,
+                'user' => $user
+            ];
         }
 
-        return response()->json([
-            'message' => $message,
-            'error' => $error,
-            'user' => $user
-        ], $status);
-
+        return response()->json($response, $status);
     }
 
 
@@ -153,41 +144,30 @@ class UserController extends Controller
 
     public function update(UpdateUserRequest $request, User $user)
     {
-        /**
-         * Buscar la forma de devolver un json UNICAMENTE
-         * con los datos que fueron actualizados
-         */
-
         $validate = $request->validated();
         $validate['email'] = strtolower($validate['email']);
         $result = $user->update($validate);
 
         if ($result) {
-            return response()->json([
+            $status = 200;
+            $response = [
                 'error' => false,
                 'message' => 'Usuario actualizado con exito',
                 'user' => $user
-            ], 200);
+            ];
+
+        } else {
+            $status = 400;
+            $response = [
+                'error' => true,
+                'message' => 'Hubo un error inesperado y no se actualizó el usuario',
+            ];
         }
 
-        return response()->json([
-            'error' => true,
-            'message' => 'Hubo un error inesperado y no se actualizó el usuario',
-        ], 400);
+        return response()->json($response, $status);
     }
 
 
-
-
-
-    /**
-     * Usar este metodo unicamente despues de hacer ciertas validaciones
-     * que confirmen que no tiene datos relacionados en otras trablas
-     */
-    public function destroy(User $user)
-    {
-        //
-    }
 
 
 
@@ -201,22 +181,35 @@ class UserController extends Controller
 
     public function delete(DeleteUserRequest $request, User $user): JsonResponse
     {
-        $result = $user->delete();
+        if ($user->delete()) {
 
-        if ($result) {
-            $error = false;
-            $message = 'Usuario eliminado con exito';
             $status = 200;
+            $response = [
+                'error' => false,
+                'message' => 'Usuario eliminado correctamente',
+            ];
+
         } else {
-            $error = true;
-            $message = 'Error al eliminar el usuario';
             $status = 400;
+            $response = [
+                'error' => true,
+                'message' => 'Error al eliminar el usaurio',
+            ];
         }
 
-        return response()->json([
-            'error' => $error,
-            'message' => $message,
-            'status' => $status
-        ], $status);
+        return response()->json($response, $status);
+    }
+
+
+
+
+
+
+    // Collaborator
+
+    public function getAssignedServices(User $collaborator)
+    {
+        $assignedServices = $collaborator->servicesAsCollaborator()->orderBy('id', 'desc')->paginate(5);
+        return view('modules.services.collaborators.assigned-services', compact('assignedServices'));
     }
 }

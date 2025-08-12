@@ -35,11 +35,6 @@
 
                     <a href="{{ route('sales') }}" class="update-btn">Ver todas las ventas</a>
 
-                    {{--
-                    <a class="btn btn-sm btn-success">Exportar excel</a>
-                    <a class="btn btn-sm btn-danger">Exportar PDF</a>
-                    --}}
-
                 </div>
 
                 <div class="container-invoice">
@@ -55,29 +50,25 @@
 
                             <div class="status-form-container">
 
-                                {{--
-                                <div id="status-invoice" class="status-badge-invoice status-{{ $sale->status }}" data-status="{{ $order->status }}">
-                                    <span>{{ $order->status }}</span>
+                            {{--
+                                <div id="status-invoice" class="status-badge-invoice status-{{ $sale->status }}" data-status="{{ $sale->status }}">
+                                    <span>{{ $sale->status }}</span>
                                 </div>
-                                --}}
 
+                                <select id="status-modal" class="status-select" required>
 
-                                    {{-- 
-                                    <select id="status-modal" class="status-select" required>
+                                    <option value="">Cambiar estado</option>
+                                    <option value="padaga" {{ $sale->status === 'pagada' ? 'selected' : '' }}>Pagada</option>
+                                    <option value="cancelada" {{ $sale->status === 'cancelada' ? 'selected' : '' }}>Cancelada</option>
+                                </select>
+                            --}}
 
-                                        <option value="">Cambiar estado</option>
-                                        {{--
-                                        <option value="pendiente" {{ $order->status === 'pendiente' ? 'selected' : '' }}>Pendiente</option>
-                                        <option value="aprobado" {{ $order->status === 'aprobado' ? 'selected' : '' }}>Aprobado</option>
-                                        <option value="rechazado" {{ $order->status === 'rechazado' ? 'selected' : '' }}>Rechazado</option>
-                                    </select>
+                                <a type="button" id="btn-generate-invoice" class="update-btn-success"><i class="fas fa-file-invoice"></i> Generar comprobante</a>
 
-                                     --}}
-                                     <a type="button" id="btn-generate-invoice" class="update-btn-success"><i class="fas fa-file-invoice"></i> Generar comprobante</a>
-
-                                    <a href="/orders/{{ $sale->order_id }}" type="button" id="btn-submit-modal" class="update-btn">Ver pedido</a>
+                                <a href="/orders/{{ $sale->order_id }}" type="button" id="btn-submit-modal" class="update-btn">Ver pedido</a>
 
                             </div>
+
 
                         </div>
 

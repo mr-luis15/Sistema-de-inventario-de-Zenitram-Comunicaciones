@@ -8,18 +8,38 @@ use App\Http\Requests\Update\UpdateOrderRequest;
 use App\Http\Requests\Update\UpdateStatusRequest;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\User;
 use App\Services\OrderService;
 use App\Services\SaleService;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
-
     // Métodos para devolver las vistas
-    public function index()
+
+    public function index(Request $request)
     {
-        $orders = Order::orderBy('id', 'desc')->paginate(5);
-        return view('modules.orders.orders', compact('orders'));
+        $orders = Order::query();
+
+        if ($request->filled('search')) {
+            $orders->where(function ($query) use ($request) {
+                $query->where('order_number', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        if ($request->filled('client')) {
+            $orders->where('client_id', $request->client);
+        }
+
+        if ($request->filled('status')) {
+            $orders->where('status', $request->status);
+        }
+
+        $clients = User::select('id', 'name')->where(['role' => 'Cliente'])->get();
+
+        $orders = $orders->orderBy('id', 'desc')->paginate(5)->appends($request->query());
+
+        return view('modules.orders.orders', compact('orders', 'clients'));
     }
 
 
@@ -38,7 +58,6 @@ class OrderController extends Controller
     public function edit(Order $order)
     {
         $order->load('details.product');
-        // dd($order);
         return view('modules.orders.edit', compact('order'));
     }
 
@@ -56,9 +75,6 @@ class OrderController extends Controller
     public function update(UpdateOrderRequest $request, Order $order)
     {
         $validated = $request->validated();
-
-        //return response()->json($order->details);
-
         $order = OrderService::updateOrder($order, $validated);
 
         if ($order) {
@@ -67,7 +83,7 @@ class OrderController extends Controller
                 'error' => false,
                 'order' => $order
             ];
-            
+
         } else {
             $response = [
                 'message' => 'HUbo un error',
@@ -113,21 +129,21 @@ class OrderController extends Controller
         // esta en visperas de ser aprobado y que cuenta con el
         // estatus de pendiente
 
-        
-        // 1. Primero comprobamos si los productos 
+
+        // 1. Primero comprobamos si los productos
         // tienen el stock suficiente para descontarse
         $errors = [];
 
         foreach ($order->details as $detail) {
             $product = Product::find($detail->product_id);
 
-            if ($product->stock < $detail->quantity) 
+            if ($product->stock < $detail->quantity)
             {
                 $errors[$product->name] = ['El producto ' . $product->name . ' no cuenta con el stock suficiente'];
             };
         }
 
-        if (count($errors) > 0) 
+        if (count($errors) > 0)
         {
             $response = [
                 'message' => 'No hay suficiente stock en los productos',
@@ -142,7 +158,7 @@ class OrderController extends Controller
         // 2. Intentaremos crear la venta
         $sale = SaleService::storeSaleFromOrder($order);
 
-        if (!$sale) 
+        if (!$sale)
         {
             $response = [
                 'message' => 'No se ha podido generar la venta exitosamente',
@@ -195,10 +211,21 @@ class OrderController extends Controller
         $validated = $request->validated();
         $order = OrderService::createOrder($validated);
 
-        return response()->json([
-            'error' => false,
-            'message' => 'Orden registrada correctamente',
-            'order' => $order
-        ], 201);
+        if ($order) {
+            $status = 201;
+            $response = [
+                'message' => 'Pedido registrado correctamente',
+                'error' => false,
+                'order' => $order
+            ];
+        } else {
+            $status = 400;
+            $response = [
+                'message' => 'Error al registrar pedido',
+                'error' => true,
+            ];
+        }
+
+        return response()->json($response , $status);
     }
 }

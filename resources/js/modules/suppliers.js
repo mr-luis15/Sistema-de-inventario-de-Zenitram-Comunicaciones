@@ -16,6 +16,20 @@ const idModal = 'form-supplier-modal';
 const idTable = 'supplierTable';
 
 
+const closeModalBtn = document.getElementById('btn-close-modal');
+
+if (closeModalBtn)
+{
+    closeModalBtn.addEventListener('click', function () {
+       hideModal('form-supplier-modal');
+    });
+}
+
+
+
+
+
+
 document.addEventListener('DOMContentLoaded', () => {
     phoneListener();
 });
@@ -96,7 +110,7 @@ export function showCreateSupplierModal() {
     insertDataInOptions(supplierFieldsModal.prefix, phonePrefixes, 'prefijo');
 
     document.getElementById('title-modal').innerText = "Agregar nuevo provedor";
-    document.getElementById('btn-submit-modal').innerText = "Agregar";
+    document.getElementById('btn-submit-modal').innerText = "Registrar proveedor";
     button.onclick = addSupplier;
 
     showModal(idModal);
@@ -132,7 +146,7 @@ async function addSupplier() {
 
     console.log(response);
 
-    addRow(response.supplier, idTable, columns, specialOptions);
+    addRow(response.supplier, idTable, columns, specialOptions, 'suppliers');
     hideModal(idModal);
 }
 

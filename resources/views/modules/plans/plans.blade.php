@@ -24,13 +24,35 @@
         </div>
         <div class="row">
             <div class="col-lg-12">
+
+
+                <form method="GET" action="{{ route('plans') }}" class="mb-3">
+                    <div class="row g-2 align-items-center">
+                        <div class="col-auto">
+                            <input type="text" style="width: 400px" name="search" class="form-control"
+                                   placeholder="Buscar por nombre, folio, velocidad o precio"
+                                   value="{{ request('search') }}">
+                        </div>
+
+                        <div class="col-auto">
+                            <button type="submit" class="update-btn">
+                                <i class="fas fa-search"></i> Filtrar
+                            </button>
+                            <button type="button" id="clear-search" class="update-btn-gray">
+                                <i class="fas fa-undo"></i> Limpiar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+
                 <div class="data-table">
                     <div class="data-table-header d-flex justify-content-between align-items-center">
                         <h3 class="mb-0">Planes registrados</h3>
                         <div>
 
-                            <button type="button" class="btn btn-sm btn-primary" onclick="showCreatePlanModal()">
-                                <i class="fas fa-user-plus"></i> Agregar nuevo plan
+                            <button type="button" class="update-btn" onclick="showCreatePlanModal()">
+                                Agregar nuevo plan
                             </button>
 
                         </div>
@@ -106,6 +128,13 @@
         </div>
     </div>
 
+    <script>
+        const clearSearchBtn = document.getElementById('clear-search');
+
+        clearSearchBtn.addEventListener('click', function () {
+            window.location.href = "{{ route('plans') }}";
+        });
+    </script>
 
     @include('layouts._partials.error-div')
 

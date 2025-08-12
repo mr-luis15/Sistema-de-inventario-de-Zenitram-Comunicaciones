@@ -13,6 +13,16 @@ const columns = ['name', 'price', 'stock', 'category', 'supplier'];
 const specialOptions = { price: 'price' };
 
 
+const closeModalBtn = document.getElementById('btn-close-modal');
+
+if (closeModalBtn)
+{
+    closeModalBtn.addEventListener('click', function () {
+        hideModal('form-product-modal');
+    });
+}
+
+
 document.addEventListener('DOMContentLoaded', async function () {
     statusListener();
     tagElement();
@@ -124,7 +134,7 @@ async function addProduct() {
 
     customAlert({ title: 'Producto creado', text: response.message, icon: 'success' });
 
-    addRow(response.product, idTable, columns, specialOptions);
+    addRow(response.product, idTable, columns, specialOptions, 'products');
     hideModal('form-product-modal');
 }
 

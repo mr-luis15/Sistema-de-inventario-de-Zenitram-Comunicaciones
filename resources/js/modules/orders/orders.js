@@ -11,6 +11,11 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
+const clearSearchBtn = document.getElementById('clear-search');
+
+clearSearchBtn.addEventListener('click', function () {
+    window.location.href = '/orders';
+}); 
 
 
 const ordersTable = document.getElementById('ordersTable');

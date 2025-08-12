@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\InventoryMovements;
 use App\Models\Sale;
 use App\Models\SaleDetails;
 use App\Models\Product;
@@ -10,16 +11,10 @@ use Illuminate\Support\Facades\DB;
 class SaleService
 {
 
-    public static function getTotalProfits() 
+    public static function getTotalProfits()
     {
-        $allSales = Sale::all();
-        $total_profits_generated = 0;
-
-        foreach ($allSales as $sale) {
-            $total_profits_generated += $sale->total;
-        }
-
-        return $total_profits_generated;
+        $profits = Sale::select('total')->where(['status' => 'pagada'])->get();
+        return $profits->sum('total');
     }
 
 
@@ -58,8 +53,20 @@ class SaleService
                     'subtotal' => $details->subtotal
                 ]);
 
+
+                // Aqui hacemos la logica para registrar
+                // el movimiento del inventario
+                InventoryMovements::create([
+                   'sale_id' => $sale->id,
+                   'product_id' => $details->product_id,
+                   'quantity' => $details->quantity,
+                   'type' => 'salida',
+                   'notes' => 'Salida de producto por venta generada: #' . $sale->sale_number
+                ]);
+
+
                 $product = Product::find($details->product_id);
-                $product->stock = $product->stock - $details->quantity;
+                $product->decrement('stock', $details->quantity);
                 $product->save();
             }
 

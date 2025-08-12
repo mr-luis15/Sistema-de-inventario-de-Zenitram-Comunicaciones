@@ -18,6 +18,11 @@ const specialOptions = {status: 'status'};
 const titleModal = document.getElementById('title-modal');
 
 
+const closeModalBtn = document.getElementById('btn-close-modal');
+
+closeModalBtn.addEventListener('click', function () {
+   hideModal('form-suscription-modal');
+});
 
 
 document.addEventListener('DOMContentLoaded', async function()

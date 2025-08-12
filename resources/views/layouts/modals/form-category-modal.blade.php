@@ -1,4 +1,4 @@
-<div id="formCategoryModal" class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog"
+<div id="form-category-modal" class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog"
     aria-labelledby="myLargeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -29,8 +29,8 @@
                 <input type="hidden" id="id-modal" value="none">
 
                 <div class="form-actions">
-                    <button type="reset" class="btn btn-sm btn-secondary">Limpiar Formulario</button>
-                    <button type="button" id="btn-submit-modal" class="btn btn-sm btn-primary">Agregar
+                    <button type="button" id="btn-close-modal" class="update-btn-danger">Cancelar</button>
+                    <button type="button" id="btn-submit-modal" class="update-btn">Registrar
                         Categoria</button>
                 </div>
             </form>

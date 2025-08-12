@@ -18,6 +18,7 @@ return new class extends Migration
             $table->foreignId('client_id')->constrained('users')->onDelete('restrict')->onUpdate('cascade');
             $table->foreignId('order_id')->constrained('orders')->onDelete('restrict')->onUpdate('cascade');
             $table->decimal('total', 15, 2);
+            $table->enum('status', ['pagada', 'cancelada'])->default('pagada');
             $table->string('payment_method')->nullable();
             $table->boolean('invoice_generated')->default(false);
             $table->softDeletes();

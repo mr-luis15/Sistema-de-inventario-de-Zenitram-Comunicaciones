@@ -23,6 +23,56 @@
         <div class="row">
             <div class="col-lg-12">
 
+                {{-- Formulario para filtrar tados --}}
+
+                <form method="GET" action="{{ route('sales') }}" class="mb-3">
+                    <div class="row g-2 align-items-center">
+
+                        <div class="col-auto">
+                            <input style="width: 300px" type="text" name="search" class="form-control"
+                                placeholder="Buscar por número de venta" value="{{ request('search') }}">
+                        </div>
+
+
+                        <div class="col-auto">
+                            <select name="client" class="form-select">
+                                <option value="">Todos los clientes</option>
+
+                                @foreach ($clients as $client)
+
+                                    <option value="{{ $client->id }}"
+                                        {{ request('client') == $client->id ? 'selected' : '' }}>
+                                        {{ $client->name }}
+                                    </option>
+
+                                @endforeach
+
+                            </select>
+                        </div>
+
+                        <div class="col-auto">
+                            <select name="status" class="form-select">
+                                <option value="">Todos los estatus</option>
+
+                                <option value="pagada" {{ request('status') == 'pagada' ? 'selected' : '' }}>
+                                    pagada
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="col-auto">
+                            <button type="submit" class="update-btn">
+                                <i class="fas fa-search"></i> Filtrar
+                            </button>
+                            <button type="button" id="clear-search" class="update-btn-gray">
+                                <i class="fas fa-undo"></i> Limpiar
+                            </button>
+                        </div>
+
+                    </div>
+                </form>
+
                 <div class="data-table">
                     <div class="data-table-header d-flex justify-content-between align-items-center">
                         <h3 class="mb-0">Ventas registradas</h3>
@@ -50,6 +100,7 @@
                                     <th>Fecha de venta</th>
                                     <th>Método de pago</th>
                                     <th>Total</th>
+                                    <th>Estatus</th>
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
@@ -59,9 +110,10 @@
                                     <tr>
                                         <td>{{ $sale->sale_number }}</td>
                                         <td>{{ $sale->client->name }}</td>
-                                        <td>{{ $sale->created_at->format('d - M - Y') }}</td>
+                                        <td>{{ $sale->created_at->format('d/m/Y') }}</td>
                                         <td>{{ $sale->payment_method ?? 'Efectivo' }}</td>
                                         <td>${{ number_format($sale->total, 2) }}</td>
+                                        <x-status>{{ $sale->status }}</x-status>
                                         <td>
                                             <div class="button-group">
 
@@ -90,7 +142,6 @@
                                             <i class="fas fa-info-circle me-2"></i> No hay pedidos registradas aún.
                                         </td>
                                     </tr>
-
                                 @endforelse
 
                             </tbody>
@@ -106,10 +157,10 @@
 
 
 
-    {{--@include('modules.sales.sales')--}}
+    {{-- @include('modules.sales.sales') --}}
 
     @section('script')
-        @vite('resources/js/modules/sales.js')
+        @vite('resources/js/modules/sales/sales.js')
     @endsection
 
 
@@ -118,7 +169,7 @@
 
 
 
-{{-- 
+{{--
 @extends('layouts.main')
 
 

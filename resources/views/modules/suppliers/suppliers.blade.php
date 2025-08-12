@@ -24,18 +24,45 @@
         </div>
         <div class="row">
             <div class="col-lg-12">
+
+
+
+                <!-- Formulario de búsqueda y filtros -->
+                <form method="GET" action="{{ route('suppliers') }}" class="mb-3">
+                    <div class="row g-2 align-items-center">
+                        <div class="col-auto">
+                            <input type="text" style="width: 350px" name="search" class="form-control"
+                                   placeholder="Buscar por cualquier dato del proveedor"
+                                   value="{{ request('search') }}">
+                        </div>
+
+                        <div class="col-auto">
+                            <button type="submit" class="update-btn">
+                                <i class="fas fa-search"></i> Filtrar
+                            </button>
+                            <button type="button" id="clear-search" class="update-btn-gray">
+                                <i class="fas fa-undo"></i> Limpiar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+
+
                 <div class="data-table">
                     <div class="data-table-header d-flex justify-content-between align-items-center">
                         <h3 class="mb-0">Provedores registrados</h3>
                         <div>
 
-                            <button type="button" class="btn btn-sm btn-primary" onclick="showCreateSupplierModal()">
-                                <i class="fas fa-user-plus"></i> Agregar nuevo provedor
+                            <button type="button" class="update-btn" onclick="showCreateSupplierModal()">
+                                Agregar nuevo provedor
                             </button>
 
-                            <a href="{{ route('suppliers.email') }}" class="btn btn-sm btn-success">
+                            {{--
+                            <a href="{{ route('suppliers.email') }}" class="update-btn-success">
                                 <i class="fas fa-envelope"></i> Enviar correo
                             </a>
+                            --}}
 
                         </div>
                     </div>
@@ -101,12 +128,15 @@
 
     @include('layouts._partials.error-div')
 
-
-    @include('layouts.modals.show-user-modal')
-
-
     @include('layouts.modals.form-supplier-modal')
 
+    <script>
+        const clearSearchBtn = document.getElementById('clear-search');
+
+        clearSearchBtn.addEventListener('click', function () {
+            window.location.href = "{{ route('suppliers') }}";
+        });
+    </script>
 
 @section('script')
     @vite('resources/js/modules/suppliers.js')

@@ -31,9 +31,14 @@ class Product extends Model
         return $this->hasMany(SaleDetails::class);
     }
 
-    
+
     public function sales()
     {
         return $this->belongsToMany(Sale::class, SaleDetails::class);
+    }
+
+    public function orders()
+    {
+        return $this->belongsToMany(Order::class, OrderDetails::class);
     }
 }

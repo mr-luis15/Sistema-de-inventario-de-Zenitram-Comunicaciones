@@ -9,20 +9,25 @@ class Suscription extends Model
 {
     use HasFactory;
 
-    
+
     protected $fillable = [
         'suscription_number', 'client_id',
         'plan_id', 'folio', 'status', 'start_date', 'end_date'
     ];
 
+    protected $casts = [
+        'start_date' => 'datetime',
+        'end_date' => 'datetime'
+    ];
 
-    public function plan() 
+
+    public function plan()
     {
         return $this->belongsTo(Plan::class);
     }
 
 
-    public function client() 
+    public function client()
     {
         return $this->belongsTo(User::class);
     }

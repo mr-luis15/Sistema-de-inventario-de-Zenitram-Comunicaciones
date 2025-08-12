@@ -24,7 +24,6 @@ class LoginController extends Controller
 
         $credentials = $request->validated();
 
-        // $credentials['status'] = 1;
 
         /**
          * Attemp verifica en la tabla usuarios
@@ -39,7 +38,19 @@ class LoginController extends Controller
              * */
 
             // $request->session()->regenerate();
-            return redirect()->route('dashboard');
+
+            $user = Auth::user();
+
+            switch ($user->role) 
+            {
+                case 'Administrador':
+                    return redirect()->route('dashboard');
+                    break;
+
+                case 'Colaborador':
+                    return redirect()->route('my.assigned.services', ['collaborator' => $user->id]);
+                    break;
+            }
         }
 
         return redirect()->route('login');

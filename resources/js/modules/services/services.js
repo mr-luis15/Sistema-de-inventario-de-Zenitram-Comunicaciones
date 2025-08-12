@@ -1,18 +1,17 @@
-import {showModal, clearModal, getValuesModal, hideModal} from '../components/modals';
-import { createResource, deleteResource, getResource, updateResource, getList } from '../api/apiFetch';
-import {customAlert, confirmAction, errorAlert, successAlert} from '../components/alert';
-import { insertDataInOptionsArray } from '../utils/insertDataInOptions';
-import { showValidationErrors } from '../utils/showValidationErrors';
-import { areAllFieldsFilled } from '../components/modals';
-import {addRow, deleteRow, updateRow} from "../utils/rows.js";
-import {statusListener} from "../utils/Listeners.js";
+import {showModal, clearModal, getValuesModal, hideModal} from '../../components/modals.js';
+import { createResource, deleteResource, getResource, updateResource, getList } from '../../api/apiFetch.js';
+import {customAlert, confirmAction, errorAlert, successAlert} from '../../components/alert.js';
+import { insertDataInOptionsArray } from '../../utils/insertDataInOptions.js';
+import { showValidationErrors } from '../../utils/showValidationErrors.js';
+import { areAllFieldsFilled } from '../../components/modals.js';
+import {addRow, deleteRow, updateRow} from "../../utils/rows.js";
+import {statusListener} from "../../utils/Listeners.js";
 
 
 
 const idTable = 'serviceTable';
-const columns = ['client_name', 'collaborator_name', 'address', 'status', 'scheduled_at', 'completed_at'];
+const columns = ['client_name', 'collaborator_name', 'address', 'status', 'scheduled_date', 'scheduled_time', 'completed_at'];
 const specialOptions = {status: 'status'};
-
 
 
 
@@ -20,11 +19,12 @@ const serviceFieldsModal = {
     client_id: document.getElementById('client-modal'),
     collaborator_id: document.getElementById('collaborator-modal'),
     address: document.getElementById('address-modal'),
-    status: document.getElementById('status-modal'),
-    scheduled_at: document.getElementById('scheduled_at-modal'),
-    observations: document.getElementById('observations-modal'),
+    scheduled_date: document.getElementById('scheduled_date-modal'),
+    scheduled_time: document.getElementById('scheduled_time-modal'),
+    client_observations: document.getElementById('observations-modal'),
     id: document.getElementById('id-modal')
 };
+
 
 document.addEventListener('DOMContentLoaded', async function() {
 
@@ -43,6 +43,21 @@ document.getElementById('serviceTable').addEventListener('click', function(e) {
 
     const id = btn.getAttribute('data-id');
     const action = btn.getAttribute('data-action');
+    const status = btn.getAttribute('data-status');
+
+
+    if (status === 'cancelado' || status === 'completado')
+    {
+        errorAlert({
+            title: 'No puedes modificar este servicio',
+            text: `Este servicio ya fue ${status}`
+        });
+        return;
+    }
+
+
+
+
 
     switch (action) {
         case 'edit':
@@ -67,9 +82,6 @@ function showCreateServiceModal() {
     title.textContent = 'Crear nuevo servicio';
     button.textContent = 'Crear servicio';
 
-    serviceFieldsModal.status.disabled = true;
-    serviceFieldsModal.status.value = 'pendiente';
-
     button.onclick = addService;
     showModal('form-service-modal');
 }
@@ -88,13 +100,11 @@ async function showEditServiceModal(id) {
     button.textContent = 'Actualizar servicio';
 
     const response = await getResource(id, 'services');
-    // console.log(response);
+    console.log(response);
 
     for (let key in serviceFieldsModal) {
         serviceFieldsModal[key].value = response.service[key] ?? '';
     }
-
-    serviceFieldsModal.status.disabled = false;
 
     button.onclick = editService;
     showModal('form-service-modal');
@@ -103,11 +113,18 @@ async function showEditServiceModal(id) {
 
 
 
+const closeModalBtn = document.getElementById('close-modal-btn');
+
+closeModalBtn.addEventListener('click', function () {
+   hideModal('form-service-modal');
+});
+
+
+
 
 async function addService() {
 
     const serviceData = getValuesModal(serviceFieldsModal);
-    console.log(serviceData);
 
     if (areAllFieldsFilled(serviceData)) {
         return;
@@ -126,9 +143,8 @@ async function addService() {
     }
 
     customAlert({ title: 'Servicio creado', text: response.message, icon: 'success' });
-    addRow(response.service, idTable, columns, specialOptions);
+    addRow(response.service, idTable, columns, specialOptions, 'services');
     hideModal('form-service-modal');
-    //location.reload();
 }
 
 async function editService() {
@@ -139,10 +155,7 @@ async function editService() {
         return;
     }
 
-    console.log(serviceData);
-
     const response = await updateResource(serviceData, serviceData.id, 'services');
-
     console.log(response);
 
     if (response.errors) {
@@ -162,6 +175,12 @@ async function editService() {
     hideModal('form-service-modal');
 }
 
+
+
+
+
+
+
 async function deleteServiceAction(id) {
     const idRow = `row-serviceTable-${id}`;
 
@@ -172,13 +191,11 @@ async function deleteServiceAction(id) {
         action: 'Eliminar'
     });
 
-    if (!responseUser.isConfirmed)
-    {
+    if (!responseUser.isConfirmed) {
         return;
     }
 
     const response = await deleteResource(id, 'services');
-
 
     if (response.error) {
         errorAlert({title: 'HUbo un error', text: response.message});

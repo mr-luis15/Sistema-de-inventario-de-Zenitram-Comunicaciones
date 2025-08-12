@@ -1,5 +1,5 @@
 import {confirmAction, customAlert, errorAlert, successAlert} from "../../components/alert.js";
-import {updateResource} from "../../api/apiFetch.js";
+import {modifyResource} from "../../api/apiFetch.js";
 import {showValidationErrors} from "../../utils/showValidationErrors.js";
 
 
@@ -11,30 +11,9 @@ const editOrderButton = document.getElementById('edit-order');
 
 document.addEventListener('DOMContentLoaded', function () {
 
-    if (orderStatus === 'aprobado' || orderStatus === 'rechazado') {
-        selectStatus.disabled = true;
-        btnSubmit.disabled = true;
-    }
-
-    /*
-    if (orderStatus === 'rechazado') {
-        removeElementsIfIsRejected();
-    }
-
-    if (orderStatus === 'aprobado') {
-        setElementsIfIsApprove();
-    }
-        */
 
 });
 
-
-
-function setElementsIfIsApprove() {
-    selectStatus.remove();
-    btnSubmit.textContent = 'Ver venta';
-    btnSubmit.location.herf = '/sales/'
-}
 
 
 
@@ -45,69 +24,74 @@ function removeElementsIfIsRejected() {
 }
 
 
+if (btnSubmit)
+{
+    btnSubmit.addEventListener('click', async function() {
 
-btnSubmit.addEventListener('click', async function() {
-
-    const status = {
-        status: selectStatus.value
-    };
+        const status = {
+            status: selectStatus.value
+        };
 
 
-    if (selectStatus.value != 'aprobado' && selectStatus.value != 'rechazado') {
-        customAlert({
-            title: 'Cuidado',
-            text: 'El pedido solo puede tener un estatus aprovado o rechazado. Por favor escoge un estatus valido',
-            icon: 'warning'
+        if (selectStatus.value != 'aprobado' && selectStatus.value != 'rechazado') {
+            customAlert({
+                title: 'Cuidado',
+                text: 'El pedido solo puede tener un estatus aprovado o rechazado. Por favor escoge un estatus valido',
+                icon: 'warning'
+            });
+
+            return;
+        }
+
+
+        const userResponse = await confirmAction({
+            title: '¿Quieres cambiar el estatus de este pedido?',
+            text: 'Si aceptas el pedido se convertirá en una venta y se descontará del stock de los productos',
+            icon: 'warning',
+            action: 'Aceptar'
         });
 
-        return;
-    }
+
+        if (!userResponse.isConfirmed) {
+            return;
+        }
 
 
-    const userResponse = await confirmAction({
-        title: '¿Quieres cambiar el estatus de este pedido?',
-        text: 'Si aceptas el pedido se convertirá en una venta y se descontará del stock de los productos',
-        icon: 'warning',
-        action: 'Aceptar'
-    });
+        const response = await modifyResource(status, idOrder, module);
 
+        console.log(response);
 
-    if (!userResponse.isConfirmed) {
-        return;
-    }
+        if (response.errors) {
 
+            if ( Object.keys(response.errors.status).length === 1) {
+                errorAlert({title: 'Error', text: response.message});
+                return;
+            }
 
-    const response = await updateResource(status, idOrder, module);
+            showValidationErrors(response.errors);
+            return;
+        }
 
-
-    if (response.errors) {
-
-        if ( Object.keys(response.errors.status).length === 1) {
+        if (response.error) {
             errorAlert({title: 'Error', text: response.message});
             return;
         }
 
-        showValidationErrors(response.errors);
-        return;
-    }
+        changeStatusBadgeInvoice(response.status);
 
-    if (response.error) {
-        errorAlert({title: 'Error', text: response.message});
-        return;
-    }
+        if (response.status === 'aprobado') {
+            window.location.href = `/sales/sale/${response.sale_id}`;
+        }
 
-    changeStatusBadgeInvoice(response.status);
+        if (response.status === 'rechazado') {
+            successAlert({title: response.status.toUpperCase(), text: response.message});
+            removeElementsIfIsRejected();
+        }
 
-    if (response.status === 'aprobado') {
-        window.location.href = `/sales/sale/${response.sale_id}`;
-    }
+    });
 
-    if (response.status === 'rechazado') {
-        successAlert({title: response.status.toUpperCase(), text: response.message});
-        removeElementsIfIsRejected();
-    }
+}
 
-});
 
 
 

@@ -29,7 +29,7 @@ export async function modifyResource(data, id, module)
 {
     const response = await fetch(`${url}${module}/${id}`,
         {
-        method: 'PUT',
+        method: 'PATCH',
         body: JSON.stringify(data),
         headers: {
             'X-CSRF-TOKEN': csrfToken,
@@ -129,7 +129,7 @@ export async function updateResource(data, id, module)
 {
     const response = await fetch(`${url}${module}/${id}`,
         {
-        method: 'PATCH',
+        method: 'PUT',
         body: JSON.stringify(data),
         headers: {
             'X-CSRF-TOKEN': csrfToken,

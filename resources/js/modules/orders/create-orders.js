@@ -204,6 +204,8 @@ async function addOrder() {
         products: productsData
     };
 
+    console.log(saleData);
+
     if (areAllFieldsFilled(saleData)) {
         return;
     }
@@ -220,6 +222,7 @@ async function addOrder() {
         return;
     }
 
+    // console.log(response);
     // successAlert({title: 'Realizado', text: 'La venta se ha asignado con exito'});
     // console.log(response);
 

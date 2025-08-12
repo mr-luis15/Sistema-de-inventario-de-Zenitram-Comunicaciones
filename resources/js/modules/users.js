@@ -3,7 +3,7 @@ import { showValidationErrors } from "../utils/showValidationErrors.js";
 import { addRow, deleteRow, updateRow } from "../utils/rows.js"
 import { insertDataInOptions } from "../utils/insertDataInOptions.js";
 import { phoneListener, statusListener } from "../utils/Listeners.js";
-import {customAlert, confirmAction, warningAlert, errorAlert} from "../components/alert.js";
+import {customAlert, confirmAction, errorAlert} from "../components/alert.js";
 import {showModal, hideModal, getValuesModal, clearModal, areAllFieldsFilled} from "../components/modals.js";
 import { roleUsers, statusUsers, userFieldsModal } from "../data/usersData.js";
 import {phonePrefixes} from "../utils/phonePrefixes.js";
@@ -19,17 +19,26 @@ const title = document.getElementById('title-modal');
 const idModal = 'form-user-modal';
 
 
+const closeModalBtn = document.getElementById('btn-close-modal');
+
+if (closeModalBtn)
+{
+    closeModalBtn.addEventListener('click', function () {
+        hideModal('form-user-modal');
+    });
+}
+
 
 document.addEventListener('DOMContentLoaded', () => {
 
     phoneListener();
     statusListener();
 
-
+    
     insertDataInOptions(userFieldsModal.status, statusUsers, 'estatus');
     insertDataInOptions(userFieldsModal.prefix, phonePrefixes, 'prefijo');
     insertDataInOptions(userFieldsModal.role, roleUsers, 'rol');
-
+    
 });
 
 
@@ -62,8 +71,8 @@ export function showCreateUserModal()
 {
     clearModal(userFieldsModal);
 
-    title.innerText = 'Agregar nuevo usuario';
-    button.innerText = 'Registrar usuario';
+    title.textContent = 'Agregar nuevo usuario';
+    button.textContent = 'Registrar usuario';
     button.onclick = addUser;
 
     showModal(idModal);
@@ -106,7 +115,7 @@ async function updateUserAction() {
 
     const response = await updateResource(userData, userData.id, module);
 
-    console.log(response);
+    // console.log(response);
 
     if (response.errors) {
 
@@ -153,6 +162,8 @@ async function deleteUserAction(id) {
 
     const response = await deleteResource(id, module);
 
+    console.log(response);
+
     if (response.errors)
     {
         if (Object.keys(response.errors).length === 1 && response.errors.user.length === 1)
@@ -162,6 +173,13 @@ async function deleteUserAction(id) {
         }
 
         showValidationErrors(response.errors);
+        return;
+    }
+
+
+    if (response.status >= 500 && response.status <= 599)
+    {
+        errorAlert({title: 'Error', text: 'Hubo un error inesperado'});
         return;
     }
 
@@ -213,7 +231,7 @@ export async function addUser()
 
     customAlert({ title: 'Éxito', text: response.message, icon: 'success' });
 
-    addRow(response.user, idTable, columns, specialOptions);
+    addRow(response.user, idTable, columns, specialOptions, 'users');
     hideModal(idModal);
 }
 

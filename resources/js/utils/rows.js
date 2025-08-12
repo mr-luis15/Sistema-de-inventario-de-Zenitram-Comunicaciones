@@ -31,7 +31,7 @@ export function deleteRow(idRow) {
 
 
 
-export function addRow(data, idTable, columns, specialOptions) {
+export function addRow(data, idTable, columns, specialOptions, module) {
     const table = document.getElementById(idTable);
     const dataId = data['id'];
     const idRow = `row-${idTable}-${dataId}`;
@@ -47,13 +47,39 @@ export function addRow(data, idTable, columns, specialOptions) {
 
 
     const celActions = row.insertCell();
-    const editBtn = makeActionBtn('action-btn btn btn-sm btn-outline-success', 'fa-edit', dataId, 'edit');
-    const deleteBtn = makeActionBtn('action-btn btn btn-sm btn-outline-danger', 'fa-trash', dataId, 'delete');
 
     const buttonGroup = document.createElement('div');
     buttonGroup.classList.add('button-group');
+
+
+    if (module === 'services') {
+        const showBtn = makeShowLink('action-btn btn btn-sm btn-outline-primary', 'fa-eye', dataId, 'show', module);
+        buttonGroup.append(showBtn);
+        celActions.appendChild(buttonGroup);
+    }
+
+    const editBtn = makeActionBtn('action-btn btn btn-sm btn-outline-success', 'fa-edit', dataId, 'edit');
+    const deleteBtn = makeActionBtn('action-btn btn btn-sm btn-outline-danger', 'fa-trash', dataId, 'delete');
+
+
     buttonGroup.append(editBtn, deleteBtn);
     celActions.appendChild(buttonGroup);
+}
+
+
+
+function makeShowLink(cssClasses, faIconClass, dataId, action, module){
+    const link = document.createElement('a');
+    link.className = cssClasses;
+    link.setAttribute('data-id', dataId);
+    link.setAttribute('data-action', action);
+    link.href = `/${module}/${dataId}/info`;
+
+    const icon = document.createElement('i');
+    icon.className = `fas ${faIconClass}`;
+    link.appendChild(icon);
+
+    return link;
 }
 
 

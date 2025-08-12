@@ -25,11 +25,6 @@
 
                     <a href="/orders" class="update-btn">Ver todos los pedidos</a>
 
-                    {{--
-                    <a class="btn btn-sm btn-success">Exportar excel</a>
-                    <a class="btn btn-sm btn-danger">Exportar PDF</a>
-                    --}}
-
                 </div>
 
                 <div class="container-invoice">

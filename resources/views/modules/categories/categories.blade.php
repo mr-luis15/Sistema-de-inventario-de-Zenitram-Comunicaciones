@@ -24,13 +24,35 @@
         </div>
         <div class="row">
             <div class="col-lg-12">
+
+                <!-- Formulario de búsqueda y filtros -->
+                <form method="GET" action="{{ route('categories') }}" class="mb-3">
+                    <div class="row g-2 align-items-center">
+                        <div class="col-auto">
+                            <input type="text" style="width: 300px" name="search" class="form-control"
+                                   placeholder="Buscar por nombre o descripción"
+                                   value="{{ request('search') }}">
+                        </div>
+
+                        <div class="col-auto">
+                            <button type="submit" class="update-btn">
+                                <i class="fas fa-search"></i> Filtrar
+                            </button>
+                            <button type="button" id="clear-search" class="update-btn-gray">
+                                <i class="fas fa-undo"></i> Limpiar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+
                 <div class="data-table">
                     <div class="data-table-header d-flex justify-content-between align-items-center">
                         <h3 class="mb-0">Categorías registradas</h3>
                         <div>
 
-                            <button type="button" class="btn btn-sm btn-primary" onclick="showCreateCategoryModal()">
-                                <i class="fas fa-user-plus"></i> Agregar nueva categoría
+                            <button type="button" class="update-btn" onclick="showCreateCategoryModal()">
+                                Agregar nueva categoría
                             </button>
 
                         </div>
@@ -42,7 +64,6 @@
                                 <tr>
                                     <th>Nombre</th>
                                     <th>Descripcion</th>
-                                    <th>Productos</th>
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
@@ -54,7 +75,6 @@
 
                                         <td>{{ $category->name }}</td>
                                         <td>{{ $category->description }}</td>
-                                        <td>{{ $category->products_count }}</td>
 
                                         <td>
                                             <div class="button-group">
@@ -95,12 +115,15 @@
         </div>
     </div>
 
+    <script>
+        const clearSearchBtn = document.getElementById('clear-search');
+
+        clearSearchBtn.addEventListener('click', function () {
+            window.location.href = "{{ route('categories') }}";
+        });
+    </script>
 
     @include('layouts._partials.error-div')
-
-
-    @include('layouts.modals.show-user-modal')
-
 
     @include('layouts.modals.form-category-modal')
 

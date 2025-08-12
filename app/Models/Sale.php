@@ -14,6 +14,7 @@ class Sale extends Model
         'sale_number',
         'client_id',
         'total',
+        'status',
         'payment_method',
         'invoice_generated',
     ];
@@ -47,5 +48,13 @@ class Sale extends Model
     {
         return $this->belongsToMany(Product::class, SaleDetails::class);
     }
+
+
+    public function scopeByMonth($query, $month, $year)
+    {
+        return $query->whereYear('created_at', $year)
+            ->whereMonth('created_at', $month);
+    }
+
 
 }

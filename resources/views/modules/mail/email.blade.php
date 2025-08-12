@@ -19,28 +19,7 @@
                 <p>Puedes enviarle un correo a cualquier usuario en tu empresa</p>
             </div>
 
-            <form id="internalEmailForm">
 
-                @if ($role === 'Usuario')
-
-                    <div class="form-section">
-                        <div class="form-section-title">
-                            <i class="fas fa-users"></i> Destinatarios
-                        </div>
-
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="checkbox" id="allEmployees" name="recipients" value="all">
-                                <label for="allEmployees">Todos los colaboradores</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="checkbox" id="department1" name="recipients" value="marketing">
-                                <label for="department1">Solo a un colaborador</label>
-                            </div>
-                        </div>
-                    </div>
-
-                @endif
 
                 <div class="form-section">
                     <div class="form-section-title">
@@ -97,19 +76,6 @@
                     </div>
                 </div>
 
-                <div class="form-section">
-                    <div class="form-section-title">
-                        <i class="fas fa-bell"></i> Opciones de envío
-                    </div>
-
-                    <div class="form-row">
-                        <div class="checkbox-item" style="width: 100%;">
-                            <input type="checkbox" id="confirmation" name="confirmation" checked>
-                            <label for="confirmation">Solicitar confirmación de lectura</label>
-                        </div>
-                    </div>
-                </div>
-
                 <div class="submit-section">
                     <button type="submit" class="submit-btn">
                         <i class="fas fa-paper-plane"></i> Enviar correo electronico
@@ -121,7 +87,7 @@
     </div>
 
 @section('script')
-    
+
     <script>
         document.getElementById('internalEmailForm').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -129,7 +95,7 @@
             // Mostrar mensaje de confirmación
             const confirmationMessage = document.createElement('div');
             confirmationMessage.innerHTML = `
-                <div style="position: fixed; top: 20px; right: 20px; background: #e8f4ff; border: 1px solid #2a5db0; 
+                <div style="position: fixed; top: 20px; right: 20px; background: #e8f4ff; border: 1px solid #2a5db0;
                     border-radius: 8px; padding: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 1000;
                     display: flex; align-items: center;">
                     <i class="fas fa-check-circle" style="color: #2a5db0; font-size: 24px; margin-right: 15px;"></i>

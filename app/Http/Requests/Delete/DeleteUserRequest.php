@@ -37,22 +37,58 @@ class DeleteUserRequest extends FormRequest
 
                 function ($attribute, $user, $fail) {
 
-                    if ($user->id === Auth::id())
-                    {
+                    if ($user->id === Auth::id()) {
                         $fail('No puedes eliminar tu propio usuario');
                     }
 
 
-                    $status = $user->suscriptions()
-                        ->where('status', 'Activo')
-                        ->orWhere('status', 'Suspendido')
-                        ->exists();
+                    if ($user->role === 'Cliente') {
 
-                    if ($status)
-                    {
-                        $fail('No puedes eliminar este cliente porque cuenta con una suscripción que no ha finalizado');
+                        $clientHaveASubscription = $user->suscriptions();
+
+                        if ($clientHaveASubscription)
+                        {
+                            $fail('No puedes eliminar este cliente porque tiene suscripciones relacionadas');
+                        }
+
+
+                        $userHaveAPendingOrder = $user->orders()->where(['status' => 'pendiente'])->exists();
+
+                        if ($userHaveAPendingOrder) {
+                            $fail('No puedes eliminar este usuario pues tiene un pedido pendiente');
+                            return;
+                        }
+
+                        if ($user->services()->count() > 0) {
+                            $fail('No puedes eliminar este usuario porque tiene un servicio');
+                            return;
+                        }
                     }
 
+
+
+                    if ($user->role === 'Colaborador') {
+                        $collaboratorHaveAPendingService = $user->servicesAsCollaborator()
+                            ->where(['status' => 'pendiente'])
+                            ->orWhere(['status' => 'reprogramado'])
+                            ->exists();
+
+                        if ($collaboratorHaveAPendingService) {
+                            $fail('No puedes eliminar a este colaborador puesto que tiene un servicio pendiente');
+                            return;
+                        }
+
+                        if ($user->servicesAsCollaborator()->count() > 0) {
+                            $fail('No puedes eliminar este colaborador porque tiene servicios asignados');
+                            return;
+                        }
+                        return;
+                    }
+
+                    /*
+                    $fail('Prueba si el usuario es administrador');
+                    return;
+                    */
                 }
             ]
         ];

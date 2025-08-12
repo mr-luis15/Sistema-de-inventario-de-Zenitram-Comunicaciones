@@ -8,6 +8,21 @@ import { categoryFieldsModal } from '../data/categoriesData';
 
 const module = 'categories';
 
+const title = document.getElementById('title-modal');
+const button = document.getElementById('btn-submit-modal');
+const closeModalBtn = document.getElementById('btn-close-modal');
+
+if (closeModalBtn)
+{
+    closeModalBtn.addEventListener('click', function () {
+        hideModal('form-category-modal');
+    });
+}
+
+
+
+
+
 
 document.getElementById('categoryTable').addEventListener('click', function (e) {
     const btn = e.target.closest('.action-btn');
@@ -37,10 +52,10 @@ function showCreateCategoryModal() {
         }
     }
 
-    const button = document.getElementById('btn-submit-modal');
-
+    title.textContent = 'Registrar nueva categoria';
     button.onclick = addCategory;
-    showModal('formCategoryModal');
+    button.textContent = 'Registrar categoria'
+    showModal('form-category-modal');
 }
 
 window.showCreateCategoryModal = showCreateCategoryModal;
@@ -77,8 +92,8 @@ async function addCategory() {
         icon: 'success'
     });
 
-    addRow(response.category, 'categoryTable', ['name', 'description'], {});
-    hideModal('formCategoryModal');
+    addRow(response.category, 'categoryTable', ['name', 'description'], {}, 'categories');
+    hideModal('form-category-modal');
 
 }
 
@@ -89,8 +104,6 @@ async function addCategory() {
 
 async function showEditCategoryModal(id) {
 
-    const button = document.getElementById('btn-submit-modal');
-    const title = document.getElementById('title-modal');
 
     const response = await getResource(id, module);
 
@@ -103,7 +116,7 @@ async function showEditCategoryModal(id) {
     title.textContent = 'Editar categoria';
     button.textContent = 'Actualizar categoria';
     button.onclick = editCategory;
-    showModal('formCategoryModal');
+    showModal('form-category-modal');
 }
 
 
@@ -139,7 +152,7 @@ async function editCategory() {
 
 
     updateRow(response.category, 'row-categoryTable-' + categoryData.id, ['name', 'description'], {});
-    hideModal('formCategoryModal');
+    hideModal('form-category-modal');
 
 }
 

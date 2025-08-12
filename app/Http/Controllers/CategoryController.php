@@ -6,12 +6,22 @@ use App\Http\Requests\Create\CreateCategoryRequest;
 use App\Http\Requests\Delete\DeleteCategoryRequest;
 use App\Http\Requests\Update\UpdateCategoryRequest;
 use App\Models\Category;
+use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $categories = Category::orderBy('id', 'desc')->withCount('products')->paginate(10);
+        $categories = Category::query();
+
+        if ($request->filled('search')) {
+            $categories->where(function ($query) use ($request) {
+                $query->where('name', 'like', '%' . $request->search . '%')
+                    ->orWhere('description', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        $categories = $categories->orderBy('id', 'desc')->paginate(5)->appends($request->query());
         return view('modules.categories.categories', compact('categories'));
     }
 

@@ -1,4 +1,4 @@
-import { getList, modifyResource } from "../../api/apiFetch";
+import { getList, updateResource } from "../../api/apiFetch";
 import { confirmAction, errorAlert } from "../../components/alert";
 
 
@@ -281,7 +281,9 @@ async function editOrder() {
         products: productsSelected
     }
 
-    const response = await modifyResource(orderData, orderId, 'orders');
+    const response = await updateResource(orderData, orderId, 'orders');
+
+    console.log(response);
 
     if (response.error)
     {

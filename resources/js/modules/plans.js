@@ -7,6 +7,12 @@ import { showValidationErrors } from "../utils/showValidationErrors";
 import {createResource, updateResource, deleteResource, getResource} from "../api/apiFetch.js";
 
 const module = 'plans';
+const closeModal = document.getElementById('btn-close-modal');
+
+closeModal.addEventListener('click', function () {
+   hideModal('form-plan-modal');
+});
+
 
 
 document.addEventListener('DOMContentLoaded', async function () {
@@ -128,7 +134,7 @@ async function addPlan() {
     }
 
     successAlert({title: 'Registrado', text: response.message});
-    addRow(response.plan, 'planTable', ['name', 'description', 'price', 'speed', 'folio'], {price: 'price', speed: 'speed'});
+    addRow(response.plan, 'planTable', ['name', 'description', 'price', 'speed', 'folio'], {price: 'price', speed: 'speed'}, 'plans');
     hideModal('form-plan-modal');
 }
 
