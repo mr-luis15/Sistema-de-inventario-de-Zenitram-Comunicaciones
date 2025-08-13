@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('state')->nullable();
             $table->string('country')->nullable();
             $table->boolean('is_active')->default(true);
+            $table->softDeletes();
         });
     }
 

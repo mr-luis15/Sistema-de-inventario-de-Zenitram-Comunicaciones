@@ -7,6 +7,7 @@ export function showSpanStatus(status, span) {
         case 'completado':
         case 'aprobado':
         case 'pagada':
+        case 'entrada':    
             span.classList.add('badge-success');
             break;
         case 'No activo':
@@ -14,6 +15,7 @@ export function showSpanStatus(status, span) {
         case 'cancelado':
         case 'rechazado':
         case 'cancelada':
+        case 'salida':    
             span.classList.add('badge-danger');
             break;
         case 'Sin categoría':

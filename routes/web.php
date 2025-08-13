@@ -64,6 +64,7 @@ Route::middleware('auth', 'admin', 'active')->group(function () {
 
     // Users routes
     Route::get('/users', [UserController::class, 'index'])->name('users');
+    
     Route::get('/users/list', [UserController::class, 'list']);
     Route::get('/users/{user}', [UserController::class, 'show']);
     Route::post('/users', [UserController::class, 'create']);
@@ -173,6 +174,7 @@ Route::middleware('auth', 'admin', 'active')->group(function () {
 
     // Inventory routes
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
+    Route::post('/inventory/export-pdf', [InventoryController::class, 'export'])->name('export-PDF');
     
 
 

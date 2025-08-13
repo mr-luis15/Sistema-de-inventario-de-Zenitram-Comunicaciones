@@ -122,6 +122,8 @@ async function addProduct() {
 
     const response = await createResource(productData, 'products', csrfToken);
 
+    console.log(response);
+
     if (response.errors) {
         showValidationErrors(response.errors);
         throw new Error('Validation errors occurred');
@@ -177,6 +179,8 @@ async function editProduct() {
     }
 
     const response = await updateResource(productData, productData.id, 'products');
+
+    console.log(response);
 
     if (response.errors) {
         showValidationErrors(response.errors);

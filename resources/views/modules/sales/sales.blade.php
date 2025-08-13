@@ -39,12 +39,10 @@
                                 <option value="">Todos los clientes</option>
 
                                 @foreach ($clients as $client)
-
                                     <option value="{{ $client->id }}"
                                         {{ request('client') == $client->id ? 'selected' : '' }}>
                                         {{ $client->name }}
                                     </option>
-
                                 @endforeach
 
                             </select>
@@ -60,6 +58,36 @@
 
                             </select>
                         </div>
+
+
+                        <div class="col-auto">
+                            <select name="year" class="form-select">
+                                <option value="">Todos los años</option>
+
+                                @foreach ($years as $year)
+                                    <option value="{{ $year }}"
+                                        {{ request('year') == $year ? 'selected' : '' }}>
+                                        {{ $year }}
+                                    </option>
+                                @endforeach
+
+                            </select>
+                        </div>
+
+                        <div class="col-auto">
+                            <select name="month" class="form-select">
+                                <option value="">Todos los meses</option>
+
+                                @foreach ($months as $monthNumber => $monthName)
+                                    <option value="{{ $monthNumber }}"
+                                        {{ request('month') == $monthNumber ? 'selected' : '' }}>
+                                        {{ $monthName }}
+                                    </option>
+                                @endforeach
+
+                            </select>
+                        </div>
+
 
                         <div class="col-auto">
                             <button type="submit" class="update-btn">
@@ -82,7 +110,7 @@
                                 <div class="card-summary">
                                     <div class="summary-content">
                                         <h2 class="summary-title">Total Ganancias</h2>
-                                        <p class="summary-amount">{{ '$' . number_format($total_profits_generated, 2) }}</p>
+                                        <p class="summary-amount">{{--  {{ '$' . number_format($total_profits_generated, 2) }}  --}}</p>
                                     </div>
                                 </div>
                             </div>
@@ -97,7 +125,7 @@
                                 <tr>
                                     <th>Número de venta</th>
                                     <th>Cliente</th>
-                                    <th>Fecha de venta</th>
+                                    <th>Fecha y hora de venta</th>
                                     <th>Método de pago</th>
                                     <th>Total</th>
                                     <th>Estatus</th>
@@ -110,7 +138,7 @@
                                     <tr>
                                         <td>{{ $sale->sale_number }}</td>
                                         <td>{{ $sale->client->name }}</td>
-                                        <td>{{ $sale->created_at->format('d/m/Y') }}</td>
+                                        <td>{{ $sale->created_at->format('d/m/Y H:i') }}</td>
                                         <td>{{ $sale->payment_method ?? 'Efectivo' }}</td>
                                         <td>${{ number_format($sale->total, 2) }}</td>
                                         <x-status>{{ $sale->status }}</x-status>

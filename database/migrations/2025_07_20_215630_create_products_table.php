@@ -22,6 +22,7 @@ return new class extends Migration
             $table->foreignId('supplier_id')->nullable()->constrained('suppliers')->onDelete('set null')->onUpdate('cascade');
             $table->boolean('is_active')->default(true);
             $table->string('image_path')->nullable();
+            $table->softDeletes();
         });
     }
 

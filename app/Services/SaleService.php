@@ -2,7 +2,8 @@
 
 namespace App\Services;
 
-use App\Models\InventoryMovements;
+use App\Models\InventoryMovement;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Sale;
 use App\Models\SaleDetails;
 use App\Models\Product;
@@ -27,12 +28,13 @@ class SaleService
     }
 
 
-    public static function storeSaleFromOrder($order) {
+    public static function storeSaleFromOrder($order)
+    {
 
         // Primero comprobamos si hay suficiente stock
         // de los productos para poder restarlo
 
-        return DB::transaction(function() use($order) {
+        return DB::transaction(function () use ($order) {
 
             $sale = Sale::create([
                 'order_id' => $order->id,
@@ -56,16 +58,20 @@ class SaleService
 
                 // Aqui hacemos la logica para registrar
                 // el movimiento del inventario
-                InventoryMovements::create([
-                   'sale_id' => $sale->id,
-                   'product_id' => $details->product_id,
-                   'quantity' => $details->quantity,
-                   'type' => 'salida',
-                   'notes' => 'Salida de producto por venta generada: #' . $sale->sale_number
-                ]);
-
 
                 $product = Product::find($details->product_id);
+
+                InventoryMovement::create([
+                    'user_id' => Auth::id(),
+                    'sale_id' => $sale->id,
+                    'product_id' => $details->product_id,
+                    'quantity' => $details->quantity,
+                    'type' => InventoryMovement::TYPE_SALIDA,
+                    'reason' => InventoryMovement::REASON_VENDIDO,
+                    'stock_before' => $product->stock,
+                    'stock_after' => $product->stock - $details->quantity,
+                ]);
+
                 $product->decrement('stock', $details->quantity);
                 $product->save();
             }
@@ -73,5 +79,4 @@ class SaleService
             return $sale;
         });
     }
-
 }

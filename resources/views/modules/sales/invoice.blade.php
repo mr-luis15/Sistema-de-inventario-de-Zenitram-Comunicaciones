@@ -29,7 +29,7 @@
                 <div class="text-right">
                     <h2 class="text-lg font-semibold text-gray-700">ZenitraM Comunicaciones</h2>
                     {{--<p class="text-sm text-gray-500">RFC: TUEM000000XXX</p>--}}
-                    <p class="text-sm text-gray-500">/* RECORDATORIO PONER DIRECIÓN */</p>
+                    <p class="text-sm text-gray-500">José E. Solis N. 5</p>
                 </div>
             </div>
 

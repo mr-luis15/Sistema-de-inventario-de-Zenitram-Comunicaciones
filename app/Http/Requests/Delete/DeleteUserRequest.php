@@ -44,7 +44,7 @@ class DeleteUserRequest extends FormRequest
 
                     if ($user->role === 'Cliente') {
 
-                        $clientHaveASubscription = $user->suscriptions();
+                        $clientHaveASubscription = $user->suscriptions()->count() > 0;
 
                         if ($clientHaveASubscription)
                         {
@@ -52,16 +52,24 @@ class DeleteUserRequest extends FormRequest
                         }
 
 
-                        $userHaveAPendingOrder = $user->orders()->where(['status' => 'pendiente'])->exists();
+                        $userHaveOrders = $user->orders()->count() > 0;
 
-                        if ($userHaveAPendingOrder) {
-                            $fail('No puedes eliminar este usuario pues tiene un pedido pendiente');
-                            return;
+                        if ($userHaveOrders) {
+                            $fail('No puedes eliminar este usuario porque tiene pedidos relacionados');
                         }
 
-                        if ($user->services()->count() > 0) {
-                            $fail('No puedes eliminar este usuario porque tiene un servicio');
-                            return;
+
+                        $userHaveSales = $user->sales()->count() > 0;
+
+                        if ($userHaveSales) {
+                            $fail('No puedes eliminar este usuario porque tiene ventas relacionadas');
+                        }
+
+
+                        $userHaveServices = $user->services()->count() > 0;
+
+                        if ($userHaveServices) {
+                            $fail('No puedes eliminar este usuario porque tiene servicios relacionados');
                         }
                     }
 

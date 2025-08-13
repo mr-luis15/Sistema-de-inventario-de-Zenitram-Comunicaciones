@@ -65,6 +65,7 @@ class UpdateUserRequest extends FormRequest
                     }
 
 
+
                     if ($user->role === 'Cliente') {
 
                         $userHaveActiveService = $user->suscriptions()
@@ -81,6 +82,15 @@ class UpdateUserRequest extends FormRequest
 
                         if ($value === 'No activo' && $userHaveAPendingOrder) {
                             $fail('No puedes cambiar el estatus de un usuario con un pedido pendiente');
+                        }
+
+                        $userHaveAPendingService = $user->services()
+                            ->where(['status' => 'pendiente'])
+                            ->orWhere(['status' => 'reprogramado'])
+                            ->exists();
+
+                        if ($value === 'No activo' && $userHaveAPendingService) {
+                            $fail('No puedes cambiar el estatus de un usuario con un servicio no concluido');
                         }
                     }
                 }

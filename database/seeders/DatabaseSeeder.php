@@ -18,12 +18,12 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         $this->call([
-            //UserSeeder::class,
-            //SupplierSeeder::class,
-            //CategorySeeder::class,
-            //ProductSeeder::class
-            //PlanSeeder::class,
-            ServiceSeeder::class
+            UserSeeder::class,
+            // SupplierSeeder::class,
+            // CategorySeeder::class,
+            // ProductSeeder::class
+            // PlanSeeder::class,
+            //  ServiceSeeder::class
         ]);
     }
 }

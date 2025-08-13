@@ -20,6 +20,7 @@ return new class extends Migration
             $table->enum('status', ['Activo', 'Suspendido', 'Terminado'])->default('Activo');
             $table->date('start_date')->default(now());
             $table->date('end_date')->nullable()->default(null);
+            $table->softDeletes();
         });
     }
 

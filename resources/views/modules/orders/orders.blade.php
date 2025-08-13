@@ -62,8 +62,8 @@
                                     pendiente
                                 </option>
 
-                                <option value="cancelado" {{ request('status') == 'cancelado' ? 'selected' : '' }}>
-                                    cancelado
+                                <option value="rechazado" {{ request('status') == 'rechazado' ? 'selected' : '' }}>
+                                    rechazado
                                 </option>
 
                             </select>
@@ -110,8 +110,8 @@
                                 @forelse ($orders as $order)
                                     @php
 
-                                        $created_at = $order->created_at->format('d-m-Y');
-                                        $accepted_at = optional($order->accepted_at)->format('d-m-Y') ?? 'No aprobada';
+                                        $created_at = $order->created_at->format('d/m/Y H:i');
+                                        $accepted_at = optional($order->accepted_at)->format('d/m/Y H:i') ?? 'No aprobada';
                                         $order->total = number_format($order->total, 2);
 
                                     @endphp

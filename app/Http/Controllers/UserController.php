@@ -181,7 +181,7 @@ class UserController extends Controller
 
     public function delete(DeleteUserRequest $request, User $user): JsonResponse
     {
-        if ($user->delete()) {
+        if ($user->forceDelete()) {
 
             $status = 200;
             $response = [

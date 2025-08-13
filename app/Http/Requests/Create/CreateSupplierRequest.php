@@ -24,7 +24,7 @@ class CreateSupplierRequest extends FormRequest
         return [
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:suppliers,email',
-            'phone' => 'integer|digits:10',
+            'phone' => 'unique:suppliers,phone|integer|digits:10',
             'address' => 'required|string|max:255',
             'country' => 'required|string|max:100',
             'state' => 'required|string|max:100',
@@ -42,6 +42,7 @@ class CreateSupplierRequest extends FormRequest
             'email.unique' => 'El correo electrónico ya está en uso.',
             'phone.integer' => 'El telefono debe ser un número entero.',
             'phone.digits' => 'El telefono debe contener 10 digitos',
+            'phone.unique' => 'Este telefono ya esta registrado con otro proveedor',
             'country.required' => 'El país es obligatorio.',
             'state.required' => 'El estado es obligatorio.',
             'city.required' => 'La ciudad es obligatoria.',

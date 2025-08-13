@@ -36,7 +36,6 @@ class OrderController extends Controller
         }
 
         $clients = User::select('id', 'name')->where(['role' => 'Cliente'])->get();
-
         $orders = $orders->orderBy('id', 'desc')->paginate(5)->appends($request->query());
 
         return view('modules.orders.orders', compact('orders', 'clients'));

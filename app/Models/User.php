@@ -11,8 +11,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 class User extends Authenticatable implements MustVerifyEmail
 {
 
-    use HasFactory;
-    // use SoftDeletes;
+    // use HasFactory;
+    use SoftDeletes;
 
     /**
      * Indica el nombre de la tabla en la base de datos

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->integer('speed');
             $table->integer('folio')->unique();
             $table->decimal('price');
+            $table->softDeletes();
         });
     }
 

@@ -5,11 +5,14 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Create\CreateProductRequest;
 use App\Http\Requests\Update\UpdateProductRequest;
 use App\Models\Category;
-use App\Models\InventoryMovements;
+use App\Models\InventoryMovement;
 use App\Models\Product;
 use App\Models\Supplier;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
 
 class ProductController extends Controller
 {
@@ -45,7 +48,7 @@ class ProductController extends Controller
 
 
 
-    public function list() : JsonResponse
+    public function list(): JsonResponse
     {
         $products = Product::select('id', 'name', 'price', 'stock')->get();
         return response()->json($products);
@@ -60,39 +63,47 @@ class ProductController extends Controller
 
     public function update(UpdateProductRequest $request, Product $product)
     {
-        $validate = $request->validated();
+        $validated = $request->validated();
+        $diferencia = $validated['stock'] - $product->stock;
+        $actual_stock = $product->stock;
 
-        // Calcular diferencia
-        $diferencia = $validate['stock'] - $product->stock;
 
-        if ($diferencia > 0) {
-            $type = 'entrada';
+        if ($diferencia > 0) 
+        {
             $cantidad = $diferencia;
-        } elseif ($diferencia < 0) {
-            $type = 'salida';
+            $type = InventoryMovement::TYPE_ENTRADA;
+        } 
+        else if ($diferencia < 0) 
+        {
+            $type = InventoryMovement::TYPE_SALIDA;
             $cantidad = abs($diferencia);
-        } else {
-            // No hay cambio en stock
-            $product->update($validate);
+        }
+        else 
+        {
+            $product->update($validated);
 
-            return response()->json([
+            $response = [
                 'error' => false,
                 'message' => 'Producto actualizado sin cambios en stock',
                 'product' => $this->formatProductResponse($product)
-            ], 200);
+            ];
+
+            return response()->json($response, 200);
         }
 
-        // Actualizar producto
-        $product->update($validate);
+        $product->update($validated);
 
-        // Registrar movimiento en historial
-        InventoryMovements::create([
+        InventoryMovement::create([
             'product_id' => $product->id,
             'type' => $type,
             'quantity' => $cantidad,
-            'notes' => 'Ajuste manual de inventario en edición de producto',
+            'stock_before' => $actual_stock,
+            'stock_after' => $product->stock,
+            'user_id' => Auth::id(),
+            'reason' => InventoryMovement::REASON_AJUSTE,
             'movement_date' => now(),
         ]);
+
 
         return response()->json([
             'error' => false,
@@ -101,9 +112,12 @@ class ProductController extends Controller
         ], 200);
     }
 
+
+
     private function formatProductResponse(Product $product)
     {
         return [
+            'id' => $product->id,
             'name' => $product->name,
             'description' => $product->description,
             'stock' => $product->stock,
@@ -138,43 +152,43 @@ class ProductController extends Controller
     public function create(CreateProductRequest $request)
     {
         $validated = $request->validated();
-
         $validated['price'] = floatval($validated['price']);
-        $product = Product::create($validated);
+        $userId = Auth::id();
 
 
-        // Registramos la entrada del produto
-        InventoryMovements::create([
-            'product_id' => $product->id,
-            'type' => 'entrada',
-            'quantity' => $product->stock,
-            'notes' => 'Registro de un producto'
-        ]);
+        return DB::transaction(function () use ($validated, $userId) {
+
+            $product = Product::create($validated);
+
+            $movement = InventoryMovement::create([
+                'product_id' => $product->id,
+                'type' => InventoryMovement::TYPE_ENTRADA,
+                'reason' => InventoryMovement::REASON_FIRST_ADD,
+                'quantity' => $product->stock,
+                'stock_before' => 0,
+                'stock_after' => $product->stock,
+                'user_id' => $userId
+            ]);
 
 
-        if ($product) {
+            if ($product && $movement) {
 
-            return response()->json([
-                'error' => false,
-                'message' => 'Producto creado con exito',
-                'product' => [
-                    'id' => $product->id,
-                    'name' => $product->name,
-                    'description' => $product->description,
-                    'price' => $product->price,
-                    'stock' => $product->stock,
-                    'category' => $product->category->name,
-                    'supplier' => $product->supplier->name
-                ]
-            ], 201);
+                $response = [
+                    'error' => false,
+                    'message' => 'Producto creado con exito',
+                    'product' => $this->formatProductResponse($product)
+                ];
 
-        }
+                return response()->json($response, 201);
+            }
 
+            $response = [
+                'error' => true,
+                'message' => 'Error al crear el producto'
+            ];
 
-        return response()->json([
-            'error' => true,
-            'message' => 'Error al crear el producto'
-        ], 500);
+            return response()->json($response, 500);
+        });
     }
 
 
@@ -189,9 +203,31 @@ class ProductController extends Controller
             return response()->json($response, 400);
         }
 
+        if ($product->stock !== 0) {
+            $response = [
+                'message' => 'No puedes eliminar un producto a menos que tenga un stock de CERO',
+                'error' => true
+            ];
+
+            return response()->json($response, 400);
+        }
+
         $result = $product->delete();
 
         if ($result) {
+
+            InventoryMovement::create([
+                'product_id' => $product->id,
+                'movement_date' => now(),
+                'reason' => 'Dado de baja',
+                'quantity' => 0,
+                'type' => InventoryMovement::TYPE_SALIDA,
+                'stock_before' => $product->stock,
+                'stock_after' => $product->stock,
+                'user_id' => Auth::id()
+            ]);
+
+
             $error = false;
             $message = 'Producto eliminado exitosamente';
             $status = 200;

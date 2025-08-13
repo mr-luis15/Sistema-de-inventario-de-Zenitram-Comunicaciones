@@ -22,6 +22,7 @@ return new class extends Migration
             $table->enum('status', ['completado', 'pendiente', 'cancelado', 'reprogramado'])->default('pendiente');
             $table->text('client_observations')->nullable();
             $table->text('collaborator_observations')->nullable();
+            $table->softDeletes();
         });
     }
 

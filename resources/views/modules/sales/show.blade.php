@@ -44,7 +44,7 @@
                             <div class="order-info">
 
                                 <h1 class="order-title">Venta: {{ $sale->sale_number }}</h1>
-                                <p class="order-subtitle">Fecha de venta: {{ $sale->created_at->format('d - m - Y') }}</p>
+                                <p class="order-subtitle">Fecha de venta: {{ $sale->created_at->format('d/m/Y H:i') }}</p>
 
                             </div>
 
@@ -86,22 +86,22 @@
                                         @endphp
 
                                         <div class="info-row">
-                                            <span class="info-label">FECHA DE CREACIÓN:</span>
-                                            <span class="info-value">{{ $sale->created_at->format('d - m - Y') }}</span>
+                                            <span class="info-label">Fecha de venta:</span>
+                                            <span class="info-value">{{ $sale->created_at->format('d/m/Y') }}</span>
                                         </div>
 
                                         <div class="info-row">
-                                            <span class="info-label">CLIENTE:</span>
+                                            <span class="info-label">Nombre del cliente:</span>
                                             <span class="info-value">{{ $sale->client->name }}</span>
                                         </div>
 
                                         <div class="info-row">
-                                            <span class="info-label">PRODUCTOS:</span>
+                                            <span class="info-label">Productos:</span>
                                             <span class="info-value">{{ $sale->details->count() . " " . $number_products }}</span>
                                         </div>
 
                                         <div class="info-row">
-                                            <span class="info-label">TOTAL:</span>
+                                            <span class="info-label">Total:</span>
                                             <span class="info-value total-value">${{ number_format($sale->total, 2) }}</span>
                                         </div>
 

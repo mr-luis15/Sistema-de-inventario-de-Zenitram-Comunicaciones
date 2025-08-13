@@ -34,7 +34,7 @@
                             <div class="order-info">
 
                                 <h1 class="order-title">Pedido: {{ $order->order_number }}</h1>
-                                <p class="order-subtitle">Fecha de pedido: {{ $order->created_at->format('d - m - Y') }}</p>
+                                <p class="order-subtitle">Fecha de pedido: {{ $order->created_at->format('d/m/Y H:i') }}</p>
 
                             </div>
 
@@ -93,23 +93,23 @@
                                             @endphp
 
                                             <div class="info-row">
-                                                <span class="info-label">FECHA DE CREACIÓN:</span>
-                                                <span class="info-value">{{ $order->created_at->format('d - m - Y') }}</span>
+                                                <span class="info-label">Fecha de pedido:</span>
+                                                <span class="info-value">{{ $order->created_at->format('d/m/Y') }}</span>
                                             </div>
 
                                             <div class="info-row">
-                                                <span class="info-label">CLIENTE:</span>
+                                                <span class="info-label">Nombre del cliente:</span>
                                                 <span class="info-value">{{ $order->client->name }}</span>
                                             </div>
 
                                             <div class="info-row">
-                                                <span class="info-label">PRODUCTOS:</span>
+                                                <span class="info-label">Productos:</span>
                                                 <span
                                                     class="info-value">{{ $order->details->count() . ' ' . $number_products }}</span>
                                             </div>
 
                                             <div class="info-row">
-                                                <span class="info-label">TOTAL:</span>
+                                                <span class="info-label">Total:</span>
                                                 <span
                                                     class="info-value total-value">${{ number_format($order->total, 2) }}</span>
                                             </div>
