@@ -136,11 +136,13 @@
                                                     <i class="fas fa-edit"></i>
                                                 </button>
 
+                                                {{--
                                                 <button class="action-btn btn btn-sm btn-outline-danger delete-button"
                                                     data-status="{{ $order->status }}" data-id="{{ $order->id }}">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
-
+                                                --}}
+                                                
                                             </div>
                                         </td>
 

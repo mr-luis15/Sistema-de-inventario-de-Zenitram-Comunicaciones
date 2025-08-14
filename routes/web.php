@@ -14,6 +14,8 @@ use App\Http\Controllers\PlanController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReturnController;
 use App\Http\Controllers\SuscriptionController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Http\Controllers\SupplierController;
@@ -174,8 +176,18 @@ Route::middleware('auth', 'admin', 'active')->group(function () {
 
     // Inventory routes
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
-    Route::post('/inventory/export-pdf', [InventoryController::class, 'export'])->name('export-PDF');
-    
+    Route::post('/inventory/export-pdf', [ReportController::class, 'generateSalesPDF'])->name('export-PDF');
+
+
+
+    // Returns routes
+    Route::get('/returns', [ReturnController::class, 'index'])->name('returns');
+    Route::get('/returns/create', [ReturnController::class, 'create'])->name('create.return');
+    Route::get('/returns/{return}', [ReturnController::class, 'info'])->name('return.info');
+    Route::post('/returns', [ReturnController::class, 'store']);
+    Route::get('/returns/return/{return}', [ReturnController::class, 'info'])->name('return.info');
+    Route::get('/returns/edit/{return}', [ReturnController::class, 'edit'])->name('return.edit');
+    Route::patch('/returns/{return}', [ReturnController::class, 'modifyStatus']);
 
 
 

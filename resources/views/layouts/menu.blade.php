@@ -61,6 +61,11 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link" href="{{ route('returns') }}">
+                        <i class="fas fa-backward"></i> <span>Devoluciones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="{{ route('inventory') }}">
                         <i class="fas fa-warehouse"></i> <span>Inventario</span>
                     </a>

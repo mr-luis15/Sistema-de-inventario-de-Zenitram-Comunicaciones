@@ -25,13 +25,13 @@ class InventoryMovement extends Model
         'product_id',
         'order_id',
         'sale_id',
+        'return_id',
         'user_id',
         'quantity',
         'stock_before',
         'stock_after',
         'reason',
         'type',
-        'balance',
         'movement_date',
     ];
 
@@ -44,6 +44,11 @@ class InventoryMovement extends Model
     public function sale()
     {
         return $this->belongsTo(Sale::class, 'sale_id');
+    }
+
+    public function return()
+    {
+        return $this->belongsTo(Returns::class, 'return_id');
     }
 
     public function product()

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\InventoryMovement;
 use App\Models\Product;
+use App\Models\Returns;
 use App\Models\Sale;
 
 class InventoryController extends Controller
@@ -20,6 +21,10 @@ class InventoryController extends Controller
 
         if ($request->filled('sale')) {
             $movements->where('sale_id', $request->sale);
+        }
+
+        if ($request->filled('return')) {
+            $movements->where('return_id', $request->return);
         }
 
         if ($request->filled('type')) {
@@ -42,6 +47,7 @@ class InventoryController extends Controller
         // Obtener datos para los selects
         $products = Product::select('id', 'name')->get();
         $sales = Sale::select('id', 'sale_number')->get();
+        $returns = Returns::select('id', 'return_number')->get();
 
         // Generar años disponibles (desde el primer movimiento hasta el año actual)
         $years = $this->getAvailableYears();
@@ -64,7 +70,7 @@ class InventoryController extends Controller
 
         $movements = $movements->orderBy('id', 'desc')->paginate(6)->appends($request->query());
 
-        return view('modules.inventory.movements', compact('movements', 'products', 'sales', 'years', 'months'));
+        return view('modules.inventory.movements', compact('movements', 'products', 'sales', 'returns', 'years', 'months'));
     }
 
     /**

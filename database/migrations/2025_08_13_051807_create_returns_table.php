@@ -35,12 +35,14 @@ return new class extends Migration
         Schema::create('returns', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->string('return_number');
             $table->foreignId('sale_id')->constrained('sales')->onDelete('restrict')->onUpdate('cascade');
             $table->foreignId('client_id')->constrained('users')->onDelete('restrict')->onUpdate('cascade');
-            $table->foreignId('aprobed_by')->constrained('users')->onDelete('restrict')->onUpdate('cascade');
-            $table->enum('status', ['aprobado', 'no aprobado', 'pendiente']);
+            $table->foreignId('approved_by')->nullable()->constrained('users')->onDelete('restrict')->onUpdate('cascade');
+            $table->datetime('approved_at')->nullable();
+            $table->enum('status', ['aprobado', 'rechazado', 'pendiente'])->default('pendiente');
+            $table->decimal('total', 10, 2)->nullable();
             $table->text('reason');
-            $table->decimal('total', 10, 2);
             $table->softDeletes();
         });
 
@@ -50,6 +52,7 @@ return new class extends Migration
             $table->foreignId('return_id')->constrained('returns')->onDelete('cascade')->onUpdate('cascade');
             $table->foreignId('product_id')->constrained('products')->onDelete('restrict')->onUpdate('cascade');
             $table->integer('quantity_returned');
+            $table->decimal('unit_price', 10, 2);
             $table->decimal('subtotal', 10, 2);
         });
     }
