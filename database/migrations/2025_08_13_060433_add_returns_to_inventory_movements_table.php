@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('inventory_movements', function (Blueprint $table) {
-            $table->foreignId('return_id')->nullable()->constrained('returns')->onDelete('restrict')->onUpdate('cascade')->after('order_id');
+            $table->foreignId('return_id')->nullable()->constrained('returns')->onDelete('restrict')->onUpdate('cascade')->after('sale_id');
         });
     }
 

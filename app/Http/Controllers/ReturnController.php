@@ -22,7 +22,7 @@ class ReturnController extends Controller
     public function index(Request $request)
     {
         $returns = Returns::query();
-        
+
         if ($request->filled('search')) {
             $returns->where('return_number', $request->input('search'));
         }
@@ -122,6 +122,9 @@ class ReturnController extends Controller
         $validated = $request->validated();
         $status = $validated['status'];
 
+        // return response()->json($return->details[0]->saleDetail->product_id);
+
+
         if ($status === Returns::STATUS_APROBADO) {
 
             try {
@@ -131,24 +134,24 @@ class ReturnController extends Controller
                     foreach ($return->details as $detail) {
 
                         $saleId = $return->sale_id;
-                        $productId = $detail->product_id;
+                        $productId = $detail->saleDetail->product_id;
                         $product = Product::findOrFail($productId);
 
 
-                        $soldQuantity = SaleDetails::where('sale_id', $saleId)
+                        $soldQuantity = SaleDetails::where('sale_id', $saleId)->where('product_id', $productId)->value('quantity');
+
+
+                        $saleDetailIds = SaleDetails::where('sale_id', $saleId)
                             ->where('product_id', $productId)
-                            ->sum('quantity');
+                            ->pluck('id');
 
 
-
-
-                        // CORRECCIÓN: Consultar en los detalles de devolución, no en la tabla Returns
                         $alreadyReturnedQuantity = ReturnDetails::whereHas('return', function ($query) use ($saleId, $return) {
                             $query->where('sale_id', $saleId)
                                 ->where('status', 'aprobado')
                                 ->where('id', '!=', $return->id);
                         })
-                            ->where('product_id', $productId)
+                            ->whereIn('sale_details_id', $saleDetailIds)
                             ->sum('quantity_returned');
 
 
@@ -164,7 +167,7 @@ class ReturnController extends Controller
                         InventoryMovement::create([
                             'return_id' => $return->id,
                             'user_id' => Auth::id(),
-                            'product_id' => $detail->product_id,
+                            'product_id' => $product->id,
                             'type' => InventoryMovement::TYPE_ENTRADA,
                             'quantity' => $newQuantity,
                             'stock_before' => $product->stock,
@@ -178,18 +181,22 @@ class ReturnController extends Controller
 
 
                     $return->update([
-                        'status'       => Returns::STATUS_APROBADO,
-                        'approved_by'  => Auth::id(),
-                        'approved_at'  => now(),
+                        'status' => Returns::STATUS_APROBADO,
+                        'approved_by' => Auth::id(),
+                        'approved_at' => now(),
                     ]);
                 });
 
 
+                
 
                 return response()->json([
                     'error'   => false,
                     'message' => 'Devolución aprobada correctamente.',
                 ], 200);
+
+
+
             } catch (\Exception $e) {
 
                 return response()->json([

@@ -114,7 +114,7 @@
                                     
                                     <tr>
                                         <td>{{ $return->return_number }}</td>
-                                        <td>{{ $return->client->name }}</td>
+                                        <td>{{ $return->sale->client->name }}</td>
                                         <td>{{ $return->created_at->format('d/m/Y H:i') }}</td>
                                         <td>{{ optional($return->approved_at)->format('d/m/Y H:i') ?? 'No aprobado aún' }}</td>
                                         <td>${{ $return->total }}</td>

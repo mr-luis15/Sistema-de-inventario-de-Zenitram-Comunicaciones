@@ -35,8 +35,8 @@
 
             <div class="mb-6">
                 <h3 class="text-md font-semibold text-gray-700 mb-2">Cliente</h3>
-                <p id="client-name" class="text-sm text-gray-600">{{ $return->client->name }}</p>
-                <p id="client-email" class="text-sm text-gray-500">{{ $return->client->email }}</p>
+                <p id="client-name" class="text-sm text-gray-600">{{ $return->sale->client->name }}</p>
+                <p id="client-email" class="text-sm text-gray-500">{{ $return->sale->client->email }}</p>
             </div>
 
             <table class="w-full text-sm mb-6">
@@ -51,7 +51,7 @@
                 <tbody>
                     @foreach ($return->details as $detail)
                         <tr class="border-b">
-                            <td id="detail-product-name" class="p-2">{{ $detail->product->name }}</td>
+                            <td id="detail-product-name" class="p-2">{{ $detail->saleDetail->product->name }}</td>
                             <td id="detail-quantity" class="p-2">{{ $detail->quantity_returned }}</td>
                             <td id="detail-unit-price" class="p-2">${{ number_format($detail->unit_price, 2) }}</td>
                             <td id="detail-subtotal" class="p-2">${{ number_format($detail->quantity * $detail->unit_price, 2) }}</td>

@@ -103,9 +103,7 @@
 
                                         @php
 
-                                            $return->details->count() > 1
-                                                ? ($number_products = 'productos')
-                                                : ($number_products = 'producto');
+                                            $return->details->count() > 1 ? ($number_products = 'productos') : ($number_products = 'producto');
 
                                         @endphp
 
@@ -116,7 +114,7 @@
 
                                         <div class="info-row">
                                             <span class="info-label">Nombre del cliente:</span>
-                                            <span class="info-value">{{ $return->client->name }}</span>
+                                            <span class="info-value">{{ $return->sale->client->name }}</span>
                                         </div>
 
                                         @if ($return->sale)
@@ -168,7 +166,7 @@
                                                 <tr class="table-row">
                                                     <td class="table-cell">
                                                         <div class="product-name">
-                                                            {{ $detail->product->name ?? 'Producto eliminado' }}</div>
+                                                            {{ $detail->saleDetail->product->name ?? 'Producto eliminado' }}</div>
                                                     </td>
 
                                                     <td class="table-cell quantity-cell">

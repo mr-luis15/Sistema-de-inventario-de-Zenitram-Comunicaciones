@@ -116,10 +116,7 @@ function addProductToList() {
 
 
     // Agregamos el objeto al array de objetos
-    productsData.push({
-        id: productId,
-        quantity: cantidadSolicitada
-    });
+    productsData.push({ id: productId, quantity: cantidadSolicitada });
 
 
 
@@ -204,11 +201,12 @@ async function addOrder() {
         products: productsData
     };
 
-    console.log(saleData);
 
     if (areAllFieldsFilled(saleData)) {
         return;
     }
+
+    console.log(saleData);
 
     const response = await createResource(saleData, module, csrfToken);
 

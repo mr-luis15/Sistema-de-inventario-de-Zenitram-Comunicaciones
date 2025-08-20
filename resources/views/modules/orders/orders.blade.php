@@ -39,12 +39,10 @@
                                 <option value="">Todos los clientes</option>
 
                                 @foreach ($clients as $client)
-
                                     <option value="{{ $client->id }}"
                                         {{ request('client') == $client->id ? 'selected' : '' }}>
                                         {{ $client->name }}
                                     </option>
-
                                 @endforeach
 
                             </select>
@@ -107,6 +105,7 @@
                                 </tr>
                             </thead>
                             <tbody>
+
                                 @forelse ($orders as $order)
                                     @php
 
@@ -142,7 +141,7 @@
                                                     <i class="fas fa-trash"></i>
                                                 </button>
                                                 --}}
-                                                
+
                                             </div>
                                         </td>
 

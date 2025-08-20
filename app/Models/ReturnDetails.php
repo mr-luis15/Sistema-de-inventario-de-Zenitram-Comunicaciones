@@ -6,21 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class ReturnDetails extends Model
 {
-    protected $fillable = [
-        'return_id',
-        'product_id',
-        'quantity_returned',
-        'unit_price',
-        'subtotal'
-    ];
+    protected $fillable = ['return_id', 'sale_details_id', 'quantity_returned', 'unit_price', 'subtotal'];
 
-    public function product()
-    {
-        return $this->belongsTo(Product::class, 'product_id');
+    public function saleDetail() {
+        return $this->belongsTo(SaleDetails::class, 'sale_details_id');
     }
 
-    public function return()
-    {
+    public function return() {
         return $this->belongsTo(Returns::class, 'return_id');
     }
 }

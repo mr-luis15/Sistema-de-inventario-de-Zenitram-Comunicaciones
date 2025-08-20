@@ -10,7 +10,6 @@ class Suscription extends Model
 {
     use SoftDeletes;
 
-
     protected $fillable = [
         'suscription_number', 'client_id',
         'plan_id', 'folio', 'status', 'start_date', 'end_date'
@@ -21,12 +20,10 @@ class Suscription extends Model
         'end_date' => 'datetime'
     ];
 
-
     public function plan()
     {
         return $this->belongsTo(Plan::class);
     }
-
 
     public function client()
     {

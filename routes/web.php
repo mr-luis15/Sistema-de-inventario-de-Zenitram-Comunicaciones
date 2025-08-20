@@ -169,7 +169,6 @@ Route::middleware('auth', 'admin', 'active')->group(function () {
     Route::put('/sales/{sale}', [SaleController::class, 'update']);
     Route::get('/sales/sale/{sale}', [SaleController::class, 'sale'])->name('sale');
     Route::get('/sales/by-order/{order}', [SaleController::class, 'getSaleByOrder'])->name('sale.by.order');
-    Route::get('/sales/invoice/{sale}', [SaleController::class, 'getInvoiceData']);
 
 
 

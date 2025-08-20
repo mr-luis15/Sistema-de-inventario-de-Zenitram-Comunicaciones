@@ -30,7 +30,7 @@
                     <div class="row g-2 align-items-center">
                         <div class="col-auto">
                             <input type="text"style="width: 380px" name="search" class="form-control"
-                                   placeholder="Buscar por nombre, correo eletrocino o telefono"
+                                   placeholder="Buscar por nombre, correo eletrocino, telefono o prefijo"
                                    value="{{ request('search') }}">
                         </div>
 
@@ -89,6 +89,7 @@
                                     <th>Nombre</th>
                                     <th>Correo electróncio</th>
                                     <th>Estado</th>
+                                    <th>Prefijo</th>
                                     <th>Teléfono</th>
                                     <th>Rol</th>
                                     <th>Acciones</th>
@@ -102,6 +103,7 @@
                                         <td> {{ $user->name }} </td>
                                         <td> {{ $user->email }} </td>
                                         <x-status> {{ $user->status }} </x-status>
+                                        <td>{{ $user->prefix }}</td>
                                         <x-phone> {{ $user->phone }} </x-phone>
                                         <td> {{ $user->role }} </td>
                                         <td>

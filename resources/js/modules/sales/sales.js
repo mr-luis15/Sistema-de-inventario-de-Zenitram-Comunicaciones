@@ -40,10 +40,6 @@ document.addEventListener('DOMContentLoaded', function () {
       document.getElementById('reportForm').submit();
    });
 
-   // Limpiar filtros
-   document.getElementById('clear-search').addEventListener('click', function () {
-      window.location.href = "{{ route('sales') }}";
-   });
 
    // Actualizar contadores cuando se aplican filtros
    const filterInputs = document.querySelectorAll('#filterForm input, #filterForm select');

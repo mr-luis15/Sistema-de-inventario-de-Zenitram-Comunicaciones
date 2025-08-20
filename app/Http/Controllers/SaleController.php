@@ -136,7 +136,7 @@ class SaleController extends Controller
 
 
     // Metodo para generar  uns factura
-    public function generateInvoice(Sale $sale) 
+    public function generateInvoice(Sale $sale)
     {
         // Metodo to generte a invoice
     }

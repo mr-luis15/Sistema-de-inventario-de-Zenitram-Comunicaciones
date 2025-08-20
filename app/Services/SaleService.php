@@ -30,12 +30,7 @@ class SaleService
 
     public static function storeSaleFromOrder($order)
     {
-
-        // Primero comprobamos si hay suficiente stock
-        // de los productos para poder restarlo
-
         return DB::transaction(function () use ($order) {
-
             $sale = Sale::create([
                 'order_id' => $order->id,
                 'client_id' => $order->client_id,
@@ -44,9 +39,7 @@ class SaleService
                 'sale_number' => self::generateSaleNumber()
             ]);
 
-
             foreach ($order->details as $details) {
-
                 SaleDetails::create([
                     'sale_id' => $sale->id,
                     'product_id' => $details->product_id,
@@ -55,12 +48,7 @@ class SaleService
                     'subtotal' => $details->subtotal
                 ]);
 
-
-                // Aqui hacemos la logica para registrar
-                // el movimiento del inventario
-
                 $product = Product::find($details->product_id);
-
                 InventoryMovement::create([
                     'user_id' => Auth::id(),
                     'sale_id' => $sale->id,
@@ -75,7 +63,6 @@ class SaleService
                 $product->decrement('stock', $details->quantity);
                 $product->save();
             }
-
             return $sale;
         });
     }

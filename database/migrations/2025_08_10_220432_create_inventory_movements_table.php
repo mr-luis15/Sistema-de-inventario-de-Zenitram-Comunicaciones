@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('product_id')->constrained('products')->onDelete('restrict')->onUpdate('cascade');
             $table->foreignId('sale_id')->nullable()->constrained('sales')->onDelete('restrict');
-            $table->foreignId('order_id')->nullable()->constrained('orders')->onDelete('restrict');
             $table->foreignId('user_id')->constrained('users')->onDelete('restrict')->onUpdate('cascade');
             $table->enum('type', ['entrada', 'salida']);
             $table->string('reason');

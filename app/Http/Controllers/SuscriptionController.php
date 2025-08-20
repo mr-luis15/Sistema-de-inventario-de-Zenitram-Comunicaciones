@@ -17,8 +17,6 @@ class SuscriptionController extends Controller
     {
         $suscriptions = Suscription::query();
 
-        // return $request;
-
         if ($request->filled('search')) {
 
             $suscriptions->where(function ($query) use ($request) {

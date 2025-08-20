@@ -10,14 +10,7 @@ class OrderDetails extends Model
     // use SoftDeletes;
 
     protected $table = 'order_details';
-
-    protected $fillable = [
-      'order_id',
-      'product_id',
-      'quantity',
-      'unit_price',
-      'subtotal',
-    ];
+    protected $fillable = ['order_id', 'product_id', 'quantity', 'unit_price', 'subtotal',];
 
     public function order()
     {
@@ -28,5 +21,4 @@ class OrderDetails extends Model
     {
         return $this->belongsTo(Product::class);
     }
-
 }

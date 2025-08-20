@@ -17,13 +17,13 @@ class ServiceController extends Controller
     {
         $services = Service::query();
 
-        
+
         if ($request->filled('search')) {
             $services->where(function ($query) use ($request) {
                 $query->where('address', 'like', '%' . $request->search . '%');
             });
         }
-        
+
 
         if ($request->filled('client')) {
             $services->where('client_id', $request->client);
@@ -53,7 +53,6 @@ class ServiceController extends Controller
 
     public function modifyStatus(Request $request, Service $service)
     {
-
         $validated = $request->validate([
             'status' => 'required',
             'collaborator_observations' => 'nullable|string',
@@ -61,10 +60,7 @@ class ServiceController extends Controller
             'scheduled_time' => 'nullable|date_format:H:i'
         ]);
 
-        // return response()->json(['status' => $service->status]);
-
-        if ($service->status !== 'pendiente' && $service->status !== 'reprogramado')
-        {
+        if ($service->status !== 'pendiente' && $service->status !== 'reprogramado') {
             $status = 400;
             $response = [
                 'message' => 'Este servicio ya fue procesado',
@@ -81,26 +77,16 @@ class ServiceController extends Controller
             $service->collaborator_observations = $validated['collaborator_observations'];
             $service->completed_at = now();
 
-
-            if ($service->save())
-            {
+            if ($service->save()) {
                 $status = 200;
-                $response = [
-                    'error' => false,
-                    'message' => 'El servicio ha sido marcado como completado',
-                    'service' => $service
-                ];
+                $response = ['error' => false, 'message' => 'El servicio ha sido marcado como completado', 'service' => $service];
             } else {
                 $status = 400;
-                $response = [
-                    'error' => true,
-                    'message' => 'Error al marcar el servicio'
-                ];
+                $response = ['error' => true, 'message' => 'Error al marcar el servicio'];
             }
 
             return response()->json($response, $status);
         }
-
 
         if ($validated['status'] === 'reprogramado') {
 
@@ -109,38 +95,23 @@ class ServiceController extends Controller
             $scheduled_at = $validated['scheduled_date'] . ' ' . $validated['scheduled_time'] . ':00';
             $service->scheduled_at = $scheduled_at;
 
-
-            if (!Carbon::parse($service->scheduled_at)->isAfter(Carbon::today()))
-            {
+            if (!Carbon::parse($service->scheduled_at)->isAfter(Carbon::today())) {
                 $status = 400;
-                $response = [
-                    'error' => true,
-                    'message' => 'No puedes reprogramar el servicio a una fecha anterior a la fecha actual',
-                ];
+                $response = ['error' => true, 'message' => 'No puedes reprogramar el servicio a una fecha anterior a la fecha actual'];
 
                 return response()->json($response, $status);
             }
 
-
-            if ($service->save())
-            {
+            if ($service->save()) {
                 $status = 200;
-                $response = [
-                    'error' => false,
-                    'message' => 'El servicio ha sido marcado como reprogramado'
-                ];
+                $response = ['error' => false, 'message' => 'El servicio ha sido marcado como reprogramado'];
             } else {
                 $status = 400;
-                $response = [
-                    'error' => true,
-                    'message' => 'Error al marcar el servicio'
-                ];
+                $response = ['error' => true, 'message' => 'Error al marcar el servicio'];
             }
 
             return response()->json($response, $status);
-
         }
-
 
         if ($validated['status'] === 'cancelado') {
             $service->status = $validated['status'];
@@ -148,19 +119,11 @@ class ServiceController extends Controller
 
             if ($result) {
                 $status = 200;
-                $response = [
-                    'error' => false,
-                    'message' => 'El servicio ha sido cancelado',
-                    'serviceStatus' => $service->status
-                ];
+                $response = ['error' => false, 'message' => 'El servicio ha sido cancelado', 'serviceStatus' => $service->status];
             } else {
                 $status = 400;
-                $response = [
-                    'error' => true,
-                    'message' => 'Error al cancelar el servicio'
-                ];
+                $response = ['error' => true, 'message' => 'Error al cancelar el servicio'];
             }
-
             return response()->json($response, $status);
         }
     }
@@ -173,7 +136,6 @@ class ServiceController extends Controller
         $validated = $request->validated();
         $scheduled_at = $validated['scheduled_date'] . ' ' . $validated['scheduled_time'] . ':00';
 
-
         if (!Carbon::parse($scheduled_at)->isAfter(Carbon::today()))
         {
             $status = 400;
@@ -184,7 +146,6 @@ class ServiceController extends Controller
 
             return response()->json($response, $status);
         }
-
 
         $service = Service::create([
             'client_id' => $validated['client_id'],
@@ -265,8 +226,7 @@ class ServiceController extends Controller
 
 
 
-    public function update(UpdateServiceRequest $request, Service $service)
-    {
+    public function update(UpdateServiceRequest $request, Service $service) {
         $validated = $request->validated();
         $scheduled_at = $validated['scheduled_date'] . ' ' . $validated['scheduled_time'] . ':00';
 
@@ -277,7 +237,6 @@ class ServiceController extends Controller
                 'error' => true,
                 'message' => 'No puedes programar un servicio a una fecha anterior a la fecha actual',
             ];
-
             return response()->json($response, $status);
         }
 
@@ -298,7 +257,6 @@ class ServiceController extends Controller
             $status = 400;
             $error = true;
         }
-
 
         return response()->json([
             'error' => $error,

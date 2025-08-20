@@ -74,22 +74,20 @@ class OrderController extends Controller
     public function update(UpdateOrderRequest $request, Order $order)
     {
         $validated = $request->validated();
+
+        if ($order->status !== 'pendiente') {
+            $status = 400;
+            $response = ['error' => true, 'message' => 'Este pedido ya fue pprocesado. No puedes modificarlo'];
+            return response()->json($response, $status);
+        }
+
         $order = OrderService::updateOrder($order, $validated);
 
         if ($order) {
-            $response = [
-                'message' => 'Se actualizó la venta',
-                'error' => false,
-                'order' => $order
-            ];
-
+            $response = ['message' => 'Se actualizó la venta', 'error' => false, 'order' => $order];
         } else {
-            $response = [
-                'message' => 'HUbo un error',
-                'error' => true
-            ];
+            $response = ['message' => 'HUbo un error', 'error' => true];
         }
-
         return response()->json($response);
     }
 
@@ -98,87 +96,45 @@ class OrderController extends Controller
 
 
 
-    public function changeStatus(UpdateStatusRequest $request, Order $order)
-    {
+    public function changeStatus(UpdateStatusRequest $request, Order $order) {
         $status = $request->validated()['status'];
-
-
         if ($order->status !== 'pendiente') {
             $response = ['error' => true, 'message' => 'Este pedido ya fue procesado. No puedes modificarlo'];
             return response()->json($response, 200);
         }
 
-
         if ($status === 'rechazado') {
-
             $order->status = $status;
             $order->save();
-
-            $response = [
-                'message' => 'El pedido ha sido marcado como rechazado exitosamente',
-                'error' => false,
-                'status' => $status
-            ];
-
+            $response = ['message' => 'El pedido ha sido marcado como rechazado exitosamente', 'error' => false, 'status' => $status];
             return response()->json($response, 200);
         }
 
-
-        // Si la ejecución llega hasta aqui significa que el pedido
-        // esta en visperas de ser aprobado y que cuenta con el
-        // estatus de pendiente
-
-
-        // 1. Primero comprobamos si los productos
-        // tienen el stock suficiente para descontarse
+        // 1. Primero comprobamos si los productos tienen el stock suficiente para descontarse
         $errors = [];
-
         foreach ($order->details as $detail) {
             $product = Product::find($detail->product_id);
-
-            if ($product->stock < $detail->quantity)
-            {
+            if ($product->stock < $detail->quantity) {
                 $errors[$product->name] = ['El producto ' . $product->name . ' no cuenta con el stock suficiente'];
             };
         }
 
-        if (count($errors) > 0)
-        {
-            $response = [
-                'message' => 'No hay suficiente stock en los productos',
-                'error' => true,
-                'errors' => $errors
-            ];
-
+        if (count($errors) > 0) {
+            $response = ['message' => 'No hay suficiente stock en los productos', 'error' => true, 'errors' => $errors];
             return response()->json($response, 422);
         }
 
-
         // 2. Intentaremos crear la venta
         $sale = SaleService::storeSaleFromOrder($order);
-
-        if (!$sale)
-        {
-            $response = [
-                'message' => 'No se ha podido generar la venta exitosamente',
-                'error' => true
-            ];
-
+        if (!$sale) {
+            $response = ['message' => 'No se ha podido generar la venta exitosamente', 'error' => true];
             return response()->json($response, 400);
         }
-
 
         $order->status = $status;
         $order->accepted_at = now()->toDateString();
         $order->save();
-
-        $response = [
-            'message' => 'Se ha generado una venta exitosamente',
-            'error' => false,
-            'status' => $status,
-            'sale_id' => $sale->id
-        ];
-
+        $response = ['message' => 'Se ha generado una venta exitosamente', 'error' => false, 'status' => $status, 'sale_id' => $sale->id];
         return response()->json($response, 200);
     }
 

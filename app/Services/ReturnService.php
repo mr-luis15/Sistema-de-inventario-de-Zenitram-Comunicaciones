@@ -22,6 +22,10 @@ class ReturnService
     }
 
 
+
+
+
+
     public static function storeReturn($data)
     {
         return DB::transaction(function () use ($data) {
@@ -38,7 +42,6 @@ class ReturnService
             $return = Returns::create([
                 'return_number' => self::generateReturnNumber(),
                 'sale_id' => $sale->id,
-                'client_id' => $sale->client_id,
                 'reason' => $data['reason'],
                 'status' => Returns::STATUS_PENDIENTE,
             ]);
@@ -47,14 +50,15 @@ class ReturnService
 
             foreach ($products as $product) {
 
-                $price = Product::where(['id' => $product['id']])->value('price');
-                $subtotal = intval($product['quantity']) * $price;
+                $saleDetail = SaleDetails::where('sale_id', $sale->id)->where('product_id', $product['id'])->first();
+                $subtotal = intval($product['quantity']) * $saleDetail->unit_price;
+
 
                 ReturnDetails::create([
                     'return_id' => $return->id,
-                    'product_id' => $product['id'],
+                    'sale_details_id' => $saleDetail->id,
                     'quantity_returned' => $product['quantity'],
-                    'unit_price' => $price,
+                    'unit_price' => $saleDetail->unit_price,
                     'subtotal' => $subtotal
                 ]);
 
@@ -67,6 +71,9 @@ class ReturnService
             return $return;
         });
     }
+
+
+
 
 
     public function veirifyIfReturnIsValid($data)

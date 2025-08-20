@@ -86,9 +86,7 @@
 
                                             @php
 
-                                                $order->details->count() > 1
-                                                    ? ($number_products = 'productos')
-                                                    : ($number_products = 'producto');
+                                                $order->details->count() > 1 ? ($number_products = 'productos') : ($number_products = 'producto');
 
                                             @endphp
 

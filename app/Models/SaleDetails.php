@@ -8,22 +8,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class SaleDetails extends Model
 {
     use SoftDeletes;
+    protected $fillable = ['sale_id', 'product_id', 'quantity', 'unit_price', 'subtotal'];
 
-    protected $fillable = [
-        'sale_id',
-        'product_id',
-        'quantity',
-        'unit_price',
-        'subtotal',
-    ];
-
-    public function product()
-    {
+    public function product() {
         return $this->belongsTo(Product::class);
     }
 
-    public function sale()
-    {
+    public function sale() {
         return $this->belongsTo(Sale::class);
     }
 }

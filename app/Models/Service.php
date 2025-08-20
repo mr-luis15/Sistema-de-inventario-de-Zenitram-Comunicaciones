@@ -9,16 +9,11 @@ class Service extends Model
 {
     use SoftDeletes;
 
-
     protected $fillable = [
-        'client_id',
-        'collaborator_id',
-        'address',
-        'completed_at',
-        'status',
-        'client_observations',
-        'collaborator_observations',
-        'scheduled_at',
+        'client_id', 'collaborator_id',
+        'address', 'completed_at',
+        'status', 'client_observations',
+        'collaborator_observations', 'scheduled_at',
     ];
 
     protected $casts = [
