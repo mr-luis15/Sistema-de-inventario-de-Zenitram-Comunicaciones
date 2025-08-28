@@ -6,12 +6,13 @@ use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\Sale;
 use App\Models\User;
+use App\Models\Returns; // <-- Asegúrate de importar el modelo correcto (ajusta el nombre según tu proyecto)
 use Carbon\Carbon;
 
 class ReportController extends Controller
 {
     /**
-     * Generar PDF de ventas con filtros específicos
+     * Generar PDF de ventas y devoluciones con filtros específicos
      */
     public function generateSalesPDF(Request $request)
     {
@@ -27,51 +28,106 @@ class ReportController extends Controller
 
         $format = $request->format ?? 'download';
 
-        // Construir query con los mismos filtros de la vista
-        $query = Sale::with(['client', 'details.product']);
+        /*
+        |--------------------------------------------------------------------------
+        | Ventas
+        |--------------------------------------------------------------------------
+        */
+        $salesQuery = Sale::with(['client', 'details.product']);
 
-        // Aplicar filtros
+        // Filtros de ventas
         if ($request->filled('search')) {
-            $query->where('sale_number', 'like', '%' . $request->search . '%');
+            $salesQuery->where('sale_number', 'like', '%' . $request->search . '%');
         }
 
         if ($request->filled('client')) {
-            $query->where('client_id', $request->client);
+            $salesQuery->where('client_id', $request->client);
         }
 
         if ($request->filled('status')) {
-            $query->where('status', $request->status);
+            $salesQuery->where('status', $request->status);
         }
 
         if ($request->filled('year')) {
-            $query->whereYear('created_at', $request->year);
+            $salesQuery->whereYear('created_at', $request->year);
         }
 
         if ($request->filled('month') && $request->filled('year')) {
-            $query->whereMonth('created_at', $request->month);
+            $salesQuery->whereMonth('created_at', $request->month);
         }
 
-        // Ordenar por fecha descendente
-        $sales = $query->orderBy('created_at', 'desc')->get();
+        $sales = $salesQuery->orderBy('created_at', 'desc')->get();
 
-        // Calcular estadísticas
+        // Estadísticas de ventas
         $totalSales = $sales->sum('total');
         $salesCount = $sales->count();
         $averageTicket = $salesCount > 0 ? $totalSales / $salesCount : 0;
 
-        // Obtener nombre del cliente para el reporte (si se filtró por uno específico)
+        /*
+        |--------------------------------------------------------------------------
+        | Devoluciones
+        |--------------------------------------------------------------------------
+        */
+        $returnsQuery = Returns::with(['sale.client', 'details.saleDetail']); 
+        // Ajusta las relaciones según tu modelo Return_
+
+        // Aplicar mismos filtros
+        if ($request->filled('search')) {
+            $returnsQuery->where('return_number', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->filled('client')) {
+            $returnsQuery->whereHas('sale', function ($q) use ($request) {
+                $q->where('client_id', $request->client);
+            });
+        }
+
+        if ($request->filled('status')) {
+            $returnsQuery->where('status', $request->status);
+        }
+
+        if ($request->filled('year')) {
+            $returnsQuery->whereYear('created_at', $request->year);
+        }
+
+        if ($request->filled('month') && $request->filled('year')) {
+            $returnsQuery->whereMonth('created_at', $request->month);
+        }
+
+        $returns = $returnsQuery->orderBy('created_at', 'desc')->get();
+
+        // Estadísticas de devoluciones
+        $totalReturns = $returns->sum('total');
+        $returnsCount = $returns->count();
+        $averageReturn = $returnsCount > 0 ? $totalReturns / $returnsCount : 0;
+
+        /*
+        |--------------------------------------------------------------------------
+        | Cliente filtrado
+        |--------------------------------------------------------------------------
+        */
         $clientName = null;
         if ($request->filled('client')) {
             $client = User::find($request->client);
             $clientName = $client ? $client->name : null;
         }
 
-        // Preparar datos para la vista
+        /*
+        |--------------------------------------------------------------------------
+        | Preparar datos para la vista
+        |--------------------------------------------------------------------------
+        */
         $data = [
             'sales' => $sales,
             'totalSales' => $totalSales,
             'salesCount' => $salesCount,
             'averageTicket' => $averageTicket,
+
+            'returns' => $returns,
+            'totalReturns' => $totalReturns,
+            'returnsCount' => $returnsCount,
+            'averageReturn' => $averageReturn,
+
             'filters' => [
                 'search' => $request->search,
                 'client' => $clientName,
@@ -82,10 +138,13 @@ class ReportController extends Controller
             ]
         ];
 
-        // Generar PDF
+        /*
+        |--------------------------------------------------------------------------
+        | Generar PDF
+        |--------------------------------------------------------------------------
+        */
         $pdf = PDF::loadView('modules.inventory.reports.report-pdf-sales', $data);
 
-        // Configurar para impresión
         $pdf->setPaper('A4', 'portrait')
             ->setOptions([
                 'isHtml5ParserEnabled' => true,
@@ -97,10 +156,8 @@ class ReportController extends Controller
                 'margin_left' => 10,
             ]);
 
-        // Generar nombre del archivo
         $filename = $this->generateSalesFilename($request);
 
-        // Retornar según formato
         if ($format === 'view') {
             return $pdf->stream($filename);
         }

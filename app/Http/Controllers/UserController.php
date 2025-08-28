@@ -6,8 +6,6 @@ use App\Http\Requests\Create\CreateUserRequest;
 use App\Http\Requests\Delete\DeleteUserRequest;
 use App\Http\Requests\Update\UpdateUserRequest;
 use App\Models\User;
-use Exception;
-use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -43,6 +41,8 @@ class UserController extends Controller
 
 
 
+
+
     public function list(): JsonResponse
     {
         $users = User::all();
@@ -52,7 +52,6 @@ class UserController extends Controller
 
 
 
-    // Este metodo será utilizado para intentar obtener los clientes que no tienen un servicio asignado
     public function clientsWithoutServices(): JsonResponse
     {
         $clients = User::where('role', 'cliente')->whereDoesntHave('suscriptions', function ($query) {
@@ -206,7 +205,6 @@ class UserController extends Controller
 
 
 
-    // Collaborator
 
     public function getAssignedServices(User $collaborator)
     {
