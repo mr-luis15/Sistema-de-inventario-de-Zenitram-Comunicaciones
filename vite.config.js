@@ -8,7 +8,7 @@ export default defineConfig({
         host: '0.0.0.0', // Expone Vite a toda IP
         port: 5173,      // El puerto por defecto
         hmr: {
-            host: 'zenitram.test', // Cambia esto por tu dominio o IP LAN
+            host: 'zenitram.test' /* process.env.VITE_DOMAIN_APP */, // Cambia esto por tu dominio o IP LAN
         }
     },
     plugins: [

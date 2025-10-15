@@ -1,6 +1,8 @@
 
+// console.log(import.meta.env.VITE_APP_URL);
+// const url = 'http://zenitram.test';
 
-const url = 'http://zenitram.test/';
+const url = import.meta.env.VITE_APP_URL + '/';
 
 
 export async function getResource(id, module)

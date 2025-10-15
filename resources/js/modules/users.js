@@ -12,7 +12,7 @@ import {createResource, updateResource, deleteResource, getResource} from "../ap
 
 const module = 'users';
 const idTable = 'userTable';
-const columns = ['name', 'email', 'status', 'phone', 'role'];
+const columns = ['name', 'email', 'status', 'prefix', 'phone', 'role'];
 const specialOptions = { status: 'status', phone: 'phone' };
 const button = document.getElementById('btn-submit-modal')
 const title = document.getElementById('title-modal');
