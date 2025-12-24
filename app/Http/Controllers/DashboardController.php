@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\Supplier;
 use App\Models\Product;
 
+// Prueba de commit 
 class DashboardController extends Controller
 {
     public function index()
