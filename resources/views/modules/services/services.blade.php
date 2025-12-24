@@ -19,7 +19,7 @@
 
     <div id="main-content">
         <div class="page-title">
-            <h1>Mis servicios asignados</h1>
+            <h1>Lista de servicios</h1>
             <p>Aquí puedes visualizar y manejar toda la información de tus servicios</p>
         </div>
         <div class="row">
@@ -107,6 +107,7 @@
                         <table class="table table-hover" id="serviceTable">
                             <thead>
                                 <tr>
+                                    <th>ID</th>
                                     <th>Cliente</th>
                                     <th>Colaborador</th>
                                     <th>Dirección</th>
@@ -122,6 +123,7 @@
                                 @forelse ($services as $service)
                                     <tr id="row-serviceTable-{{ $service->id }}">
 
+                                        <td>{{ $service->id }}</td>
                                         <td>{{ $service->client->name }}</td>
                                         <td>{{ $service->collaborator->name ?? 'Sin asignar' }}</td>
                                         <td>{{ $service->address }}</td>

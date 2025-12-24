@@ -20,7 +20,7 @@ class EnsureUserIsActive
 
         if ($user->status != 'Activo') {
             // return redirect()->route('login');
-            abort(403, 'Usuario no activo');
+            abort(403, 'No tienes autorización de entrar al sistema');
         }
 
         return $next($request);

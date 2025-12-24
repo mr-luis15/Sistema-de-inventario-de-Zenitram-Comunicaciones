@@ -10,7 +10,7 @@ import {statusListener} from "../../utils/Listeners.js";
 
 
 const idTable = 'serviceTable';
-const columns = ['client_name', 'collaborator_name', 'address', 'status', 'scheduled_date', 'scheduled_time', 'completed_at'];
+const columns = ['id', 'client_name', 'collaborator_name', 'address', 'status', 'scheduled_date', 'scheduled_time', 'completed_at'];
 const specialOptions = {status: 'status'};
 
 

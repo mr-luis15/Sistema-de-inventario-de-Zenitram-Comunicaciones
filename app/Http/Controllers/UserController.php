@@ -9,11 +9,12 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\View\View;
 
 class UserController extends Controller
 {
 
-    public function index(Request $request)
+    public function index(Request $request) : View
     {
         $users = User::query();
 
@@ -90,7 +91,7 @@ class UserController extends Controller
 
 
 
-    public function create(CreateUserRequest $request)
+    public function create(CreateUserRequest $request) : JsonResponse
     {
         $validate = $request->validated();
 
